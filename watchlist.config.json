@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "description": "주식 보드 시세 자동 수집 목록입니다. 여기 적힌 지수(FX 포함)만 data/quotes.json 으로 내려받아요. 보유/관심 종목의 수량·평단 같은 개인 정보는 이 파일에 절대 적지 마세요. (브라우저에만 저장됩니다.)",
+  "fx": {
+    "pair": "USDKRW",
+    "name": "USD/KRW",
+    "base": "USD",
+    "quote": "KRW"
+  },
+  "indices": [
+    {
+      "id": "KOSPI",
+      "name": "코스피",
+      "market": "KR",
+      "currency": "KRW",
+      "kis": { "type": "domestic_index", "iscd": "0001" },
+      "yahoo": "^KS11"
+    },
+    {
+      "id": "KOSDAQ",
+      "name": "코스닥",
+      "market": "KR",
+      "currency": "KRW",
+      "kis": { "type": "domestic_index", "iscd": "1001" },
+      "yahoo": "^KQ11"
+    },
+    {
+      "id": "SP500",
+      "name": "S&P 500",
+      "market": "US",
+      "currency": "USD",
+      "kis": { "type": "overseas_index", "iscd": "SPX" },
+      "yahoo": "^GSPC"
+    },
+    {
+      "id": "NASDAQ",
+      "name": "나스닥 종합",
+      "market": "US",
+      "currency": "USD",
+      "kis": { "type": "overseas_index", "iscd": "COMP" },
+      "yahoo": "^IXIC"
+    }
+  ],
+  "quotes": [
+    { "symbol": "005930", "name": "삼성전자", "market": "KR" },
+    { "symbol": "000660", "name": "SK하이닉스", "market": "KR" },
+    { "symbol": "035420", "name": "NAVER", "market": "KR" },
+    { "symbol": "005935", "name": "삼성전자우", "market": "KR" },
+    { "symbol": "360750", "name": "TIGER 미국S&P500", "market": "KR" },
+    { "symbol": "AAPL", "name": "Apple", "market": "US", "kis_excd": ["NAS", "NYS", "AMS"] },
+    { "symbol": "NVDA", "name": "NVIDIA", "market": "US", "kis_excd": ["NAS", "NYS", "AMS"] },
+    { "symbol": "MSFT", "name": "Microsoft", "market": "US", "kis_excd": ["NAS", "NYS", "AMS"] },
+    { "symbol": "TSLA", "name": "Tesla", "market": "US", "kis_excd": ["NAS", "NYS", "AMS"] },
+    { "symbol": "SCHD", "name": "SCHD", "market": "US", "kis_excd": ["NYS", "NAS", "AMS"] },
+    { "symbol": "JEPQ", "name": "JEPQ", "market": "US", "kis_excd": ["NAS", "NYS", "AMS"] }
+  ]
+}

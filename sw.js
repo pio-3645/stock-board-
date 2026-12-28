@@ -1,0 +1,85 @@
+/* 주식 보드 — Service Worker
+ * · 앱 셸(index.html · manifest · 아이콘): cache-first (오프라인에서도 앱이 열림)
+ * · data/quotes.json: network-first (인터넷에서 최신 시세를 먼저 받고, 실패하면 캐시 사용)
+ * 앱 파일을 고친 뒤에는 아래 CACHE_NAME 의 v1 숫자를 올려 주세요. (v1 → v2)
+ */
+const CACHE_NAME = 'stock-board-pwa-v1';
+const APP_SHELL = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './watchlist.config.json'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then(cache => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+function offlineQuotesResponse() {
+  return new Response(
+    JSON.stringify({ status: 'offline', source: 'none', source_label: '오프라인', updated_at_kst: null, indices: [], quotes: [], errors: ['offline'] }),
+    { status: 503, headers: { 'Content-Type': 'application/json; charset=utf-8' } }
+  );
+}
+
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.origin !== self.location.origin) return;
+
+  // 1) 시세 JSON 은 항상 네트워크 우선 (주식 가격은 최신이어야 하므로)
+  if (requestUrl.pathname.endsWith('/data/quotes.json')) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' })
+        .then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put('./data/quotes.json', copy));
+          }
+          return response;
+        })
+        .catch(() =>
+          caches.match('./data/quotes.json', { ignoreSearch: true })
+            .then(cached => cached || offlineQuotesResponse())
+        )
+    );
+    return;
+  }
+
+  // 2) 앱 셸은 캐시 우선, 없으면 네트워크에서 받아 캐시에 저장
+  event.respondWith(
+    caches.match(event.request, { ignoreSearch: true }).then(cached => {
+      if (cached) return cached;
+      return fetch(event.request)
+        .then(response => {
+          if (response && response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => {
+          if (event.request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          return new Response('', { status: 504, statusText: 'Offline' });
+        });
+    })
+  );
+});

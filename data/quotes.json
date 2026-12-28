@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "status": "waiting_first_sync",
+  "source": "none",
+  "source_label": "초기 대기",
+  "updated_at": null,
+  "updated_at_kst": null,
+  "fx": {
+    "pair": "USDKRW",
+    "rate": null,
+    "as_of": null,
+    "source": null
+  },
+  "indices": [
+    {
+      "id": "KOSPI",
+      "name": "코스피",
+      "market": "KR",
+      "currency": "KRW",
+      "value": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "id": "KOSDAQ",
+      "name": "코스닥",
+      "market": "KR",
+      "currency": "KRW",
+      "value": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "id": "SP500",
+      "name": "S&P 500",
+      "market": "US",
+      "currency": "USD",
+      "value": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "id": "NASDAQ",
+      "name": "나스닥 종합",
+      "market": "US",
+      "currency": "USD",
+      "value": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    }
+  ],
+  "quotes": [
+    {
+      "symbol": "005930",
+      "name": "삼성전자",
+      "market": "KR",
+      "currency": "KRW",
+      "price": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "symbol": "000660",
+      "name": "SK하이닉스",
+      "market": "KR",
+      "currency": "KRW",
+      "price": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "symbol": "035420",
+      "name": "NAVER",
+      "market": "KR",
+      "currency": "KRW",
+      "price": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "symbol": "005935",
+      "name": "삼성전자우",
+      "market": "KR",
+      "currency": "KRW",
+      "price": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "symbol": "360750",
+      "name": "TIGER 미국S&P500",
+      "market": "KR",
+      "currency": "KRW",
+      "price": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple",
+      "market": "US",
+      "currency": "USD",
+      "price": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA",
+      "market": "US",
+      "currency": "USD",
+      "price": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft",
+      "market": "US",
+      "currency": "USD",
+      "price": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla",
+      "market": "US",
+      "currency": "USD",
+      "price": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "symbol": "SCHD",
+      "name": "SCHD",
+      "market": "US",
+      "currency": "USD",
+      "price": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    },
+    {
+      "symbol": "JEPQ",
+      "name": "JEPQ",
+      "market": "US",
+      "currency": "USD",
+      "price": null,
+      "change": null,
+      "change_rate": null,
+      "as_of": null,
+      "source": null
+    }
+  ],
+  "errors": [],
+  "note": "아직 첫 동기화 전입니다. GitHub Actions 워크플로(.github/workflows/update-quotes.yml)가 처음 실행되면 이 파일이 실제 시세로 채워집니다. (여기에는 지어낸 숫자가 없습니다.)"
+}
