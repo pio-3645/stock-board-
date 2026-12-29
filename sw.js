@@ -4,8 +4,9 @@
  * 앱 파일을 고친 뒤에는 아래 CACHE_NAME 의 v1 숫자를 올려 주세요. (v1 → v2)
  * · v2 (2026-12-29): 전 종목 검색(Worker) 설정 · 종목 검색 → 현재가 자동 입력 추가
  * · v3 (2026-12-29): 검색 결과 선택 항목 포커스 표시 정리
+ * · v4 (2026-12-29): 차트 탭 추가(일봉 캔들 · 거래량 · EMA 20/50/200/400 · BUY/SELL 지표 시그널)
  */
-const CACHE_NAME = 'stock-board-pwa-v3';
+const CACHE_NAME = 'stock-board-pwa-v4';
 const APP_SHELL = [
   './',
   './index.html',
