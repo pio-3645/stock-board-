@@ -5,8 +5,9 @@
  * · v2 (2026-12-29): 전 종목 검색(Worker) 설정 · 종목 검색 → 현재가 자동 입력 추가
  * · v3 (2026-12-29): 검색 결과 선택 항목 포커스 표시 정리
  * · v4 (2026-12-29): 차트 탭 추가(일봉 캔들 · 거래량 · EMA 20/50/200/400 · BUY/SELL 지표 시그널)
+ * · v5 (2026-12-29): 분석 탭 추가(지표 요약 · 과거 시그널 백테스트 · 자산 곡선)
  */
-const CACHE_NAME = 'stock-board-pwa-v4';
+const CACHE_NAME = 'stock-board-pwa-v5';
 const APP_SHELL = [
   './',
   './index.html',
