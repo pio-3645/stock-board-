@@ -6,8 +6,10 @@
  * · v3 (2026-12-29): 검색 결과 선택 항목 포커스 표시 정리
  * · v4 (2026-12-29): 차트 탭 추가(일봉 캔들 · 거래량 · EMA 20/50/200/400 · BUY/SELL 지표 시그널)
  * · v5 (2026-12-29): 분석 탭 추가(지표 요약 · 과거 시그널 백테스트 · 자산 곡선)
+ * · v6 (2026-12-29): 캐시 정리를 stock-board-pwa- 접두사 캐시로만 한정 (같은 도메인의 다른 PWA 캐시 보존)
  */
-const CACHE_NAME = 'stock-board-pwa-v5';
+const CACHE_NAME = 'stock-board-pwa-v6';
+const CACHE_PREFIX = 'stock-board-pwa-';
 const APP_SHELL = [
   './',
   './index.html',
@@ -29,7 +31,7 @@ self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+        keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
