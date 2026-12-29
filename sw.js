@@ -3,8 +3,9 @@
  * · data/quotes.json: network-first (인터넷에서 최신 시세를 먼저 받고, 실패하면 캐시 사용)
  * 앱 파일을 고친 뒤에는 아래 CACHE_NAME 의 v1 숫자를 올려 주세요. (v1 → v2)
  * · v2 (2026-12-29): 전 종목 검색(Worker) 설정 · 종목 검색 → 현재가 자동 입력 추가
+ * · v3 (2026-12-29): 검색 결과 선택 항목 포커스 표시 정리
  */
-const CACHE_NAME = 'stock-board-pwa-v2';
+const CACHE_NAME = 'stock-board-pwa-v3';
 const APP_SHELL = [
   './',
   './index.html',
