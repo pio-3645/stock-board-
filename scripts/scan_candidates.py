@@ -84,7 +84,27 @@ THRESHOLDS = {
     "min_bars": 120,                      # 분석에 필요한 최소 일봉 수
 }
 
+PATTERN_CATALOG = [
+    {"id": "cup_handle", "rank": 1, "name": "컵앤핸들", "type": "추세 지속·반전", "rise": "54%", "win": "95%"},
+    {"id": "box_breakout", "rank": 2, "name": "박스권 상단 돌파", "type": "추세 지속", "rise": "51%", "win": "85%"},
+    {"id": "double_bottom_round", "rank": 3, "name": "둥근 쌍바닥", "type": "바닥 반전", "rise": "50%", "win": "88%"},
+    {"id": "rounding_bottom", "rank": 4, "name": "원형 바닥", "type": "바닥 반전", "rise": "48%", "win": "96%"},
+    {"id": "triple_bottom", "rank": 5, "name": "삼중 바닥", "type": "바닥 반전", "rise": "46%", "win": "87%"},
+    {"id": "big_w", "rank": 6, "name": "큰 W자 쌍바닥", "type": "바닥 반전", "rise": "46%", "win": "91%"},
+    {"id": "inverse_hns", "rank": 7, "name": "역헤드앤숄더", "type": "바닥 반전", "rise": "45%", "win": "89%"},
+    {"id": "ascending_triangle", "rank": 8, "name": "상승 삼각형", "type": "추세 지속", "rise": "43%", "win": "83%"},
+    {"id": "high_tight_flag", "rank": 9, "name": "높고 좁은 깃발", "type": "급등 지속", "rise": "39%", "win": "85%"},
+    {"id": "falling_wedge", "rank": 10, "name": "하락 쐐기", "type": "하락 반전·지속", "rise": "38%", "win": "-"},
+]
+PATTERN_META = {p["id"]: p for p in PATTERN_CATALOG}
+
 CRITERIA_TEXT = {
+    "patterns": "규칙 기반 근사 감지(참고용): 일봉 스윙 고점·저점(앞뒤 5일), 구간 고점·저점, 변동폭, 거래량 비교 같은 단순 규칙으로 모양만 비슷한지 본 것입니다. "
+                "실제 차트 패턴 인식이나 매매 신호가 아니며, 일치하는 패턴이 없으면 표시하지 않습니다.",
+    "breakoutState": "저항선(직전 60일 고점, 최근 5봉 제외) 기준 현재 가격 위치만 나타내는 관찰 값입니다. "
+                     "retest_hold=최근 20봉 내 저항선 돌파 후 저항선 부근(-3%~+3%)까지 눌림 후 현재 종가가 저항선 위 유지, "
+                     "fresh_break=돌파했지만 아직 눌림·지지 확인 전, failed_break=최근 10봉 내 저항선을 넘었다가 현재 저항선 아래(-1% 미만)로 복귀, "
+                     "near=저항선 -5% 이내 접근, below=그 외. 매매 지시가 아닙니다.", 
     "longTerm": "장기 추세: 종가 ≥ 200일선이고 200일선이 20일 전보다 하락하지 않았으면 '장기선 회복'. "
                 "최근 12개월 등락 ±15% 이내·최근 3개월 월봉 변동 12% 이내·월봉 10개월선 기울기 -5% 이상이면 '바닥 횡보'. "
                 "종가 > 200일선이고 12개월 +20% 이상이면 '장기 상승'. 그 외 '장기 하락'.",
@@ -391,6 +411,256 @@ def build_monthly(bars: list) -> list:
     return [months[k] for k in sorted(order)]
 
 
+def _pivot_indices(vals: list, kind: str, left: int = 5, right: int = 5) -> list:
+    """앞뒤 left·right 봉 안에서 최고(high)·최저(low)인 봉의 인덱스 목록(양 끝 제외)."""
+    out = []
+    for i in range(left, len(vals) - right):
+        window = vals[i - left:i + right + 1]
+        if kind == "high":
+            if vals[i] >= max(window) and vals[i] > vals[i - 1]:
+                out.append(i)
+        else:
+            if vals[i] <= min(window) and vals[i] < vals[i - 1]:
+                out.append(i)
+    return out
+
+
+def _lin_slope(values: list) -> float:
+    """간단한 최소제곱 기울기(봉당 변화량). 값이 비어 있으면 0."""
+    n = len(values)
+    if n < 2:
+        return 0.0
+    xm = (n - 1) / 2.0
+    ym = sum(values) / n
+    denom = sum((i - xm) ** 2 for i in range(n))
+    if denom == 0:
+        return 0.0
+    return sum((i - xm) * (values[i] - ym) for i in range(n)) / denom
+
+
+def _pattern(pid: str, basis: str) -> dict:
+    meta = PATTERN_META[pid]
+    return {
+        "id": pid,
+        "rank": meta["rank"],
+        "name": meta["name"],
+        "type": meta["type"],
+        "basis": basis,
+    }
+
+
+def detect_patterns(bars: list) -> list:
+    """차트 패턴 10종을 '규칙 기반 근사 감지(참고용)'로 판정.
+
+    스윙 고점·저점(앞뒤 5일), 구간 고점·저점, 변동폭, 거래량 비교 같은 단순 규칙만 사용합니다.
+    실제 패턴 인식·매매 신호가 아니며, 규칙에 맞지 않으면 아무것도 반환하지 않습니다.
+    """
+    n = len(bars)
+    if n < 60:
+        return []
+    closes = [b["close"] for b in bars]
+    highs = [b["high"] for b in bars]
+    lows = [b["low"] for b in bars]
+    vols = [b["volume"] for b in bars]
+    close = closes[-1]
+    found = []
+
+    # 공통: 스윙 고·저점(앞뒤 5봉)
+    lo_piv = _pivot_indices(lows, "low", 5, 5)
+    hi_piv = _pivot_indices(highs, "high", 5, 5)
+
+    # 1) 컵앤핸들 — 왼쪽 고점 → 둥근 컵 바닥 → 고점 근처의 좁은 손잡이
+    if n >= 100:
+        seg_lo, seg_mid = n - 90, n - 15
+        rim_rel = max(range(seg_lo, seg_mid), key=lambda i: highs[i])
+        rim_high = highs[rim_rel]
+        cup_rel = min(range(rim_rel + 1, seg_mid), key=lambda i: lows[i]) if rim_rel + 1 < seg_mid else None
+        if cup_rel is not None and cup_rel - rim_rel >= 8:
+            cup_low = lows[cup_rel]
+            depth = (rim_high - cup_low) / rim_high * 100.0
+            h_high, h_low = max(highs[-10:]), min(lows[-10:])
+            h_range = (h_high - h_low) / close * 100.0
+            rim_gap = (close / rim_high - 1.0) * 100.0
+            if (
+                12.0 <= depth <= 45.0
+                and h_low >= cup_low + (rim_high - cup_low) * 0.5
+                and h_high <= rim_high * 1.03
+                and h_range <= 12.0
+                and -12.0 <= rim_gap <= 5.0
+                and close >= rim_high * 0.88
+            ):
+                found.append(_pattern(
+                    "cup_handle",
+                    f"컵 깊이 {depth:.0f}% · 손잡이 변동 {h_range:.1f}% · 왼쪽 고점 대비 {rim_gap:+.1f}%",
+                ))
+
+    # 2) 박스권 상단 돌파 — 60일 박스 폭 30% 이하 + 현 가격이 고점 -2% 이내/돌파
+    if n >= 60:
+        hi60 = max(highs[-60:])
+        lo60 = min(lows[-60:])
+        box_h = (hi60 - lo60) / lo60 * 100.0 if lo60 > 0 else 999.0
+        box_pos = (close / hi60 - 1.0) * 100.0
+        vol5, vol20 = sma(vols, 5) or 0.0, sma(vols, 20) or 0.0
+        vr = vol5 / vol20 if vol20 > 0 else 0.0
+        if 8.0 <= box_h <= 30.0 and box_pos >= -2.0 and box_pos <= 4.0:
+            found.append(_pattern(
+                "box_breakout",
+                f"60일 박스 폭 {box_h:.0f}% · 고점 대비 {box_pos:+.1f}% · 거래량 {vr:.2f}배",
+            ))
+
+    # 3) 둥근 쌍바닥 — 90일 안 두 저점(간격 15~45봉, 높이 차 5% 이내) + 넥라인 근처
+    pivs_recent = [i for i in lo_piv if i >= n - 90]
+    if len(pivs_recent) >= 2:
+        p1, p2 = pivs_recent[-2], pivs_recent[-1]
+        gap = p2 - p1
+        diff = abs(lows[p2] - lows[p1]) / min(lows[p1], lows[p2])
+        neck = max(highs[p1:p2 + 1])
+        depth = (neck - min(lows[p1], lows[p2])) / neck * 100.0 if neck > 0 else 0.0
+        if 15 <= gap <= 45 and diff <= 0.05 and depth >= 10.0 and close >= neck * 0.90 and close <= neck * 1.06:
+            found.append(_pattern(
+                "double_bottom_round",
+                f"두 저점 차이 {diff*100:.1f}% · 넥라인 대비 {(close/neck-1)*100:+.1f}% · 깊이 {depth:.0f}%",
+            ))
+
+    # 4) 원형 바닥 — 120일 구간의 최저점이 중앙(35~65%)에 있고 좌우가 완만한 U자
+    if n >= 120:
+        w = 120
+        seg = list(range(n - w, n))
+        low_rel = min(seg, key=lambda i: lows[i])
+        pos = (low_rel - (n - w)) / (w - 1)
+        left_high = max(highs[n - w:n - int(w * 0.45)])
+        cup = lows[low_rel]
+        decline = (left_high - cup) / left_high * 100.0 if left_high > 0 else 0.0
+        recovery = (close - cup) / cup * 100.0 if cup > 0 else 0.0
+        slope20 = _lin_slope(closes[-20:])
+        if (
+            0.33 <= pos <= 0.67
+            and decline >= 15.0
+            and recovery >= 10.0
+            and close >= left_high * 0.85
+            and slope20 > 0
+        ):
+            found.append(_pattern(
+                "rounding_bottom",
+                f"바닥이 120일 구간 {pos*100:.0f}% 지점 · 왼쪽 고점 대비 {(close/left_high-1)*100:+.1f}% · 바닥 대비 +{recovery:.0f}%",
+            ))
+
+    # 5) 삼중 바닥 — 130일 안 세 저점이 6% 이내로 비슷 + 넥라인 근처
+    pivs130 = [i for i in lo_piv if i >= n - 130]
+    if len(pivs130) >= 3:
+        p1, p2, p3 = pivs130[-3], pivs130[-2], pivs130[-1]
+        lv = [lows[p1], lows[p2], lows[p3]]
+        spread = (max(lv) - min(lv)) / min(lv)
+        neck = max(highs[p1:p3 + 1])
+        depth = (neck - min(lv)) / neck * 100.0 if neck > 0 else 0.0
+        if (
+            p2 - p1 >= 8 and p3 - p2 >= 8 and p3 - p1 >= 25
+            and spread <= 0.06 and depth >= 10.0
+            and close >= neck * 0.90 and close <= neck * 1.08
+        ):
+            found.append(_pattern(
+                "triple_bottom",
+                f"세 저점 차이 {spread*100:.1f}% · 넥라인 대비 {(close/neck-1)*100:+.1f}% · 간격 {p3-p1}봉",
+            ))
+
+    # 6) 큰 W자 쌍바닥 — 간격 50봉 이상의 큰 두 저점(차 6% 이내, 깊이 15% 이상)
+    pivs180 = [i for i in lo_piv if i >= n - 180]
+    if len(pivs180) >= 2:
+        p1, p2 = pivs180[-2], pivs180[-1]
+        gap = p2 - p1
+        diff = abs(lows[p2] - lows[p1]) / min(lows[p1], lows[p2])
+        neck = max(highs[p1:p2 + 1])
+        depth = (neck - min(lows[p1], lows[p2])) / neck * 100.0 if neck > 0 else 0.0
+        if (
+            gap >= 50 and p2 >= n - 45
+            and diff <= 0.06 and depth >= 15.0
+            and close >= neck * 0.88 and close <= neck * 1.08
+        ):
+            found.append(_pattern(
+                "big_w",
+                f"두 저점 간격 {gap}봉 · 차이 {diff*100:.1f}% · 넥라인 대비 {(close/neck-1)*100:+.1f}%",
+            ))
+
+    # 7) 역헤드앤숄더 — 왼어깨 < 머리(더 낮음) < 오른어깨, 두 넥라인이 비슷
+    pivs150 = [i for i in lo_piv if i >= n - 150]
+    if len(pivs150) >= 3:
+        p1, p2, p3 = pivs150[-3], pivs150[-2], pivs150[-1]
+        s1, head, s3 = lows[p1], lows[p2], lows[p3]
+        shoulder_diff = abs(s1 - s3) / min(s1, s3)
+        head_low = (min(s1, s3) - head) / min(s1, s3) * 100.0
+        neck1 = max(highs[p1:p2 + 1])
+        neck2 = max(highs[p2:p3 + 1])
+        neck_gap = abs(neck1 - neck2) / max(neck1, neck2)
+        neck = (neck1 + neck2) / 2.0
+        if (
+            p2 - p1 >= 8 and p3 - p2 >= 8
+            and head_low >= 2.5 and shoulder_diff <= 0.06 and neck_gap <= 0.05
+            and close >= neck * 0.92 and close <= neck * 1.08
+        ):
+            found.append(_pattern(
+                "inverse_hns",
+                f"머리가 어깨보다 {head_low:.1f}% 낮음 · 양 어깨 차이 {shoulder_diff*100:.1f}% · 넥라인 대비 {(close/neck-1)*100:+.1f}%",
+            ))
+
+    # 8) 상승 삼각형 — 40일 상단 저항이 평평하고 최근 저점이 높아짐 + 저항 근처
+    if n >= 40:
+        r1 = max(highs[-40:-20])
+        r2 = max(highs[-20:])
+        top_gap = abs(r1 - r2) / max(r1, r2)
+        resistance = max(r1, r2)
+        low_recent = min(lows[-10:])
+        low_prev = min(lows[-30:-10])
+        rise = (low_recent / low_prev - 1.0) * 100.0 if low_prev > 0 else 0.0
+        if (
+            top_gap <= 0.03 and rise >= 2.0
+            and close >= resistance * 0.95 and close <= resistance * 1.04
+        ):
+            found.append(_pattern(
+                "ascending_triangle",
+                f"상단 저항 차이 {top_gap*100:.1f}% · 저점 +{rise:.1f}% · 저항 대비 {(close/resistance-1)*100:+.1f}%",
+            ))
+
+    # 9) 높고 좁은 깃발 — 직전 60일 안 급등(25% 이상) 뒤 최근 10일 좁은 조정
+    if n >= 60:
+        pole_slice = list(range(n - 60, n - 10))
+        pole_high_i = max(range(n - 30, n - 2), key=lambda i: highs[i])
+        prior = [i for i in pole_slice if i < pole_high_i]
+        if prior:
+            pole_low_i = min(prior, key=lambda i: lows[i])
+            pole_gain = (highs[pole_high_i] / lows[pole_low_i] - 1.0) * 100.0 if lows[pole_low_i] > 0 else 0.0
+            f_high, f_low = max(highs[-10:]), min(lows[-10:])
+            flag_range = (f_high - f_low) / close * 100.0
+            pullback = (highs[pole_high_i] - f_low) / highs[pole_high_i] * 100.0
+            if (
+                pole_high_i - pole_low_i <= 35
+                and pole_gain >= 25.0 and flag_range <= 10.0 and pullback <= 12.0
+                and close >= highs[pole_high_i] * 0.88
+            ):
+                found.append(_pattern(
+                    "high_tight_flag",
+                    f"직전 상승 +{pole_gain:.0f}% · 최근 10일 변동 {flag_range:.1f}% · 고점 대비 {(close/highs[pole_high_i]-1)*100:+.1f}%",
+                ))
+
+    # 10) 하락 쐐기 — 최근 20일 고점·저점이 모두 낮아지며 변동폭이 수렴 + 최근 반등 시도
+    if n >= 50:
+        h_recent, h_prev = max(highs[-20:]), max(highs[-50:-20])
+        l_recent, l_prev = min(lows[-20:]), min(lows[-50:-20])
+        range_recent = (h_recent - l_recent) / close * 100.0
+        range_prev = (h_prev - l_prev) / closes[-21] * 100.0 if closes[-21] > 0 else 0.0
+        if (
+            h_recent < h_prev * 0.99 and l_recent < l_prev * 0.99
+            and range_prev > 0 and range_recent <= range_prev * 0.75
+            and close > closes[-6] and close > sum(closes[-5:]) / 5.0
+        ):
+            found.append(_pattern(
+                "falling_wedge",
+                f"고점 {(h_recent/h_prev-1)*100:+.1f}% · 저점 {(l_recent/l_prev-1)*100:+.1f}% · 변동폭 {range_prev:.0f}%→{range_recent:.0f}% · 최근 5일 반등",
+            ))
+
+    found.sort(key=lambda p: p["rank"])
+    return found
+
+
 def analyze(item: dict, bars: list, source: str, updated_at: str) -> dict:
     T = THRESHOLDS
     closes = [b["close"] for b in bars]
@@ -545,6 +815,63 @@ def analyze(item: dict, bars: list, source: str, updated_at: str) -> dict:
         },
     }
     score = sum(1 for k in ("longTerm", "energy", "volume", "breakout") if checks[k]["ok"])
+    patterns = detect_patterns(bars)
+
+    # ---- 돌파 상태 (저항선 = 직전 60일 고점, 최근 5봉 제외) ----
+    res_slice = highs[-60:-5] if n >= 65 else highs[:-5]
+    resistance = max(res_slice) if res_slice else max(highs)
+    res20_slice = highs[-20:-5] if n >= 25 else highs[:-5]
+    resistance20 = max(res20_slice) if res20_slice else resistance
+    close_vs_res_pct = (close / resistance - 1.0) * 100.0 if resistance > 0 else 0.0
+    recent_high = max(highs[-10:]) if n >= 10 else max(highs)
+    recent_high_vs_res_pct = (recent_high / resistance - 1.0) * 100.0 if resistance > 0 else 0.0
+
+    # 최근 20봉 안에서 저항선 위로 '처음' 종가 마감한 봉(교차)을 찾음
+    break_idx = None
+    for i in range(max(1, n - 20), n):
+        if closes[i] > resistance * 1.005 and closes[i - 1] <= resistance * 1.005:
+            break_idx = i
+            break
+    bars_ago = (n - 1 - break_idx) if break_idx is not None else None
+    pullback_low_pct = None
+    if break_idx is not None and break_idx + 1 < n:
+        pullback_low_pct = (min(lows[break_idx + 1:n]) / resistance - 1.0) * 100.0
+
+    if close < resistance * 0.99 and recent_high > resistance * 1.005:
+        breakout_state = "failed_break"
+    elif close > resistance * 1.005 and break_idx is not None and bars_ago is not None and bars_ago <= 1:
+        breakout_state = "fresh_break"
+    elif (
+        close > resistance * 1.005 and break_idx is not None and bars_ago is not None
+        and 2 <= bars_ago <= 19 and pullback_low_pct is not None
+        and -3.0 <= pullback_low_pct <= 3.0
+    ):
+        breakout_state = "retest_hold"
+    elif close > resistance * 1.005 and break_idx is not None and bars_ago is not None and bars_ago >= 2:
+        # 돌파 후 아직 저항선 부근까지 눌리지 않은 상태 (지지 확인 전)
+        breakout_state = "fresh_break"
+    elif close >= resistance * 0.95:
+        breakout_state = "near"
+    else:
+        breakout_state = "below"
+
+    state_label = {
+        "retest_hold": "돌파 후 지지 확인",
+        "fresh_break": "돌파 직후 · 대기",
+        "failed_break": "선 안 복귀 · 주의",
+        "near": "돌파 근접",
+        "below": "돌파 전",
+    }[breakout_state]
+    breakout_detail = {
+        "state": breakout_state,
+        "label": state_label,
+        "resistance": r(resistance, 2),
+        "resistance20": r(resistance20, 2),
+        "closeVsResistancePct": r(close_vs_res_pct, 2),
+        "breakoutBarsAgo": bars_ago,
+        "pullbackLowPct": r(pullback_low_pct, 2),
+        "recentHighVsResistancePct": r(recent_high_vs_res_pct, 2),
+    }
 
     return {
         "code": item["code"],
@@ -558,6 +885,9 @@ def analyze(item: dict, bars: list, source: str, updated_at: str) -> dict:
         "monthlyTrend": monthly_trend,
         "score": score,
         "checks": checks,
+        "breakoutState": breakout_state,
+        "breakoutDetail": breakout_detail,
+        "patterns": patterns,
         "volume": int(round(vols[-1])),
         "avg5ValueEok": r(avg5_value_eok, 1),
         "range20Pct": r(range20, 2),
@@ -663,6 +993,8 @@ def main(argv=None) -> int:
             "errors": errors,
         },
         "criteria": CRITERIA_TEXT,
+        "patternCatalog": PATTERN_CATALOG,
+        "patternNote": "규칙 기반 근사 감지(참고용) — 실제 패턴 인식·매매 신호가 아니며, 이미지 속 성공률 수치는 출처 미검증 외부 요약 자료입니다.",
         "thresholds": THRESHOLDS,
         "disclaimer": "차트·거래량 조건 일치 참고 후보 (공시·뉴스 별도 확인 필수, 모의 검증용). 매수·매도 추천이 아닙니다.",
         "stocks": stocks,

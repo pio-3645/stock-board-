@@ -3,8 +3,8 @@
   "status": "ok",
   "source": "naver+yahoo-fallback",
   "source_label": "네이버페이 증권 시가총액·일봉 (무료 공개, 실패 시 Yahoo 대체)",
-  "updated_at": "2026-12-31T08:39:16+09:00",
-  "updated_at_kst": "2026-12-31T08:39:16+09:00",
+  "updated_at": "2026-12-31T08:45:24+09:00",
+  "updated_at_kst": "2026-12-31T08:45:24+09:00",
   "universe": {
     "requested": 71,
     "success": 71,
@@ -13,11 +13,96 @@
     "errors": []
   },
   "criteria": {
+    "patterns": "규칙 기반 근사 감지(참고용): 일봉 스윙 고점·저점(앞뒤 5일), 구간 고점·저점, 변동폭, 거래량 비교 같은 단순 규칙으로 모양만 비슷한지 본 것입니다. 실제 차트 패턴 인식이나 매매 신호가 아니며, 일치하는 패턴이 없으면 표시하지 않습니다.",
+    "breakoutState": "저항선(직전 60일 고점, 최근 5봉 제외) 기준 현재 가격 위치만 나타내는 관찰 값입니다. retest_hold=최근 20봉 내 저항선 돌파 후 저항선 부근(-3%~+3%)까지 눌림 후 현재 종가가 저항선 위 유지, fresh_break=돌파했지만 아직 눌림·지지 확인 전, failed_break=최근 10봉 내 저항선을 넘었다가 현재 저항선 아래(-1% 미만)로 복귀, near=저항선 -5% 이내 접근, below=그 외. 매매 지시가 아닙니다.",
     "longTerm": "장기 추세: 종가 ≥ 200일선이고 200일선이 20일 전보다 하락하지 않았으면 '장기선 회복'. 최근 12개월 등락 ±15% 이내·최근 3개월 월봉 변동 12% 이내·월봉 10개월선 기울기 -5% 이상이면 '바닥 횡보'. 종가 > 200일선이고 12개월 +20% 이상이면 '장기 상승'. 그 외 '장기 하락'.",
     "energy": "에너지 응축: 5·20·60일 이평선 밀집도 (최대-최소)/20일선 ≤ 4.5% 또는 20일 고저 변동폭이 직전 20일보다 20% 이상 축소되고 15% 이내.",
     "volume": "거래량 신호: 최근 5일 평균 거래량 / 20일 평균 ≥ 1.8배 또는 당일 거래량 / 20일 평균 ≥ 2.0배 또는 최근 10일 하락일 평균 거래량 < 상승일 평균 × 0.8(매도 물량 감소).",
     "breakout": "돌파/거래대금: 60일 고점 대비 -5% 이내(또는 20일 신고가)이고 최근 5일 평균 거래대금(종가×거래량 근사) ≥ 30억원."
   },
+  "patternCatalog": [
+    {
+      "id": "cup_handle",
+      "rank": 1,
+      "name": "컵앤핸들",
+      "type": "추세 지속·반전",
+      "rise": "54%",
+      "win": "95%"
+    },
+    {
+      "id": "box_breakout",
+      "rank": 2,
+      "name": "박스권 상단 돌파",
+      "type": "추세 지속",
+      "rise": "51%",
+      "win": "85%"
+    },
+    {
+      "id": "double_bottom_round",
+      "rank": 3,
+      "name": "둥근 쌍바닥",
+      "type": "바닥 반전",
+      "rise": "50%",
+      "win": "88%"
+    },
+    {
+      "id": "rounding_bottom",
+      "rank": 4,
+      "name": "원형 바닥",
+      "type": "바닥 반전",
+      "rise": "48%",
+      "win": "96%"
+    },
+    {
+      "id": "triple_bottom",
+      "rank": 5,
+      "name": "삼중 바닥",
+      "type": "바닥 반전",
+      "rise": "46%",
+      "win": "87%"
+    },
+    {
+      "id": "big_w",
+      "rank": 6,
+      "name": "큰 W자 쌍바닥",
+      "type": "바닥 반전",
+      "rise": "46%",
+      "win": "91%"
+    },
+    {
+      "id": "inverse_hns",
+      "rank": 7,
+      "name": "역헤드앤숄더",
+      "type": "바닥 반전",
+      "rise": "45%",
+      "win": "89%"
+    },
+    {
+      "id": "ascending_triangle",
+      "rank": 8,
+      "name": "상승 삼각형",
+      "type": "추세 지속",
+      "rise": "43%",
+      "win": "83%"
+    },
+    {
+      "id": "high_tight_flag",
+      "rank": 9,
+      "name": "높고 좁은 깃발",
+      "type": "급등 지속",
+      "rise": "39%",
+      "win": "85%"
+    },
+    {
+      "id": "falling_wedge",
+      "rank": 10,
+      "name": "하락 쐐기",
+      "type": "하락 반전·지속",
+      "rise": "38%",
+      "win": "-"
+    }
+  ],
+  "patternNote": "규칙 기반 근사 감지(참고용) — 실제 패턴 인식·매매 신호가 아니며, 이미지 속 성공률 수치는 출처 미검증 외부 요약 자료입니다.",
   "thresholds": {
     "energy_ma_spread_pct": 4.5,
     "energy_range20_pct": 15.0,
@@ -80,6 +165,26 @@
           "avg20ValueEok": 446.3
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 96700.0,
+        "resistance20": 77200.0,
+        "closeVsResistancePct": -18.61,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -17.99
+      },
+      "patterns": [
+        {
+          "id": "ascending_triangle",
+          "rank": 8,
+          "name": "상승 삼각형",
+          "type": "추세 지속",
+          "basis": "상단 저항 차이 1.0% · 저점 +7.8% · 저항 대비 -0.8%"
+        }
+      ],
       "volume": 1429690,
       "avg5ValueEok": 504.5,
       "range20Pct": 16.52,
@@ -88,7 +193,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/086520",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=086520"
     },
@@ -137,6 +242,26 @@
           "avg20ValueEok": 1072.7
         }
       },
+      "breakoutState": "fresh_break",
+      "breakoutDetail": {
+        "state": "fresh_break",
+        "label": "돌파 직후 · 대기",
+        "resistance": 227500.0,
+        "resistance20": 227500.0,
+        "closeVsResistancePct": 1.98,
+        "breakoutBarsAgo": 0,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": 2.86
+      },
+      "patterns": [
+        {
+          "id": "double_bottom_round",
+          "rank": 3,
+          "name": "둥근 쌍바닥",
+          "type": "바닥 반전",
+          "basis": "두 저점 차이 3.0% · 넥라인 대비 +2.0% · 깊이 13%"
+        }
+      ],
       "volume": 736560,
       "avg5ValueEok": 1145.0,
       "range20Pct": 12.5,
@@ -145,7 +270,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/068270",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=068270"
     },
@@ -194,6 +319,26 @@
           "avg20ValueEok": 266.9
         }
       },
+      "breakoutState": "near",
+      "breakoutDetail": {
+        "state": "near",
+        "label": "돌파 근접",
+        "resistance": 139200.0,
+        "resistance20": 137000.0,
+        "closeVsResistancePct": -0.36,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": 3.45
+      },
+      "patterns": [
+        {
+          "id": "inverse_hns",
+          "rank": 7,
+          "name": "역헤드앤숄더",
+          "type": "바닥 반전",
+          "basis": "머리가 어깨보다 5.1% 낮음 · 양 어깨 차이 2.3% · 넥라인 대비 +0.4%"
+        }
+      ],
       "volume": 208884,
       "avg5ValueEok": 239.5,
       "range20Pct": 20.12,
@@ -202,7 +347,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/138040",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=138040"
     },
@@ -251,6 +396,26 @@
           "avg20ValueEok": 603.2
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 319500.0,
+        "resistance20": 292500.0,
+        "closeVsResistancePct": -8.76,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -7.98
+      },
+      "patterns": [
+        {
+          "id": "inverse_hns",
+          "rank": 7,
+          "name": "역헤드앤숄더",
+          "type": "바닥 반전",
+          "basis": "머리가 어깨보다 6.1% 낮음 · 양 어깨 차이 4.9% · 넥라인 대비 +1.7%"
+        }
+      ],
       "volume": 246863,
       "avg5ValueEok": 513.5,
       "range20Pct": 12.35,
@@ -259,7 +424,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/005490",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=005490"
     },
@@ -308,6 +473,26 @@
           "avg20ValueEok": 5652.9
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 25998.0,
+        "resistance20": 24470.0,
+        "closeVsResistancePct": -5.72,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -5.26
+      },
+      "patterns": [
+        {
+          "id": "falling_wedge",
+          "rank": 10,
+          "name": "하락 쐐기",
+          "type": "하락 반전·지속",
+          "basis": "고점 -4.1% · 저점 -2.0% · 변동폭 10%→7% · 최근 5일 반등"
+        }
+      ],
       "volume": 15895329,
       "avg5ValueEok": 4305.0,
       "range20Pct": 7.0,
@@ -316,7 +501,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/360750",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=360750"
     },
@@ -365,6 +550,18 @@
           "avg20ValueEok": 559.8
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 33900.0,
+        "resistance20": 33900.0,
+        "closeVsResistancePct": -11.36,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -9.59
+      },
+      "patterns": [],
       "volume": 1271316,
       "avg5ValueEok": 318.9,
       "range20Pct": 20.97,
@@ -373,7 +570,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/316140",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=316140"
     },
@@ -422,6 +619,18 @@
           "avg20ValueEok": 811.2
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 105600.0,
+        "resistance20": 93500.0,
+        "closeVsResistancePct": -18.37,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -16.48
+      },
+      "patterns": [],
       "volume": 559742,
       "avg5ValueEok": 448.5,
       "range20Pct": 19.03,
@@ -430,7 +639,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/055550",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=055550"
     },
@@ -479,6 +688,18 @@
           "avg20ValueEok": 281.0
         }
       },
+      "breakoutState": "fresh_break",
+      "breakoutDetail": {
+        "state": "fresh_break",
+        "label": "돌파 직후 · 대기",
+        "resistance": 257000.0,
+        "resistance20": 219000.0,
+        "closeVsResistancePct": 0.78,
+        "breakoutBarsAgo": 0,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": 3.5
+      },
+      "patterns": [],
       "volume": 416013,
       "avg5ValueEok": 498.5,
       "range20Pct": 33.17,
@@ -487,7 +708,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/000250",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=000250"
     },
@@ -536,6 +757,18 @@
           "avg20ValueEok": 182.9
         }
       },
+      "breakoutState": "retest_hold",
+      "breakoutDetail": {
+        "state": "retest_hold",
+        "label": "돌파 후 지지 확인",
+        "resistance": 72000.0,
+        "resistance20": 69000.0,
+        "closeVsResistancePct": 11.39,
+        "breakoutBarsAgo": 4,
+        "pullbackLowPct": -1.53,
+        "recentHighVsResistancePct": 15.28
+      },
+      "patterns": [],
       "volume": 278037,
       "avg5ValueEok": 318.0,
       "range20Pct": 29.3,
@@ -544,7 +777,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/140410",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=140410"
     },
@@ -593,6 +826,26 @@
           "avg20ValueEok": 333.0
         }
       },
+      "breakoutState": "failed_break",
+      "breakoutDetail": {
+        "state": "failed_break",
+        "label": "선 안 복귀 · 주의",
+        "resistance": 232000.0,
+        "resistance20": 232000.0,
+        "closeVsResistancePct": -1.51,
+        "breakoutBarsAgo": 3,
+        "pullbackLowPct": -4.53,
+        "recentHighVsResistancePct": 2.16
+      },
+      "patterns": [
+        {
+          "id": "rounding_bottom",
+          "rank": 4,
+          "name": "원형 바닥",
+          "type": "바닥 반전",
+          "basis": "바닥이 120일 구간 54% 지점 · 왼쪽 고점 대비 +5.8% · 바닥 대비 +32%"
+        }
+      ],
       "volume": 112467,
       "avg5ValueEok": 359.8,
       "range20Pct": 14.88,
@@ -601,7 +854,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/086280",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=086280"
     },
@@ -650,6 +903,18 @@
           "avg20ValueEok": 1827.2
         }
       },
+      "breakoutState": "near",
+      "breakoutDetail": {
+        "state": "near",
+        "label": "돌파 근접",
+        "resistance": 313500.0,
+        "resistance20": 313500.0,
+        "closeVsResistancePct": -4.63,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": 0.48
+      },
+      "patterns": [],
       "volume": 640162,
       "avg5ValueEok": 1594.5,
       "range20Pct": 34.45,
@@ -658,7 +923,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/018260",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=018260"
     },
@@ -707,6 +972,18 @@
           "avg20ValueEok": 250.0
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 221500.0,
+        "resistance20": 167400.0,
+        "closeVsResistancePct": -31.15,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -24.42
+      },
+      "patterns": [],
       "volume": 163026,
       "avg5ValueEok": 224.4,
       "range20Pct": 33.57,
@@ -715,7 +992,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/031980",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=031980"
     },
@@ -764,6 +1041,18 @@
           "avg20ValueEok": 513.4
         }
       },
+      "breakoutState": "failed_break",
+      "breakoutDetail": {
+        "state": "failed_break",
+        "label": "선 안 복귀 · 주의",
+        "resistance": 290500.0,
+        "resistance20": 274000.0,
+        "closeVsResistancePct": -1.03,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": 2.24
+      },
+      "patterns": [],
       "volume": 289510,
       "avg5ValueEok": 429.7,
       "range20Pct": 28.0,
@@ -772,7 +1061,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/051910",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=051910"
     },
@@ -821,6 +1110,18 @@
           "avg20ValueEok": 1617.2
         }
       },
+      "breakoutState": "retest_hold",
+      "breakoutDetail": {
+        "state": "retest_hold",
+        "label": "돌파 후 지지 확인",
+        "resistance": 455000.0,
+        "resistance20": 455000.0,
+        "closeVsResistancePct": 1.98,
+        "breakoutBarsAgo": 3,
+        "pullbackLowPct": -2.75,
+        "recentHighVsResistancePct": 2.64
+      },
+      "patterns": [],
       "volume": 193348,
       "avg5ValueEok": 1340.0,
       "range20Pct": 29.96,
@@ -829,7 +1130,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/012330",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=012330"
     },
@@ -878,6 +1179,26 @@
           "avg20ValueEok": 103.8
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 50700.0,
+        "resistance20": 30200.0,
+        "closeVsResistancePct": -40.73,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -40.53
+      },
+      "patterns": [
+        {
+          "id": "double_bottom_round",
+          "rank": 3,
+          "name": "둥근 쌍바닥",
+          "type": "바닥 반전",
+          "basis": "두 저점 차이 0.6% · 넥라인 대비 -5.8% · 깊이 18%"
+        }
+      ],
       "volume": 383963,
       "avg5ValueEok": 75.9,
       "range20Pct": 13.48,
@@ -886,7 +1207,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/028300",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=028300"
     },
@@ -935,6 +1256,26 @@
           "avg20ValueEok": 277.3
         }
       },
+      "breakoutState": "near",
+      "breakoutDetail": {
+        "state": "near",
+        "label": "돌파 근접",
+        "resistance": 25100.0,
+        "resistance20": 25100.0,
+        "closeVsResistancePct": -2.19,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -1.0
+      },
+      "patterns": [
+        {
+          "id": "double_bottom_round",
+          "rank": 3,
+          "name": "둥근 쌍바닥",
+          "type": "바닥 반전",
+          "basis": "두 저점 차이 2.4% · 넥라인 대비 -2.2% · 깊이 16%"
+        }
+      ],
       "volume": 1715277,
       "avg5ValueEok": 200.5,
       "range20Pct": 14.05,
@@ -943,7 +1284,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/011200",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=011200"
     },
@@ -992,6 +1333,26 @@
           "avg20ValueEok": 214.5
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 86600.0,
+        "resistance20": 73800.0,
+        "closeVsResistancePct": -17.09,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -16.4
+      },
+      "patterns": [
+        {
+          "id": "ascending_triangle",
+          "rank": 8,
+          "name": "상승 삼각형",
+          "type": "추세 지속",
+          "basis": "상단 저항 차이 1.8% · 저점 +30.5% · 저항 대비 -2.7%"
+        }
+      ],
       "volume": 312687,
       "avg5ValueEok": 146.4,
       "range20Pct": 24.93,
@@ -1000,7 +1361,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/141080",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=141080"
     },
@@ -1049,6 +1410,26 @@
           "avg20ValueEok": 549.2
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 679000.0,
+        "resistance20": 595000.0,
+        "closeVsResistancePct": -11.34,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -10.01
+      },
+      "patterns": [
+        {
+          "id": "double_bottom_round",
+          "rank": 3,
+          "name": "둥근 쌍바닥",
+          "type": "바닥 반전",
+          "basis": "두 저점 차이 2.0% · 넥라인 대비 +2.6% · 깊이 19%"
+        }
+      ],
       "volume": 55177,
       "avg5ValueEok": 352.0,
       "range20Pct": 20.85,
@@ -1057,7 +1438,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/000810",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=000810"
     },
@@ -1106,6 +1487,18 @@
           "avg20ValueEok": 959.4
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 281500.0,
+        "resistance20": 189100.0,
+        "closeVsResistancePct": -42.45,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -35.06
+      },
+      "patterns": [],
       "volume": 204202,
       "avg5ValueEok": 537.8,
       "range20Pct": 22.28,
@@ -1114,7 +1507,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/042700",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=042700"
     },
@@ -1163,6 +1556,18 @@
           "avg20ValueEok": 429.1
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 328000.0,
+        "resistance20": 275000.0,
+        "closeVsResistancePct": -16.62,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -15.09
+      },
+      "patterns": [],
       "volume": 81608,
       "avg5ValueEok": 256.0,
       "range20Pct": 14.44,
@@ -1171,7 +1576,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/009540",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=009540"
     },
@@ -1220,6 +1625,18 @@
           "avg20ValueEok": 381.5
         }
       },
+      "breakoutState": "near",
+      "breakoutDetail": {
+        "state": "near",
+        "label": "돌파 근접",
+        "resistance": 54900.0,
+        "resistance20": 54900.0,
+        "closeVsResistancePct": -0.55,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": 0.0
+      },
+      "patterns": [],
       "volume": 475408,
       "avg5ValueEok": 204.8,
       "range20Pct": 28.48,
@@ -1228,7 +1645,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/298380",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=298380"
     },
@@ -1277,6 +1694,18 @@
           "avg20ValueEok": 405.3
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 89600.0,
+        "resistance20": 74300.0,
+        "closeVsResistancePct": -9.49,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -8.15
+      },
+      "patterns": [],
       "volume": 994754,
       "avg5ValueEok": 547.2,
       "range20Pct": 26.39,
@@ -1285,7 +1714,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/272210",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=272210"
     },
@@ -1334,6 +1763,18 @@
           "avg20ValueEok": 377.4
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 130700.0,
+        "resistance20": 103300.0,
+        "closeVsResistancePct": -12.62,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -11.78
+      },
+      "patterns": [],
       "volume": 945107,
       "avg5ValueEok": 448.5,
       "range20Pct": 26.53,
@@ -1342,7 +1783,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/247540",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=247540"
     },
@@ -1391,6 +1832,18 @@
           "avg20ValueEok": 1271.6
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 84300.0,
+        "resistance20": 56000.0,
+        "closeVsResistancePct": -33.45,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -31.55
+      },
+      "patterns": [],
       "volume": 1472382,
       "avg5ValueEok": 1484.0,
       "range20Pct": 21.12,
@@ -1399,7 +1852,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/034020",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=034020"
     },
@@ -1448,6 +1901,18 @@
           "avg20ValueEok": 650.3
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 266500.0,
+        "resistance20": 196600.0,
+        "closeVsResistancePct": -28.26,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -27.8
+      },
+      "patterns": [],
       "volume": 436402,
       "avg5ValueEok": 703.7,
       "range20Pct": 15.32,
@@ -1456,7 +1921,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/196170",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=196170"
     },
@@ -1505,6 +1970,26 @@
           "avg20ValueEok": 522.6
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 210000.0,
+        "resistance20": 193000.0,
+        "closeVsResistancePct": -11.86,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -10.1
+      },
+      "patterns": [
+        {
+          "id": "ascending_triangle",
+          "rank": 8,
+          "name": "상승 삼각형",
+          "type": "추세 지속",
+          "basis": "상단 저항 차이 1.9% · 저점 +10.4% · 저항 대비 -4.1%"
+        }
+      ],
       "volume": 395153,
       "avg5ValueEok": 528.3,
       "range20Pct": 16.15,
@@ -1513,7 +1998,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/003670",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=003670"
     },
@@ -1562,6 +2047,18 @@
           "avg20ValueEok": 2818.6
         }
       },
+      "breakoutState": "failed_break",
+      "breakoutDetail": {
+        "state": "failed_break",
+        "label": "선 안 복귀 · 주의",
+        "resistance": 395000.0,
+        "resistance20": 395000.0,
+        "closeVsResistancePct": -3.04,
+        "breakoutBarsAgo": 2,
+        "pullbackLowPct": -10.25,
+        "recentHighVsResistancePct": 12.28
+      },
+      "patterns": [],
       "volume": 1234672,
       "avg5ValueEok": 3964.7,
       "range20Pct": 74.49,
@@ -1570,7 +2067,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/053800",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=053800"
     },
@@ -1619,6 +2116,26 @@
           "avg20ValueEok": 352.1
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 126900.0,
+        "resistance20": 121100.0,
+        "closeVsResistancePct": -8.27,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -4.57
+      },
+      "patterns": [
+        {
+          "id": "ascending_triangle",
+          "rank": 8,
+          "name": "상승 삼각형",
+          "type": "추세 지속",
+          "basis": "상단 저항 차이 0.5% · 저점 +45.7% · 저항 대비 -3.9%"
+        }
+      ],
       "volume": 290872,
       "avg5ValueEok": 348.9,
       "range20Pct": 28.09,
@@ -1627,7 +2144,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/226950",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=226950"
     },
@@ -1676,6 +2193,40 @@
           "avg20ValueEok": 893.9
         }
       },
+      "breakoutState": "fresh_break",
+      "breakoutDetail": {
+        "state": "fresh_break",
+        "label": "돌파 직후 · 대기",
+        "resistance": 1578000.0,
+        "resistance20": 1520000.0,
+        "closeVsResistancePct": 0.63,
+        "breakoutBarsAgo": 0,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": 2.15
+      },
+      "patterns": [
+        {
+          "id": "rounding_bottom",
+          "rank": 4,
+          "name": "원형 바닥",
+          "type": "바닥 반전",
+          "basis": "바닥이 120일 구간 55% 지점 · 왼쪽 고점 대비 -2.7% · 바닥 대비 +38%"
+        },
+        {
+          "id": "inverse_hns",
+          "rank": 7,
+          "name": "역헤드앤숄더",
+          "type": "바닥 반전",
+          "basis": "머리가 어깨보다 6.3% 낮음 · 양 어깨 차이 0.4% · 넥라인 대비 +2.5%"
+        },
+        {
+          "id": "ascending_triangle",
+          "rank": 8,
+          "name": "상승 삼각형",
+          "type": "추세 지속",
+          "basis": "상단 저항 차이 2.1% · 저점 +6.7% · 저항 대비 -1.5%"
+        }
+      ],
       "volume": 116231,
       "avg5ValueEok": 889.7,
       "range20Pct": 20.84,
@@ -1684,7 +2235,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/207940",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=207940"
     },
@@ -1733,6 +2284,18 @@
           "avg20ValueEok": 261.5
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 549000.0,
+        "resistance20": 347000.0,
+        "closeVsResistancePct": -46.36,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -41.26
+      },
+      "patterns": [],
       "volume": 85095,
       "avg5ValueEok": 237.3,
       "range20Pct": 24.28,
@@ -1741,7 +2304,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/039030",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=039030"
     },
@@ -1790,6 +2353,18 @@
           "avg20ValueEok": 717.1
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 324000.0,
+        "resistance20": 313000.0,
+        "closeVsResistancePct": -10.8,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -8.8
+      },
+      "patterns": [],
       "volume": 240659,
       "avg5ValueEok": 621.3,
       "range20Pct": 19.38,
@@ -1798,7 +2373,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/108490",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=108490"
     },
@@ -1847,6 +2422,18 @@
           "avg20ValueEok": 887.7
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 433000.0,
+        "resistance20": 364500.0,
+        "closeVsResistancePct": -15.7,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -14.09
+      },
+      "patterns": [],
       "volume": 298147,
       "avg5ValueEok": 784.9,
       "range20Pct": 21.51,
@@ -1855,7 +2442,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/373220",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=373220"
     },
@@ -1904,6 +2491,18 @@
           "avg20ValueEok": 1216.5
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 238000.0,
+        "resistance20": 179400.0,
+        "closeVsResistancePct": -28.99,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -24.41
+      },
+      "patterns": [],
       "volume": 514903,
       "avg5ValueEok": 1117.1,
       "range20Pct": 21.48,
@@ -1912,7 +2511,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/066570",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=066570"
     },
@@ -1961,6 +2560,18 @@
           "avg20ValueEok": 855.3
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 116400.0,
+        "resistance20": 108400.0,
+        "closeVsResistancePct": -6.7,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -1.55
+      },
+      "patterns": [],
       "volume": 428841,
       "avg5ValueEok": 724.7,
       "range20Pct": 19.34,
@@ -1969,7 +2580,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/000270",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=000270"
     },
@@ -2018,6 +2629,26 @@
           "avg20ValueEok": 361.3
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 165400.0,
+        "resistance20": 102200.0,
+        "closeVsResistancePct": -39.9,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -39.54
+      },
+      "patterns": [
+        {
+          "id": "double_bottom_round",
+          "rank": 3,
+          "name": "둥근 쌍바닥",
+          "type": "바닥 반전",
+          "basis": "두 저점 차이 0.5% · 넥라인 대비 -2.7% · 깊이 13%"
+        }
+      ],
       "volume": 320630,
       "avg5ValueEok": 277.9,
       "range20Pct": 13.68,
@@ -2026,7 +2657,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/096770",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=096770"
     },
@@ -2075,6 +2706,18 @@
           "avg20ValueEok": 711.4
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 295500.0,
+        "resistance20": 288500.0,
+        "closeVsResistancePct": -8.97,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -1.52
+      },
+      "patterns": [],
       "volume": 226106,
       "avg5ValueEok": 550.9,
       "range20Pct": 21.56,
@@ -2083,7 +2726,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/032830",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=032830"
     },
@@ -2132,6 +2775,26 @@
           "avg20ValueEok": 402.0
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 79200.0,
+        "resistance20": 54500.0,
+        "closeVsResistancePct": -33.08,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -31.19
+      },
+      "patterns": [
+        {
+          "id": "ascending_triangle",
+          "rank": 8,
+          "name": "상승 삼각형",
+          "type": "추세 지속",
+          "basis": "상단 저항 차이 1.8% · 저점 +23.7% · 저항 대비 -4.5%"
+        }
+      ],
       "volume": 470741,
       "avg5ValueEok": 301.1,
       "range20Pct": 13.58,
@@ -2140,7 +2803,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/042660",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=042660"
     },
@@ -2189,6 +2852,26 @@
           "avg20ValueEok": 543.9
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 429000.0,
+        "resistance20": 286000.0,
+        "closeVsResistancePct": -34.27,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -32.98
+      },
+      "patterns": [
+        {
+          "id": "ascending_triangle",
+          "rank": 8,
+          "name": "상승 삼각형",
+          "type": "추세 지속",
+          "basis": "상단 저항 차이 2.4% · 저점 +8.5% · 저항 대비 -4.2%"
+        }
+      ],
       "volume": 162990,
       "avg5ValueEok": 394.5,
       "range20Pct": 15.78,
@@ -2197,7 +2880,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/329180",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=329180"
     },
@@ -2246,6 +2929,18 @@
           "avg20ValueEok": 288.8
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 115900.0,
+        "resistance20": 111400.0,
+        "closeVsResistancePct": -8.97,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -4.66
+      },
+      "patterns": [],
       "volume": 168581,
       "avg5ValueEok": 190.3,
       "range20Pct": 18.2,
@@ -2254,7 +2949,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/003550",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=003550"
     },
@@ -2303,6 +2998,18 @@
           "avg20ValueEok": 453.2
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 32300.0,
+        "resistance20": 28500.0,
+        "closeVsResistancePct": -15.79,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -12.69
+      },
+      "patterns": [],
       "volume": 524454,
       "avg5ValueEok": 289.1,
       "range20Pct": 11.76,
@@ -2311,7 +3018,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/015760",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=015760"
     },
@@ -2360,6 +3067,18 @@
           "avg20ValueEok": 59.6
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 219000.0,
+        "resistance20": 219000.0,
+        "closeVsResistancePct": -5.94,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -4.34
+      },
+      "patterns": [],
       "volume": 14800,
       "avg5ValueEok": 36.5,
       "range20Pct": 13.2,
@@ -2368,7 +3087,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/145020",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=145020"
     },
@@ -2417,6 +3136,18 @@
           "avg20ValueEok": 399.0
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 142900.0,
+        "resistance20": 81700.0,
+        "closeVsResistancePct": -51.43,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -44.44
+      },
+      "patterns": [],
       "volume": 317099,
       "avg5ValueEok": 236.4,
       "range20Pct": 23.05,
@@ -2425,7 +3156,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/240810",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=240810"
     },
@@ -2474,6 +3205,26 @@
           "avg20ValueEok": 421.2
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 201000.0,
+        "resistance20": 171700.0,
+        "closeVsResistancePct": -20.25,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -18.51
+      },
+      "patterns": [
+        {
+          "id": "falling_wedge",
+          "rank": 10,
+          "name": "하락 쐐기",
+          "type": "하락 반전·지속",
+          "basis": "고점 -14.6% · 저점 -7.3% · 변동폭 18%→9% · 최근 5일 반등"
+        }
+      ],
       "volume": 128415,
       "avg5ValueEok": 239.4,
       "range20Pct": 8.67,
@@ -2482,7 +3233,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/033780",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=033780"
     },
@@ -2531,6 +3282,18 @@
           "avg20ValueEok": 1147.4
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 170000.0,
+        "resistance20": 157500.0,
+        "closeVsResistancePct": -16.24,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -14.12
+      },
+      "patterns": [],
       "volume": 589234,
       "avg5ValueEok": 669.9,
       "range20Pct": 20.65,
@@ -2539,7 +3302,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/105560",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=105560"
     },
@@ -2588,6 +3351,18 @@
           "avg20ValueEok": 679.3
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 89400.0,
+        "resistance20": 76900.0,
+        "closeVsResistancePct": -16.55,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -13.2
+      },
+      "patterns": [],
       "volume": 453005,
       "avg5ValueEok": 405.2,
       "range20Pct": 13.4,
@@ -2596,7 +3371,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/017670",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=017670"
     },
@@ -2645,6 +3420,18 @@
           "avg20ValueEok": 730.6
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 182600.0,
+        "resistance20": 127900.0,
+        "closeVsResistancePct": -46.06,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -37.46
+      },
+      "patterns": [],
       "volume": 419000,
       "avg5ValueEok": 395.9,
       "range20Pct": 35.43,
@@ -2653,7 +3440,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/222800",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=222800"
     },
@@ -2702,6 +3489,18 @@
           "avg20ValueEok": 1032.0
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 2888000.0,
+        "resistance20": 2496000.0,
+        "closeVsResistancePct": -22.96,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -20.01
+      },
+      "patterns": [],
       "volume": 24665,
       "avg5ValueEok": 580.2,
       "range20Pct": 22.29,
@@ -2710,7 +3509,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/298040",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=298040"
     },
@@ -2759,6 +3558,18 @@
           "avg20ValueEok": 1023.5
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 229000.0,
+        "resistance20": 174900.0,
+        "closeVsResistancePct": -31.44,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -29.26
+      },
+      "patterns": [],
       "volume": 342779,
       "avg5ValueEok": 569.4,
       "range20Pct": 22.61,
@@ -2767,7 +3578,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/010120",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=010120"
     },
@@ -2816,6 +3627,18 @@
           "avg20ValueEok": 534.4
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 118400.0,
+        "resistance20": 118400.0,
+        "closeVsResistancePct": -5.49,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -2.53
+      },
+      "patterns": [],
       "volume": 302703,
       "avg5ValueEok": 294.9,
       "range20Pct": 26.63,
@@ -2824,7 +3647,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/058610",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=058610"
     },
@@ -2873,6 +3696,18 @@
           "avg20ValueEok": 849.6
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 91500.0,
+        "resistance20": 91500.0,
+        "closeVsResistancePct": -12.79,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": 0.0
+      },
+      "patterns": [],
       "volume": 413132,
       "avg5ValueEok": 378.0,
       "range20Pct": 40.6,
@@ -2881,7 +3716,7 @@
       "lastDate": "20261230",
       "bars": 676,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/437730",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=437730"
     },
@@ -2930,6 +3765,18 @@
           "avg20ValueEok": 1122.2
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 701000.0,
+        "resistance20": 619000.0,
+        "closeVsResistancePct": -18.12,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -16.69
+      },
+      "patterns": [],
       "volume": 87217,
       "avg5ValueEok": 491.2,
       "range20Pct": 23.61,
@@ -2938,7 +3785,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/267260",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=267260"
     },
@@ -2987,6 +3834,18 @@
           "avg20ValueEok": 226.3
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 1110000.0,
+        "resistance20": 1030000.0,
+        "closeVsResistancePct": -12.79,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -1.53
+      },
+      "patterns": [],
       "volume": 18317,
       "avg5ValueEok": 347.3,
       "range20Pct": 28.93,
@@ -2995,7 +3854,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/010130",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=010130"
     },
@@ -3044,6 +3903,18 @@
           "avg20ValueEok": 2160.7
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 353000.0,
+        "resistance20": 327500.0,
+        "closeVsResistancePct": -9.77,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -4.25
+      },
+      "patterns": [],
       "volume": 498753,
       "avg5ValueEok": 2799.5,
       "range20Pct": 24.8,
@@ -3052,7 +3923,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/005380",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=005380"
     },
@@ -3101,6 +3972,18 @@
           "avg20ValueEok": 323.1
         }
       },
+      "breakoutState": "fresh_break",
+      "breakoutDetail": {
+        "state": "fresh_break",
+        "label": "돌파 직후 · 대기",
+        "resistance": 224500.0,
+        "resistance20": 224500.0,
+        "closeVsResistancePct": 1.34,
+        "breakoutBarsAgo": 1,
+        "pullbackLowPct": -1.56,
+        "recentHighVsResistancePct": 6.9
+      },
+      "patterns": [],
       "volume": 160232,
       "avg5ValueEok": 419.3,
       "range20Pct": 43.52,
@@ -3109,7 +3992,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/310210",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=310210"
     },
@@ -3158,6 +4041,18 @@
           "avg20ValueEok": 6403.0
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 203000.0,
+        "resistance20": 173800.0,
+        "closeVsResistancePct": -27.93,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -19.41
+      },
+      "patterns": [],
       "volume": 3405479,
       "avg5ValueEok": 7315.2,
       "range20Pct": 23.65,
@@ -3166,7 +4061,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/005935",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=005935"
     },
@@ -3215,6 +4110,26 @@
           "avg20ValueEok": 2284.5
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 600000.0,
+        "resistance20": 493000.0,
+        "closeVsResistancePct": -21.33,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -18.33
+      },
+      "patterns": [
+        {
+          "id": "inverse_hns",
+          "rank": 7,
+          "name": "역헤드앤숄더",
+          "type": "바닥 반전",
+          "basis": "머리가 어깨보다 6.3% 낮음 · 양 어깨 차이 5.8% · 넥라인 대비 -6.4%"
+        }
+      ],
       "volume": 397745,
       "avg5ValueEok": 2223.6,
       "range20Pct": 16.74,
@@ -3223,7 +4138,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/006400",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=006400"
     },
@@ -3272,6 +4187,18 @@
           "avg20ValueEok": 856.6
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 353500.0,
+        "resistance20": 319500.0,
+        "closeVsResistancePct": -15.56,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -6.93
+      },
+      "patterns": [],
       "volume": 327488,
       "avg5ValueEok": 862.0,
       "range20Pct": 19.43,
@@ -3280,7 +4207,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/028260",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=028260"
     },
@@ -3329,6 +4256,18 @@
           "avg20ValueEok": 131.8
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 313500.0,
+        "resistance20": 274000.0,
+        "closeVsResistancePct": -24.4,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -21.37
+      },
+      "patterns": [],
       "volume": 38831,
       "avg5ValueEok": 120.0,
       "range20Pct": 22.57,
@@ -3337,7 +4276,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/214450",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=214450"
     },
@@ -3386,6 +4325,18 @@
           "avg20ValueEok": 30579.3
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 279500.0,
+        "resistance20": 210500.0,
+        "closeVsResistancePct": -36.85,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -33.02
+      },
+      "patterns": [],
       "volume": 10969439,
       "avg5ValueEok": 26422.1,
       "range20Pct": 24.82,
@@ -3394,7 +4345,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/005930",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=005930"
     },
@@ -3443,6 +4394,18 @@
           "avg20ValueEok": 261.4
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 136500.0,
+        "resistance20": 104700.0,
+        "closeVsResistancePct": -15.02,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -12.09
+      },
+      "patterns": [],
       "volume": 315240,
       "avg5ValueEok": 274.8,
       "range20Pct": 52.07,
@@ -3451,7 +4414,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/087010",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=087010"
     },
@@ -3500,6 +4463,18 @@
           "avg20ValueEok": 1074.0
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 197900.0,
+        "resistance20": 173100.0,
+        "closeVsResistancePct": -21.53,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -18.54
+      },
+      "patterns": [],
       "volume": 768391,
       "avg5ValueEok": 887.4,
       "range20Pct": 17.58,
@@ -3508,7 +4483,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/035420",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=035420"
     },
@@ -3557,6 +4532,26 @@
           "avg20ValueEok": 968.5
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 1111000.0,
+        "resistance20": 779000.0,
+        "closeVsResistancePct": -32.49,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -28.98
+      },
+      "patterns": [
+        {
+          "id": "ascending_triangle",
+          "rank": 8,
+          "name": "상승 삼각형",
+          "type": "추세 지속",
+          "basis": "상단 저항 차이 2.8% · 저점 +9.7% · 저항 대비 -4.9%"
+        }
+      ],
       "volume": 90777,
       "avg5ValueEok": 842.2,
       "range20Pct": 22.27,
@@ -3565,7 +4560,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/012450",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=012450"
     },
@@ -3614,6 +4609,18 @@
           "avg20ValueEok": 1559.5
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 284000.0,
+        "resistance20": 177700.0,
+        "closeVsResistancePct": -50.35,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -43.91
+      },
+      "patterns": [],
       "volume": 493446,
       "avg5ValueEok": 1040.6,
       "range20Pct": 30.64,
@@ -3622,7 +4629,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/036930",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=036930"
     },
@@ -3671,6 +4678,18 @@
           "avg20ValueEok": 5997.9
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 1699000.0,
+        "resistance20": 1104000.0,
+        "closeVsResistancePct": -47.79,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -40.02
+      },
+      "patterns": [],
       "volume": 533297,
       "avg5ValueEok": 3989.2,
       "range20Pct": 26.61,
@@ -3679,7 +4698,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/009150",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=009150"
     },
@@ -3728,6 +4747,26 @@
           "avg20ValueEok": 952.8
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 619000.0,
+        "resistance20": 619000.0,
+        "closeVsResistancePct": -16.32,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -6.3
+      },
+      "patterns": [
+        {
+          "id": "triple_bottom",
+          "rank": 5,
+          "name": "삼중 바닥",
+          "type": "바닥 반전",
+          "basis": "세 저점 차이 2.2% · 넥라인 대비 -6.7% · 간격 29봉"
+        }
+      ],
       "volume": 110899,
       "avg5ValueEok": 616.3,
       "range20Pct": 22.39,
@@ -3736,7 +4775,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/034730",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=034730"
     },
@@ -3785,6 +4824,18 @@
           "avg20ValueEok": 35385.2
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 1837000.0,
+        "resistance20": 1431000.0,
+        "closeVsResistancePct": -38.54,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -31.03
+      },
+      "patterns": [],
       "volume": 1543521,
       "avg5ValueEok": 22930.2,
       "range20Pct": 29.23,
@@ -3793,7 +4844,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/000660",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=000660"
     },
@@ -3842,6 +4893,18 @@
           "avg20ValueEok": 3699.4
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 1199000.0,
+        "resistance20": 902000.0,
+        "closeVsResistancePct": -42.87,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -38.03
+      },
+      "patterns": [],
       "volume": 288158,
       "avg5ValueEok": 2112.0,
       "range20Pct": 37.81,
@@ -3850,7 +4913,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/402340",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=402340"
     },
@@ -3899,6 +4962,18 @@
           "avg20ValueEok": 492.4
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 70000.0,
+        "resistance20": 45950.0,
+        "closeVsResistancePct": -40.71,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -35.64
+      },
+      "patterns": [],
       "volume": 577928,
       "avg5ValueEok": 256.0,
       "range20Pct": 17.95,
@@ -3907,7 +4982,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/403870",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=403870"
     },
@@ -3956,6 +5031,18 @@
           "avg20ValueEok": 1175.0
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 618000.0,
+        "resistance20": 618000.0,
+        "closeVsResistancePct": -9.55,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": 0.0
+      },
+      "patterns": [],
       "volume": 146964,
       "avg5ValueEok": 598.4,
       "range20Pct": 22.81,
@@ -3964,7 +5051,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/277810",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=277810"
     },
@@ -4013,6 +5100,18 @@
           "avg20ValueEok": 259.1
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 89800.0,
+        "resistance20": 58300.0,
+        "closeVsResistancePct": -40.31,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -37.19
+      },
+      "patterns": [],
       "volume": 347613,
       "avg5ValueEok": 128.4,
       "range20Pct": 16.23,
@@ -4021,7 +5120,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/058470",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=058470"
     },
@@ -4070,6 +5169,18 @@
           "avg20ValueEok": 923.3
         }
       },
+      "breakoutState": "below",
+      "breakoutDetail": {
+        "state": "below",
+        "label": "돌파 전",
+        "resistance": 129900.0,
+        "resistance20": 129000.0,
+        "closeVsResistancePct": -12.55,
+        "breakoutBarsAgo": null,
+        "pullbackLowPct": null,
+        "recentHighVsResistancePct": -10.85
+      },
+      "patterns": [],
       "volume": 354605,
       "avg5ValueEok": 386.4,
       "range20Pct": 25.26,
@@ -4078,7 +5189,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:39:16+09:00",
+      "updatedAt": "2026-12-31T08:45:24+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/086790",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=086790"
     }

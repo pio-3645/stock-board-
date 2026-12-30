@@ -1723,6 +1723,35 @@ textarea.input {
 .scan-mock-line b.down { color: var(--down); }
 .scan-mock-memo { font-size: 12px; color: var(--text); line-height: 1.5; overflow-wrap: anywhere; }
 .scan-mock-del { min-height: 36px; padding: 0 10px; border-radius: 999px; background: var(--card); color: var(--red); font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+/* 돌파 상태 · 패턴 배지 · 패턴 참고표 */
+.scan-state { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.scan-state-badge { padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; line-height: 1.35; white-space: nowrap; }
+.scan-state-badge.retest_hold { background: var(--green-soft); color: var(--green); }
+.scan-state-badge.fresh_break { background: var(--amber-soft); color: var(--amber); }
+.scan-state-badge.failed_break { background: var(--red-soft); color: var(--red); }
+.scan-state-badge.near { background: var(--blue-soft); color: var(--blue); }
+.scan-state-badge.below { background: var(--tag-bg); color: var(--quiet); }
+.scan-state-num { font-size: 11px; color: var(--quiet); line-height: 1.45; }
+.scan-patterns { display: flex; flex-wrap: wrap; gap: 5px; }
+.scan-pattern-badge { background: var(--blue-soft); color: var(--blue); padding: 4px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; line-height: 1.35; }
+.scan-pattern-note { font-size: 11px; color: var(--quiet); line-height: 1.5; margin: 0; }
+.scan-pattern-note b { color: var(--text); font-weight: 800; }
+.scan-pt-warn { background: var(--amber-soft); color: var(--amber); border-radius: var(--radius-part); padding: 10px 12px; font-size: 11.5px; font-weight: 700; line-height: 1.55; margin: 8px 0; }
+.scan-pt-list { display: flex; flex-direction: column; }
+.scan-pt-row { display: grid; grid-template-columns: 18px 58px minmax(0, 1fr); align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--tag-bg); }
+.scan-pt-row:first-child { border-top: 0; }
+.scan-pt-rank { font-size: 11px; font-weight: 800; color: var(--quiet); text-align: center; }
+.scan-pt-svg svg { display: block; width: 100%; height: auto; color: var(--blue); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.scan-pt-main b { display: block; font-size: 12.5px; font-weight: 800; line-height: 1.35; }
+.scan-pt-main small { display: block; font-size: 11px; color: var(--quiet); line-height: 1.4; }
+.scan-rule-box { background: var(--blue-soft); border-radius: var(--radius-part); padding: 10px 12px; margin: 8px 0 10px; font-size: 12px; line-height: 1.55; }
+.scan-rule-box b { font-weight: 800; }
+.scan-rule-box ol { margin: 6px 0; padding-left: 18px; }
+.scan-rule-box li { margin: 2px 0; }
+.scan-rule-box small { color: var(--quiet); font-weight: 600; }
+.scan-rule-principle { margin: 6px 0 0; font-weight: 800; }
+.scan-rule-note { margin: 4px 0 0; font-size: 11px; color: var(--quiet); line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -2113,6 +2142,8 @@ textarea.input {
           <button type="button" class="chip" data-scan-filter="volume" aria-pressed="false">거래량↑</button>
           <button type="button" class="chip" data-scan-filter="breakout" aria-pressed="false">돌파 근접</button>
           <button type="button" class="chip" data-scan-filter="longTerm" aria-pressed="false">장기 회복</button>
+          <button type="button" class="chip" data-scan-filter="pattern" aria-pressed="false">패턴 있음</button>
+          <button type="button" class="chip" data-scan-filter="retest_hold" aria-pressed="false">지지 확인</button>
         </div>
         <div class="scan-sort-row">
           <label for="scanSort" class="scan-sort-label">정렬</label>
@@ -2122,6 +2153,23 @@ textarea.input {
             <option value="changePct">등락률순</option>
           </select>
         </div>
+        <div class="scan-sort-row">
+          <label for="scanPatternSelect" class="scan-sort-label">패턴</label>
+          <select id="scanPatternSelect" class="input scan-sort" aria-label="차트 패턴 필터">
+            <option value="">패턴 전체</option>
+            <option value="any">패턴 있음 (아무거나)</option>
+            <option value="cup_handle">컵앤핸들</option>
+            <option value="box_breakout">박스권 상단 돌파</option>
+            <option value="double_bottom_round">둥근 쌍바닥</option>
+            <option value="rounding_bottom">원형 바닥</option>
+            <option value="triple_bottom">삼중 바닥</option>
+            <option value="big_w">큰 W자 쌍바닥</option>
+            <option value="inverse_hns">역헤드앤숄더</option>
+            <option value="ascending_triangle">상승 삼각형</option>
+            <option value="high_tight_flag">높고 좁은 깃발</option>
+            <option value="falling_wedge">하락 쐐기</option>
+          </select>
+        </div>
       </div>
       <div id="scanList" class="scan-list"></div>
       <div id="scanEmpty" class="empty hidden">
@@ -2129,15 +2177,85 @@ textarea.input {
         <button type="button" class="btn-quiet" id="scanEmptyRetry">다시 불러오기</button>
       </div>
       <details class="chart-logic" id="scanLogic">
-        <summary>점수 계산 기준 (그대로 공개)</summary>
+        <summary>점수 계산 기준 · 돌파 확인 3원칙 (그대로 공개)</summary>
+        <div class="scan-rule-box" id="scanBreakoutRules">
+          <b>돌파 확인 3원칙</b> <small>(참고 이미지: @piru4o · @swing_kid_)</small>
+          <ol>
+            <li><b>가짜 돌파</b>: 저항선을 넘은 뒤 바로 선 안으로 되돌아와 마감 → 배지 <b>선 안 복귀 · 주의</b></li>
+            <li><b>진짜 돌파</b>: 저항선까지 눌린 뒤 선 위에서 지지 확인 → 배지 <b>돌파 후 지지 확인</b></li>
+            <li><b>확인 타이밍</b>: 뚫는 봉이 아니라 <b>되돌림·지지 확인 후</b></li>
+          </ol>
+          <p class="scan-rule-principle">원칙: 돌파한 봉에 바로 올라타지 마세요.</p>
+          <p class="scan-rule-note">카드의 돌파 상태 배지(돌파 후 지지 확인 / 돌파 직후 · 대기 / 선 안 복귀 · 주의 / 돌파 근접)는 저항선 대비 현재 가격 위치만 보여 주는 관찰 배지이며 매수·매도 지시가 아닙니다.</p>
+        </div>
         <ul>
           <li><b>월봉</b>: 종가 ≥ 200일선이고 200일선이 20일 전보다 하락하지 않으면 '장기선 회복', 최근 12개월 ±15% 안쪽·최근 3개월 월봉 변동 12% 이하·월봉 10개월선 기울기 -5% 이상이면 '바닥 횡보', 200일선 위에서 12개월 +20% 이상이면 '장기 상승'으로 봅니다.</li>
           <li><b>밀집</b>: 5·20·60일 이동평균선 밀집도(최대-최소)/20일선 ≤ 4.5% 또는 20일 고저 변동폭이 직전 20일보다 20% 이상 줄고 15% 이내.</li>
           <li><b>거래량</b>: 5일 평균 거래량 / 20일 평균 ≥ 1.8배 또는 당일 거래량 / 20일 평균 ≥ 2.0배 또는 최근 10일 하락일 평균 거래량이 상승일 평균의 0.8배 미만(매도 물량 감소).</li>
           <li><b>돌파</b>: 60일 고점 대비 -5% 이내(또는 20일 신고가)이고 최근 5일 평균 거래대금(종가×거래량 근사) ≥ 30억원.</li>
           <li><b>점수</b> = 위 4가지 중 맞는 개수(0~4점). 거래대금은 종가×거래량으로 근사하며 배당·분할은 원천 데이터 그대로입니다.</li>
+          <li><b>돌파 상태</b>: 저항선 = 직전 60일 고점(최근 5봉 제외). <b>돌파 후 지지 확인</b> = 최근 20봉 내 돌파 후 저항선 부근(-3%~+3%)까지 눌림 뒤 현재 종가가 저항선 위 유지, <b>돌파 직후 · 대기</b> = 돌파했지만 아직 눌림·지지 확인 전, <b>선 안 복귀 · 주의</b> = 최근 10봉 내 저항선을 넘었다가 현재 저항선 아래(-1% 미만)로 복귀, <b>돌파 근접</b> = 저항선 -5% 이내 접근.</li>
+          <li><b>패턴 배지</b>: 스윙 고점·저점·구간 고점·저점·변동폭·거래량 비교 같은 단순 규칙으로 모양을 근사 비교한 참고용입니다(규칙에 맞지 않으면 표시하지 않음).</li>
         </ul>
         <p class="note">지연·종가 데이터 기준의 기술적 조건 점수이며, 매수·매도 추천이 아닙니다. 공시·실적·뉴스는 별도로 확인해 주세요.</p>
+      </details>
+
+      <details class="chart-logic" id="scanPatternTable">
+        <summary>차트 패턴 10종 참고표 (규칙 기반 근사 감지 · 이미지 요약)</summary>
+        <p class="scan-pt-warn">이미지 속 성공률 수치는 출처 미검증 외부 요약 자료(@10bagger_ · 텐배거)이며, 실제 '돌파 전' 진입 시에는 실패·가짜 돌파가 훨씬 많습니다. 과거 통계는 미래 수익을 보장하지 않습니다.</p>
+        <p class="note" style="margin:0 0 4px;">아래 10가지는 일봉 모양을 단순 규칙으로 근사 비교한 참고용 목록이에요. 카드의 패턴 배지는 같은 기준으로 붙고, 규칙에 맞지 않으면 붙지 않아요.</p>
+        <div class="scan-pt-list">
+          <div class="scan-pt-row">
+            <span class="scan-pt-rank">1</span>
+            <span class="scan-pt-svg"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M4 10 L14 31 C22 41 40 41 47 29 L51 23 L56 30 L66 8"/></svg></span>
+            <span class="scan-pt-main"><b>컵앤핸들</b><small>상승률 54% · 성공률 95% · 추세 지속·반전</small></span>
+          </div>
+          <div class="scan-pt-row">
+            <span class="scan-pt-rank">2</span>
+            <span class="scan-pt-svg"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M4 32 L12 15 L20 32 L28 15 L36 32 L44 15 L52 32 L60 15 L66 6"/></svg></span>
+            <span class="scan-pt-main"><b>박스권 상단 돌파</b><small>상승률 51% · 성공률 85% · 추세 지속</small></span>
+          </div>
+          <div class="scan-pt-row">
+            <span class="scan-pt-rank">3</span>
+            <span class="scan-pt-svg"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M4 9 L11 29 C15 37 21 37 26 28 L33 17 L40 28 C45 37 51 37 55 28 L61 14 L67 8"/></svg></span>
+            <span class="scan-pt-main"><b>둥근 쌍바닥</b><small>상승률 50% · 성공률 88% · 바닥 반전</small></span>
+          </div>
+          <div class="scan-pt-row">
+            <span class="scan-pt-rank">4</span>
+            <span class="scan-pt-svg"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M5 9 C14 42 52 42 66 8"/></svg></span>
+            <span class="scan-pt-main"><b>원형 바닥</b><small>상승률 48% · 성공률 96% · 바닥 반전</small></span>
+          </div>
+          <div class="scan-pt-row">
+            <span class="scan-pt-rank">5</span>
+            <span class="scan-pt-svg"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M4 11 L11 32 L19 16 L27 32 L35 16 L43 32 L51 16 L59 32 L66 8"/></svg></span>
+            <span class="scan-pt-main"><b>삼중 바닥</b><small>상승률 46% · 성공률 87% · 바닥 반전</small></span>
+          </div>
+          <div class="scan-pt-row">
+            <span class="scan-pt-rank">6</span>
+            <span class="scan-pt-svg"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M4 9 L14 35 L28 15 L40 36 L54 13 L67 6"/></svg></span>
+            <span class="scan-pt-main"><b>큰 W자 쌍바닥</b><small>상승률 46% · 성공률 91% · 바닥 반전</small></span>
+          </div>
+          <div class="scan-pt-row">
+            <span class="scan-pt-rank">7</span>
+            <span class="scan-pt-svg"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M4 8 L12 22 L20 12 L32 36 L44 12 L52 23 L60 12 L68 6"/></svg></span>
+            <span class="scan-pt-main"><b>역헤드앤숄더</b><small>상승률 45% · 성공률 89% · 바닥 반전</small></span>
+          </div>
+          <div class="scan-pt-row">
+            <span class="scan-pt-rank">8</span>
+            <span class="scan-pt-svg"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M6 35 L14 15 L22 30 L30 15 L38 26 L46 15 L54 22 L61 15 L67 7"/><path d="M4 14 L64 14" stroke-dasharray="4 3" opacity=".55"/></svg></span>
+            <span class="scan-pt-main"><b>상승 삼각형</b><small>상승률 43% · 성공률 83% · 추세 지속</small></span>
+          </div>
+          <div class="scan-pt-row">
+            <span class="scan-pt-rank">9</span>
+            <span class="scan-pt-svg"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M4 36 L16 8 L22 16 L30 11 L38 18 L46 12 L54 18 L66 4"/></svg></span>
+            <span class="scan-pt-main"><b>높고 좁은 깃발</b><small>상승률 39% · 성공률 85% · 급등 지속</small></span>
+          </div>
+          <div class="scan-pt-row">
+            <span class="scan-pt-rank">10</span>
+            <span class="scan-pt-svg"><svg viewBox="0 0 72 44" aria-hidden="true"><path d="M6 6 L14 24 L22 12 L32 30 L40 20 L48 34 L56 26 L67 5"/></svg></span>
+            <span class="scan-pt-main"><b>하락 쐐기</b><small>상승률 38% · 성공률 - · 하락 반전·지속</small></span>
+          </div>
+        </div>
       </details>
     </section>
 
@@ -6466,6 +6584,7 @@ textarea.input {
   let scannerMeta = { fetchedAt: null, offline: false, error: null, loading: false };
   let scanFilter = 'all';
   let scanSortMode = 'score';
+  let scanPatternFilter = '';
   let scanMockDraft = null;
 
   function scanStocks() {
@@ -6510,6 +6629,9 @@ textarea.input {
     if (d.source_label) parts.push(d.source_label);
     return parts.join(' · ');
   }
+  function scanPatterns(s) {
+    return s && Array.isArray(s.patterns) ? s.patterns : [];
+  }
   function scanMatchFilter(s, f) {
     const c = s.checks || {};
     if (f === 'score3') return (Number(s.score) || 0) >= 3;
@@ -6517,13 +6639,61 @@ textarea.input {
     if (f === 'volume') return !!(c.volume && c.volume.ok);
     if (f === 'breakout') return !!(c.breakout && c.breakout.ok);
     if (f === 'longTerm') return !!(c.longTerm && c.longTerm.ok);
+    if (f === 'pattern') return scanPatterns(s).length > 0;
+    if (f === 'retest_hold') return (s.breakoutState || (s.breakoutDetail && s.breakoutDetail.state)) === 'retest_hold';
     return true;
+  }
+  function scanMatchPattern(s) {
+    if (!scanPatternFilter) return true;
+    const pats = scanPatterns(s);
+    if (scanPatternFilter === 'any') return pats.length > 0;
+    return pats.some(function (p) { return p && p.id === scanPatternFilter; });
   }
   function scanCompare(a, b) {
     const n = function (x) { return Number(x) || 0; };
     if (scanSortMode === 'volRatio') return n(b.volRatio) - n(a.volRatio) || n(b.score) - n(a.score);
     if (scanSortMode === 'changePct') return n(b.changePct) - n(a.changePct) || n(b.score) - n(a.score);
     return n(b.score) - n(a.score) || n(b.volRatio) - n(a.volRatio) || n(b.boxPosPct) - n(a.boxPosPct);
+  }
+  const SCAN_STATE_LABEL = {
+    retest_hold: '돌파 후 지지 확인',
+    fresh_break: '돌파 직후 · 대기',
+    failed_break: '선 안 복귀 · 주의',
+    near: '돌파 근접',
+    below: '돌파 전'
+  };
+  function scanBreakoutRowHtml(s) {
+    const d = s.breakoutDetail || {};
+    const st = s.breakoutState || d.state || 'below';
+    if (st === 'below') return '';
+    const label = d.label || SCAN_STATE_LABEL[st] || SCAN_STATE_LABEL.below;
+    const parts = [];
+    if (d.resistance != null) {
+      parts.push('저항 ' + fmtKrw(Number(d.resistance)) + ' 대비 ' + (d.closeVsResistancePct != null ? fmtPct(Number(d.closeVsResistancePct), true) : '—'));
+    }
+    if ((st === 'retest_hold' || st === 'fresh_break') && d.breakoutBarsAgo != null) {
+      parts.push(d.breakoutBarsAgo === 0 ? '오늘 돌파' : '돌파 ' + d.breakoutBarsAgo + '봉 전');
+    }
+    if (st === 'retest_hold' && d.pullbackLowPct != null) {
+      parts.push('눌림 저점 ' + fmtPct(Number(d.pullbackLowPct), true));
+    }
+    if (st === 'failed_break' && d.recentHighVsResistancePct != null) {
+      parts.push('최근 고점 ' + fmtPct(Number(d.recentHighVsResistancePct), true));
+    }
+    return '<div class="scan-state"><span class="scan-state-badge ' + esc(st) + '">' + esc(label) + '</span>' +
+      (parts.length ? '<span class="scan-state-num">' + esc(parts.join(' · ')) + '</span>' : '') + '</div>';
+  }
+  function scanPatternsHtml(s) {
+    const pats = scanPatterns(s);
+    if (!pats.length) return '';
+    const badges = pats.map(function (p) {
+      return '<span class="scan-pattern-badge" title="' + esc(p.type || '규칙 기반 근사 감지') + '">' + esc(p.name || p.id || '') + '</span>';
+    }).join('');
+    const notes = pats.map(function (p) {
+      return '<div><b>' + esc(p.name || '') + '</b> ' + esc(p.basis || '') + '</div>';
+    }).join('');
+    return '<div class="scan-patterns">' + badges + '</div>' +
+      '<div class="scan-pattern-note"><div>규칙 기반 근사 감지(참고용)</div>' + notes + '</div>';
   }
   function scanCardHtml(s, watched) {
     const c = s.checks || {};
@@ -6564,12 +6734,14 @@ textarea.input {
           '<span class="scan-price">' + (Number.isFinite(Number(s.close)) ? fmtKrw(Number(s.close)) : '—') + '</span>' +
           '<span class="scan-chg ' + pnlClass(chg) + '">' + fmtPct(chg, true) + '</span>' +
         '</div>' +
+        scanBreakoutRowHtml(s) +
         '<div class="scan-badges">' +
           badge('longTerm', '월봉', trendLabel) +
           badge('energy', '밀집', energyLabel) +
           badge('volume', '거래량', volTag) +
           badge('breakout', '돌파', box) +
         '</div>' +
+        scanPatternsHtml(s) +
         '<div class="scan-stats">' +
           '<div class="scan-stat"><span>거래량 배수(5일/20일)</span><b>' + esc(volRatioTxt) + (volRatioTxt === '—' ? '' : '배') + '</b></div>' +
           '<div class="scan-stat"><span>이평 밀집도</span><b>' + esc(spread) + '</b></div>' +
@@ -6638,6 +6810,8 @@ textarea.input {
     });
     const sortEl = $('scanSort');
     if (sortEl && sortEl.value !== scanSortMode) sortEl.value = scanSortMode;
+    const patSel = $('scanPatternSelect');
+    if (patSel && patSel.value !== scanPatternFilter) patSel.value = scanPatternFilter;
     const metaEl = $('scanMeta');
     if (metaEl) metaEl.textContent = scanMetaText();
     const emptyEl = $('scanEmpty');
@@ -6646,7 +6820,7 @@ textarea.input {
     const stocks = scanStocks();
     const watched = {};
     readAll('watch:').forEach(function (w) { if (w.ticker) watched[String(w.ticker).toUpperCase()] = true; });
-    const items = stocks.filter(function (s) { return scanMatchFilter(s, scanFilter); }).sort(scanCompare);
+    const items = stocks.filter(function (s) { return scanMatchFilter(s, scanFilter) && scanMatchPattern(s); }).sort(scanCompare);
     if (!items.length) {
       listEl.innerHTML = '';
       if (emptyEl) emptyEl.classList.remove('hidden');
@@ -6785,6 +6959,13 @@ textarea.input {
   if (scanSortEl) {
     scanSortEl.addEventListener('change', function () {
       scanSortMode = scanSortEl.value || 'score';
+      renderScanner();
+    });
+  }
+  const scanPatternSel = $('scanPatternSelect');
+  if (scanPatternSel) {
+    scanPatternSel.addEventListener('change', function () {
+      scanPatternFilter = scanPatternSel.value || '';
       renderScanner();
     });
   }
