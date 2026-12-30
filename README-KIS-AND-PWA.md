@@ -141,6 +141,17 @@ data/quotes.json 커밋·푸시 (github-actions[bot])
 - ⚠️ **60일 규칙**: 공개 저장소에서 60일간 저장소 활동이 없으면 예약 워크플로가 자동 비활성화됩니다(GitHub Docs). 이 워크플로는 실행될 때마다 `data/quotes.json` 을 커밋하므로 평소에는 활동이 계속 쌓입니다. 만약 Actions 탭에 `This scheduled workflow is disabled…` 안내가 보이면 **Enable workflow** 를 누르거나 **Run workflow** 를 한 번 눌러 주세요.
 - `workflow_dispatch` 가 있어서 Actions 탭의 **Run workflow** 로 언제든 수동 실행할 수 있습니다.
 
+### 후보 스캐너 자동 갱신 (기존 `update-quotes.yml` 안에서 실행) — 2026-12-31 추가
+
+- 앱의 **후보** 탭은 `data/scanner.json` 을 읽어요. 이 파일은 `python scripts/scan_candidates.py` 가 만듭니다(표준 라이브러리만 사용).
+- 실행 시각: 기존 `update-quotes.yml` 의 예약 실행 중 **16:05 KST(한국장 마감 후 종가 확정)** 와 **Actions 화면의 수동 Run workflow** 때 `fetch_quotes.py` 가 같은 파이썬으로 스캐너를 실행하고 `data/scanner.json` 을 커밋·푸시합니다(하루 1회 + 수동). 어제 종가 반영이 빠져 있으면 장 시작 전 08:25 실행에서 보충합니다. (Pickle GitHub 앱은 `workflows` 권한이 없어 워크플로 파일을 새로 추가할 수 없어, 기존 시세 워크플로 안에서 돌도록 넣었습니다.)
+- 스캐너만 로컬에서 돌리기:`python scripts/scan_candidates.py --verbose`, 시세와 같이:`python scripts/fetch_quotes.py --with-scanner`.
+- 유니버스: 네이버페이 증권 시가총액 상위(코스피 45 + 코스닥 25, ETF 제외) + `watchlist.config.json` 의 국내(KR) 종목 = 보통 70여 종목.
+- 데이터: 네이버 금융 일봉 3년치(`api.finance.naver.com/siseJson.naver`)를 먼저 받고, 실패한 종목은 Yahoo Finance chart(`{코드}.KS`/`.KQ`)로 재시도합니다. 0.12초 간격 · 실패 종목은 `universe.errors` 에 기록하고 나머지는 계속 진행합니다.
+- 점수(0~4점): ① 장기 추세(200일선·월봉 10개월선·12개월 등락) ② 에너지 응축(5·20·60일 이평 밀집도·20일 변동폭 축소) ③ 거래량 신호(5일/20일 ≥ 1.8배·당일 ≥ 2.0배·하락일 거래량 감소) ④ 돌파/거래대금(60일 고점 -5% 이내 또는 20일 신고가 + 5일 평균 거래대금 ≥ 30억원). 기준값은 `scripts/scan_candidates.py` 의 `THRESHOLDS` 와 `scanner.json` 의 `criteria` 에 그대로 적혀 있습니다.
+- ⚠️ 기술적 조건 점수는 **참고용**이며 매수·매도 추천이 아닙니다. 공시·실적·뉴스는 별도로 확인해 주세요. 앱의 **모의 기록(검증용)** 으로 2~4주 지켜보는 용도입니다.
+- 빠른 확인은 `python scripts/scan_candidates.py --kospi 5 --kosdaq 5 --out /tmp/scanner.json`.
+
 ---
 
 ## 4부. 한국투자증권 KIS Developers Open API — 공식 확인 팩트 (2026-12-28 기준)

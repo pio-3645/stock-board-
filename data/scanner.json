@@ -1,0 +1,4086 @@
+{
+  "schema": 1,
+  "status": "ok",
+  "source": "naver+yahoo-fallback",
+  "source_label": "네이버페이 증권 시가총액·일봉 (무료 공개, 실패 시 Yahoo 대체)",
+  "updated_at": "2026-12-31T08:37:43+09:00",
+  "updated_at_kst": "2026-12-31T08:37:43+09:00",
+  "universe": {
+    "requested": 71,
+    "success": 71,
+    "failed": 0,
+    "universeErrors": [],
+    "errors": []
+  },
+  "criteria": {
+    "longTerm": "장기 추세: 종가 ≥ 200일선이고 200일선이 20일 전보다 하락하지 않았으면 '장기선 회복'. 최근 12개월 등락 ±15% 이내·최근 3개월 월봉 변동 12% 이내·월봉 10개월선 기울기 -5% 이상이면 '바닥 횡보'. 종가 > 200일선이고 12개월 +20% 이상이면 '장기 상승'. 그 외 '장기 하락'.",
+    "energy": "에너지 응축: 5·20·60일 이평선 밀집도 (최대-최소)/20일선 ≤ 4.5% 또는 20일 고저 변동폭이 직전 20일보다 20% 이상 축소되고 15% 이내.",
+    "volume": "거래량 신호: 최근 5일 평균 거래량 / 20일 평균 ≥ 1.8배 또는 당일 거래량 / 20일 평균 ≥ 2.0배 또는 최근 10일 하락일 평균 거래량 < 상승일 평균 × 0.8(매도 물량 감소).",
+    "breakout": "돌파/거래대금: 60일 고점 대비 -5% 이내(또는 20일 신고가)이고 최근 5일 평균 거래대금(종가×거래량 근사) ≥ 30억원."
+  },
+  "thresholds": {
+    "energy_ma_spread_pct": 4.5,
+    "energy_range20_pct": 15.0,
+    "energy_range_contract_ratio": 0.8,
+    "volume_ratio_5v20": 1.8,
+    "volume_ratio_1v20": 2.0,
+    "down_volume_ratio": 0.8,
+    "breakout_box_pos_pct": -5.0,
+    "breakout_min_value_eok": 30.0,
+    "monthly_base_ret12m_abs_pct": 15.0,
+    "monthly_base_3m_range_pct": 12.0,
+    "monthly_base_slope_pct": -5.0,
+    "ma200_turn_tolerance": 0.998,
+    "min_bars": 120
+  },
+  "disclaimer": "차트·거래량 조건 일치 참고 후보 (공시·뉴스 별도 확인 필수, 모의 검증용). 매수·매도 추천이 아닙니다.",
+  "stocks": [
+    {
+      "code": "086520",
+      "name": "에코프로",
+      "market": "KOSDAQ",
+      "close": 78700.0,
+      "changePct": 7.81,
+      "volRatio": 1.12,
+      "maSpreadPct": 3.33,
+      "boxPosPct": -18.61,
+      "monthlyTrend": "base",
+      "score": 3,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "바닥 횡보",
+          "monthlyTrend": "base",
+          "ma200": 101512.5,
+          "ma200Up": false,
+          "ret12mPct": -12.46,
+          "monthlySlopePct": 19.82,
+          "last3mRangePct": 10.52
+        },
+        "energy": {
+          "ok": true,
+          "label": "이평 밀집",
+          "maSpreadPct": 3.33,
+          "range20Pct": 16.52,
+          "rangePrev20Pct": 24.9
+        },
+        "volume": {
+          "ok": true,
+          "label": "거래량 급증",
+          "volRatio": 1.12,
+          "volLastRatio": 2.34,
+          "downVolRatio": 0.63
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -18.61,
+          "box20PosPct": -0.76,
+          "avg5ValueEok": 504.5,
+          "avg20ValueEok": 446.3
+        }
+      },
+      "volume": 1429690,
+      "avg5ValueEok": 504.5,
+      "range20Pct": 16.52,
+      "ret12mPct": -12.46,
+      "ma200": 101512.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/086520",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=086520"
+    },
+    {
+      "code": "068270",
+      "name": "셀트리온",
+      "market": "KOSPI",
+      "close": 232000.0,
+      "changePct": 3.57,
+      "volRatio": 1.05,
+      "maSpreadPct": 6.65,
+      "boxPosPct": -0.85,
+      "monthlyTrend": "recovery",
+      "score": 3,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기선 회복",
+          "monthlyTrend": "recovery",
+          "ma200": 190879.3,
+          "ma200Up": true,
+          "ret12mPct": 16.18,
+          "monthlySlopePct": 11.15,
+          "last3mRangePct": 19.47
+        },
+        "energy": {
+          "ok": true,
+          "label": "변동폭 축소",
+          "maSpreadPct": 6.65,
+          "range20Pct": 12.5,
+          "rangePrev20Pct": 17.34
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 1.05,
+          "volLastRatio": 1.5,
+          "downVolRatio": 0.91
+        },
+        "breakout": {
+          "ok": true,
+          "label": "박스 상단 근접",
+          "boxPosPct": -0.85,
+          "box20PosPct": -0.85,
+          "avg5ValueEok": 1145.0,
+          "avg20ValueEok": 1072.7
+        }
+      },
+      "volume": 736560,
+      "avg5ValueEok": 1145.0,
+      "range20Pct": 12.5,
+      "ret12mPct": 16.18,
+      "ma200": 190879.3,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/068270",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=068270"
+    },
+    {
+      "code": "138040",
+      "name": "메리츠금융지주",
+      "market": "KOSPI",
+      "close": 138700.0,
+      "changePct": 0.29,
+      "volRatio": 0.85,
+      "maSpreadPct": 6.12,
+      "boxPosPct": -3.68,
+      "monthlyTrend": "uptrend",
+      "score": 3,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기 상승",
+          "monthlyTrend": "uptrend",
+          "ma200": 119367.5,
+          "ma200Up": true,
+          "ret12mPct": 28.19,
+          "monthlySlopePct": 4.2,
+          "last3mRangePct": 6.98
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 6.12,
+          "range20Pct": 20.12,
+          "rangePrev20Pct": 21.79
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.85,
+          "volLastRatio": 1.01,
+          "downVolRatio": 0.5
+        },
+        "breakout": {
+          "ok": true,
+          "label": "박스 상단 근접",
+          "boxPosPct": -3.68,
+          "box20PosPct": -3.68,
+          "avg5ValueEok": 239.5,
+          "avg20ValueEok": 266.9
+        }
+      },
+      "volume": 208884,
+      "avg5ValueEok": 239.5,
+      "range20Pct": 20.12,
+      "ret12mPct": 28.19,
+      "ma200": 119367.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/138040",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=138040"
+    },
+    {
+      "code": "005490",
+      "name": "POSCO홀딩스",
+      "market": "KOSPI",
+      "close": 291500.0,
+      "changePct": 3.37,
+      "volRatio": 0.84,
+      "maSpreadPct": 1.83,
+      "boxPosPct": -8.76,
+      "monthlyTrend": "base",
+      "score": 3,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "바닥 횡보",
+          "monthlyTrend": "base",
+          "ma200": 333640.0,
+          "ma200Up": false,
+          "ret12mPct": -3.64,
+          "monthlySlopePct": 8.19,
+          "last3mRangePct": 10.73
+        },
+        "energy": {
+          "ok": true,
+          "label": "이평 밀집",
+          "maSpreadPct": 1.83,
+          "range20Pct": 12.35,
+          "rangePrev20Pct": 15.97
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.84,
+          "volLastRatio": 1.14,
+          "downVolRatio": 0.75
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -8.76,
+          "box20PosPct": -0.85,
+          "avg5ValueEok": 513.5,
+          "avg20ValueEok": 603.2
+        }
+      },
+      "volume": 246863,
+      "avg5ValueEok": 513.5,
+      "range20Pct": 12.35,
+      "ret12mPct": -3.64,
+      "ma200": 333640.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/005490",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=005490"
+    },
+    {
+      "code": "360750",
+      "name": "TIGER 미국S&P500",
+      "market": "KOSPI",
+      "close": 24510.0,
+      "changePct": -0.06,
+      "volRatio": 0.74,
+      "maSpreadPct": 3.04,
+      "boxPosPct": -5.72,
+      "monthlyTrend": "base",
+      "score": 3,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "바닥 횡보",
+          "monthlyTrend": "base",
+          "ma200": 25964.53,
+          "ma200Up": false,
+          "ret12mPct": 0.37,
+          "monthlySlopePct": 12.9,
+          "last3mRangePct": 4.56
+        },
+        "energy": {
+          "ok": true,
+          "label": "이평 밀집",
+          "maSpreadPct": 3.04,
+          "range20Pct": 7.0,
+          "rangePrev20Pct": 9.22
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.74,
+          "volLastRatio": 0.67,
+          "downVolRatio": 0.8
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -5.72,
+          "box20PosPct": -0.49,
+          "avg5ValueEok": 4305.0,
+          "avg20ValueEok": 5652.9
+        }
+      },
+      "volume": 15895329,
+      "avg5ValueEok": 4305.0,
+      "range20Pct": 7.0,
+      "ret12mPct": 0.37,
+      "ma200": 25964.53,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/360750",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=360750"
+    },
+    {
+      "code": "316140",
+      "name": "우리금융지주",
+      "market": "KOSPI",
+      "close": 30050.0,
+      "changePct": -1.48,
+      "volRatio": 0.58,
+      "maSpreadPct": 3.22,
+      "boxPosPct": -11.36,
+      "monthlyTrend": "base",
+      "score": 3,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "바닥 횡보",
+          "monthlyTrend": "base",
+          "ma200": 32162.5,
+          "ma200Up": false,
+          "ret12mPct": 7.71,
+          "monthlySlopePct": 20.89,
+          "last3mRangePct": 3.91
+        },
+        "energy": {
+          "ok": true,
+          "label": "이평 밀집",
+          "maSpreadPct": 3.22,
+          "range20Pct": 20.97,
+          "rangePrev20Pct": 10.03
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.58,
+          "volLastRatio": 0.7,
+          "downVolRatio": 0.78
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -11.36,
+          "box20PosPct": -11.36,
+          "avg5ValueEok": 318.9,
+          "avg20ValueEok": 559.8
+        }
+      },
+      "volume": 1271316,
+      "avg5ValueEok": 318.9,
+      "range20Pct": 20.97,
+      "ret12mPct": 7.71,
+      "ma200": 32162.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/316140",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=316140"
+    },
+    {
+      "code": "055550",
+      "name": "신한지주",
+      "market": "KOSPI",
+      "close": 86200.0,
+      "changePct": -1.49,
+      "volRatio": 0.55,
+      "maSpreadPct": 2.57,
+      "boxPosPct": -18.37,
+      "monthlyTrend": "base",
+      "score": 3,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "바닥 횡보",
+          "monthlyTrend": "base",
+          "ma200": 97522.0,
+          "ma200Up": false,
+          "ret12mPct": 8.98,
+          "monthlySlopePct": 30.15,
+          "last3mRangePct": 4.25
+        },
+        "energy": {
+          "ok": true,
+          "label": "이평 밀집",
+          "maSpreadPct": 2.57,
+          "range20Pct": 19.03,
+          "rangePrev20Pct": 10.6
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.55,
+          "volLastRatio": 0.59,
+          "downVolRatio": 0.76
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -18.37,
+          "box20PosPct": -7.81,
+          "avg5ValueEok": 448.5,
+          "avg20ValueEok": 811.2
+        }
+      },
+      "volume": 559742,
+      "avg5ValueEok": 448.5,
+      "range20Pct": 19.03,
+      "ret12mPct": 8.98,
+      "ma200": 97522.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/055550",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=055550"
+    },
+    {
+      "code": "000250",
+      "name": "삼천당제약",
+      "market": "KOSDAQ",
+      "close": 259000.0,
+      "changePct": 11.16,
+      "volRatio": 1.61,
+      "maSpreadPct": 12.07,
+      "boxPosPct": -2.63,
+      "monthlyTrend": "down",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 297150.0,
+          "ma200Up": false,
+          "ret12mPct": 2.17,
+          "monthlySlopePct": 1.23,
+          "last3mRangePct": 37.02
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 12.07,
+          "range20Pct": 33.17,
+          "rangePrev20Pct": 48.48
+        },
+        "volume": {
+          "ok": true,
+          "label": "거래량 급증",
+          "volRatio": 1.61,
+          "volLastRatio": 3.09,
+          "downVolRatio": 0.57
+        },
+        "breakout": {
+          "ok": true,
+          "label": "박스 상단 근접",
+          "boxPosPct": -2.63,
+          "box20PosPct": -2.63,
+          "avg5ValueEok": 498.5,
+          "avg20ValueEok": 281.0
+        }
+      },
+      "volume": 416013,
+      "avg5ValueEok": 498.5,
+      "range20Pct": 33.17,
+      "ret12mPct": 2.17,
+      "ma200": 297150.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/000250",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=000250"
+    },
+    {
+      "code": "140410",
+      "name": "메지온",
+      "market": "KOSDAQ",
+      "close": 80200.0,
+      "changePct": -2.08,
+      "volRatio": 1.57,
+      "maSpreadPct": 19.16,
+      "boxPosPct": -3.37,
+      "monthlyTrend": "down",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 69778.5,
+          "ma200Up": false,
+          "ret12mPct": -21.76,
+          "monthlySlopePct": -8.5,
+          "last3mRangePct": 44.1
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 19.16,
+          "range20Pct": 29.3,
+          "rangePrev20Pct": 32.77
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 1.57,
+          "volLastRatio": 1.05,
+          "downVolRatio": 0.7
+        },
+        "breakout": {
+          "ok": true,
+          "label": "박스 상단 근접",
+          "boxPosPct": -3.37,
+          "box20PosPct": -3.37,
+          "avg5ValueEok": 318.0,
+          "avg20ValueEok": 182.9
+        }
+      },
+      "volume": 278037,
+      "avg5ValueEok": 318.0,
+      "range20Pct": 29.3,
+      "ret12mPct": -21.76,
+      "ma200": 69778.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/140410",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=140410"
+    },
+    {
+      "code": "086280",
+      "name": "현대글로비스",
+      "market": "KOSPI",
+      "close": 228500.0,
+      "changePct": 0.88,
+      "volRatio": 1.04,
+      "maSpreadPct": 12.27,
+      "boxPosPct": -3.59,
+      "monthlyTrend": "uptrend",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기 상승",
+          "monthlyTrend": "uptrend",
+          "ma200": 208677.5,
+          "ma200Up": false,
+          "ret12mPct": 28.3,
+          "monthlySlopePct": 15.16,
+          "last3mRangePct": 22.85
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 12.27,
+          "range20Pct": 14.88,
+          "rangePrev20Pct": 11.93
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 1.04,
+          "volLastRatio": 0.74,
+          "downVolRatio": 0.91
+        },
+        "breakout": {
+          "ok": true,
+          "label": "박스 상단 근접",
+          "boxPosPct": -3.59,
+          "box20PosPct": -3.59,
+          "avg5ValueEok": 359.8,
+          "avg20ValueEok": 333.0
+        }
+      },
+      "volume": 112467,
+      "avg5ValueEok": 359.8,
+      "range20Pct": 14.88,
+      "ret12mPct": 28.3,
+      "ma200": 208677.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/086280",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=086280"
+    },
+    {
+      "code": "018260",
+      "name": "삼성에스디에스",
+      "market": "KOSPI",
+      "close": 299000.0,
+      "changePct": 1.18,
+      "volRatio": 0.82,
+      "maSpreadPct": 23.74,
+      "boxPosPct": -5.08,
+      "monthlyTrend": "uptrend",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기 상승",
+          "monthlyTrend": "uptrend",
+          "ma200": 211024.0,
+          "ma200Up": true,
+          "ret12mPct": 68.83,
+          "monthlySlopePct": 30.95,
+          "last3mRangePct": 42.07
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 23.74,
+          "range20Pct": 34.45,
+          "rangePrev20Pct": 32.63
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.82,
+          "volLastRatio": 0.98,
+          "downVolRatio": 0.61
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -5.08,
+          "box20PosPct": -5.08,
+          "avg5ValueEok": 1594.5,
+          "avg20ValueEok": 1827.2
+        }
+      },
+      "volume": 640162,
+      "avg5ValueEok": 1594.5,
+      "range20Pct": 34.45,
+      "ret12mPct": 68.83,
+      "ma200": 211024.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/018260",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=018260"
+    },
+    {
+      "code": "031980",
+      "name": "피에스케이홀딩스",
+      "market": "KOSDAQ",
+      "close": 152500.0,
+      "changePct": -0.46,
+      "volRatio": 0.82,
+      "maSpreadPct": 8.84,
+      "boxPosPct": -31.15,
+      "monthlyTrend": "uptrend",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기 상승",
+          "monthlyTrend": "uptrend",
+          "ma200": 133103.5,
+          "ma200Up": true,
+          "ret12mPct": 199.61,
+          "monthlySlopePct": 181.83,
+          "last3mRangePct": 21.1
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 8.84,
+          "range20Pct": 33.57,
+          "rangePrev20Pct": 45.67
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.82,
+          "volLastRatio": 0.92,
+          "downVolRatio": 0.76
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -31.15,
+          "box20PosPct": -8.9,
+          "avg5ValueEok": 224.4,
+          "avg20ValueEok": 250.0
+        }
+      },
+      "volume": 163026,
+      "avg5ValueEok": 224.4,
+      "range20Pct": 33.57,
+      "ret12mPct": 199.61,
+      "ma200": 133103.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/031980",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=031980"
+    },
+    {
+      "code": "051910",
+      "name": "LG화학",
+      "market": "KOSPI",
+      "close": 287500.0,
+      "changePct": 3.05,
+      "volRatio": 0.78,
+      "maSpreadPct": 11.25,
+      "boxPosPct": -3.2,
+      "monthlyTrend": "down",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 288873.5,
+          "ma200Up": false,
+          "ret12mPct": -12.88,
+          "monthlySlopePct": -7.26,
+          "last3mRangePct": 25.89
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 11.25,
+          "range20Pct": 28.0,
+          "rangePrev20Pct": 29.07
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.78,
+          "volLastRatio": 1.45,
+          "downVolRatio": 0.55
+        },
+        "breakout": {
+          "ok": true,
+          "label": "박스 상단 근접",
+          "boxPosPct": -3.2,
+          "box20PosPct": -3.2,
+          "avg5ValueEok": 429.7,
+          "avg20ValueEok": 513.4
+        }
+      },
+      "volume": 289510,
+      "avg5ValueEok": 429.7,
+      "range20Pct": 28.0,
+      "ret12mPct": -12.88,
+      "ma200": 288873.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/051910",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=051910"
+    },
+    {
+      "code": "012330",
+      "name": "현대모비스",
+      "market": "KOSPI",
+      "close": 464000.0,
+      "changePct": 0.65,
+      "volRatio": 0.74,
+      "maSpreadPct": 22.48,
+      "boxPosPct": -0.64,
+      "monthlyTrend": "uptrend",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기 상승",
+          "monthlyTrend": "uptrend",
+          "ma200": 448105.0,
+          "ma200Up": false,
+          "ret12mPct": 24.73,
+          "monthlySlopePct": 32.79,
+          "last3mRangePct": 34.93
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 22.48,
+          "range20Pct": 29.96,
+          "rangePrev20Pct": 19.01
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.74,
+          "volLastRatio": 0.48,
+          "downVolRatio": 0.84
+        },
+        "breakout": {
+          "ok": true,
+          "label": "박스 상단 근접",
+          "boxPosPct": -0.64,
+          "box20PosPct": -0.64,
+          "avg5ValueEok": 1340.0,
+          "avg20ValueEok": 1617.2
+        }
+      },
+      "volume": 193348,
+      "avg5ValueEok": 1340.0,
+      "range20Pct": 29.96,
+      "ret12mPct": 24.73,
+      "ma200": 448105.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/012330",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=012330"
+    },
+    {
+      "code": "028300",
+      "name": "HLB",
+      "market": "KOSDAQ",
+      "close": 30050.0,
+      "changePct": 3.09,
+      "volRatio": 0.72,
+      "maSpreadPct": 17.64,
+      "boxPosPct": -40.73,
+      "monthlyTrend": "down",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 41907.25,
+          "ma200Up": false,
+          "ret12mPct": -44.25,
+          "monthlySlopePct": -11.85,
+          "last3mRangePct": 34.03
+        },
+        "energy": {
+          "ok": true,
+          "label": "변동폭 축소",
+          "maSpreadPct": 17.64,
+          "range20Pct": 13.48,
+          "rangePrev20Pct": 30.33
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.72,
+          "volLastRatio": 1.05,
+          "downVolRatio": 0.68
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -40.73,
+          "box20PosPct": -0.5,
+          "avg5ValueEok": 75.9,
+          "avg20ValueEok": 103.8
+        }
+      },
+      "volume": 383963,
+      "avg5ValueEok": 75.9,
+      "range20Pct": 13.48,
+      "ret12mPct": -44.25,
+      "ma200": 41907.25,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/028300",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=028300"
+    },
+    {
+      "code": "011200",
+      "name": "HMM",
+      "market": "KOSPI",
+      "close": 24550.0,
+      "changePct": 4.03,
+      "volRatio": 0.71,
+      "maSpreadPct": 5.24,
+      "boxPosPct": -2.19,
+      "monthlyTrend": "uptrend",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기 상승",
+          "monthlyTrend": "uptrend",
+          "ma200": 21169.3,
+          "ma200Up": true,
+          "ret12mPct": 23.68,
+          "monthlySlopePct": 0.55,
+          "last3mRangePct": 7.65
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 5.24,
+          "range20Pct": 14.05,
+          "rangePrev20Pct": 16.82
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.71,
+          "volLastRatio": 1.47,
+          "downVolRatio": 0.93
+        },
+        "breakout": {
+          "ok": true,
+          "label": "박스 상단 근접",
+          "boxPosPct": -2.19,
+          "box20PosPct": -2.19,
+          "avg5ValueEok": 200.5,
+          "avg20ValueEok": 277.3
+        }
+      },
+      "volume": 1715277,
+      "avg5ValueEok": 200.5,
+      "range20Pct": 14.05,
+      "ret12mPct": 23.68,
+      "ma200": 21169.3,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/011200",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=011200"
+    },
+    {
+      "code": "141080",
+      "name": "리가켐바이오",
+      "market": "KOSDAQ",
+      "close": 71800.0,
+      "changePct": 3.16,
+      "volRatio": 0.68,
+      "maSpreadPct": 4.3,
+      "boxPosPct": -17.09,
+      "monthlyTrend": "down",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 117474.5,
+          "ma200Up": false,
+          "ret12mPct": -59.23,
+          "monthlySlopePct": -26.74,
+          "last3mRangePct": 16.6
+        },
+        "energy": {
+          "ok": true,
+          "label": "이평 밀집",
+          "maSpreadPct": 4.3,
+          "range20Pct": 24.93,
+          "rangePrev20Pct": 35.23
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.68,
+          "volLastRatio": 0.99,
+          "downVolRatio": 0.65
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -17.09,
+          "box20PosPct": -2.71,
+          "avg5ValueEok": 146.4,
+          "avg20ValueEok": 214.5
+        }
+      },
+      "volume": 312687,
+      "avg5ValueEok": 146.4,
+      "range20Pct": 24.93,
+      "ret12mPct": -59.23,
+      "ma200": 117474.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/141080",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=141080"
+    },
+    {
+      "code": "000810",
+      "name": "삼성화재",
+      "market": "KOSPI",
+      "close": 602000.0,
+      "changePct": 0.0,
+      "volRatio": 0.6,
+      "maSpreadPct": 5.53,
+      "boxPosPct": -11.34,
+      "monthlyTrend": "uptrend",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기 상승",
+          "monthlyTrend": "uptrend",
+          "ma200": 583945.0,
+          "ma200Up": true,
+          "ret12mPct": 23.49,
+          "monthlySlopePct": 25.92,
+          "last3mRangePct": 17.78
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 5.53,
+          "range20Pct": 20.85,
+          "rangePrev20Pct": 35.87
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.6,
+          "volLastRatio": 0.56,
+          "downVolRatio": 0.72
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -11.34,
+          "box20PosPct": -1.47,
+          "avg5ValueEok": 352.0,
+          "avg20ValueEok": 549.2
+        }
+      },
+      "volume": 55177,
+      "avg5ValueEok": 352.0,
+      "range20Pct": 20.85,
+      "ret12mPct": 23.49,
+      "ma200": 583945.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/000810",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=000810"
+    },
+    {
+      "code": "042700",
+      "name": "한미반도체",
+      "market": "KOSPI",
+      "close": 162000.0,
+      "changePct": -0.49,
+      "volRatio": 0.58,
+      "maSpreadPct": 11.42,
+      "boxPosPct": -42.45,
+      "monthlyTrend": "base",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "바닥 횡보",
+          "monthlyTrend": "base",
+          "ma200": 242383.5,
+          "ma200Up": false,
+          "ret12mPct": -3.17,
+          "monthlySlopePct": 70.31,
+          "last3mRangePct": 11.32
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 11.42,
+          "range20Pct": 22.28,
+          "rangePrev20Pct": 27.82
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.58,
+          "volLastRatio": 0.36,
+          "downVolRatio": 0.75
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -42.45,
+          "box20PosPct": -14.33,
+          "avg5ValueEok": 537.8,
+          "avg20ValueEok": 959.4
+        }
+      },
+      "volume": 204202,
+      "avg5ValueEok": 537.8,
+      "range20Pct": 22.28,
+      "ret12mPct": -3.17,
+      "ma200": 242383.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/042700",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=042700"
+    },
+    {
+      "code": "009540",
+      "name": "HD한국조선해양",
+      "market": "KOSPI",
+      "close": 273500.0,
+      "changePct": 0.37,
+      "volRatio": 0.56,
+      "maSpreadPct": 7.9,
+      "boxPosPct": -16.62,
+      "monthlyTrend": "down",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 344480.0,
+          "ma200Up": false,
+          "ret12mPct": -31.8,
+          "monthlySlopePct": -15.86,
+          "last3mRangePct": 18.88
+        },
+        "energy": {
+          "ok": true,
+          "label": "변동폭 축소",
+          "maSpreadPct": 7.9,
+          "range20Pct": 14.44,
+          "rangePrev20Pct": 21.03
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.56,
+          "volLastRatio": 0.49,
+          "downVolRatio": 0.77
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -16.62,
+          "box20PosPct": -1.8,
+          "avg5ValueEok": 256.0,
+          "avg20ValueEok": 429.1
+        }
+      },
+      "volume": 81608,
+      "avg5ValueEok": 256.0,
+      "range20Pct": 14.44,
+      "ret12mPct": -31.8,
+      "ma200": 344480.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/009540",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=009540"
+    },
+    {
+      "code": "298380",
+      "name": "에이비엘바이오",
+      "market": "KOSDAQ",
+      "close": 54600.0,
+      "changePct": 3.41,
+      "volRatio": 0.52,
+      "maSpreadPct": 15.38,
+      "boxPosPct": -0.55,
+      "monthlyTrend": "down",
+      "score": 2,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 88493.5,
+          "ma200Up": false,
+          "ret12mPct": -74.25,
+          "monthlySlopePct": -34.32,
+          "last3mRangePct": 32.94
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 15.38,
+          "range20Pct": 28.48,
+          "rangePrev20Pct": 42.21
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.52,
+          "volLastRatio": 0.63,
+          "downVolRatio": 0.78
+        },
+        "breakout": {
+          "ok": true,
+          "label": "박스 상단 근접",
+          "boxPosPct": -0.55,
+          "box20PosPct": -0.55,
+          "avg5ValueEok": 204.8,
+          "avg20ValueEok": 381.5
+        }
+      },
+      "volume": 475408,
+      "avg5ValueEok": 204.8,
+      "range20Pct": 28.48,
+      "ret12mPct": -74.25,
+      "ma200": 88493.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/298380",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=298380"
+    },
+    {
+      "code": "272210",
+      "name": "한화시스템",
+      "market": "KOSPI",
+      "close": 81100.0,
+      "changePct": 2.53,
+      "volRatio": 1.23,
+      "maSpreadPct": 15.25,
+      "boxPosPct": -9.49,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 85776.25,
+          "ma200Up": false,
+          "ret12mPct": 39.83,
+          "monthlySlopePct": 27.7,
+          "last3mRangePct": 34.99
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 15.25,
+          "range20Pct": 26.39,
+          "rangePrev20Pct": 35.19
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 1.23,
+          "volLastRatio": 1.73,
+          "downVolRatio": 0.55
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -9.49,
+          "box20PosPct": -1.46,
+          "avg5ValueEok": 547.2,
+          "avg20ValueEok": 405.3
+        }
+      },
+      "volume": 994754,
+      "avg5ValueEok": 547.2,
+      "range20Pct": 26.39,
+      "ret12mPct": 39.83,
+      "ma200": 85776.25,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/272210",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=272210"
+    },
+    {
+      "code": "247540",
+      "name": "에코프로비엠",
+      "market": "KOSDAQ",
+      "close": 114200.0,
+      "changePct": 8.97,
+      "volRatio": 1.11,
+      "maSpreadPct": 4.71,
+      "boxPosPct": -12.62,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 136586.94,
+          "ma200Up": false,
+          "ret12mPct": -20.42,
+          "monthlySlopePct": -3.37,
+          "last3mRangePct": 24.46
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 4.71,
+          "range20Pct": 26.53,
+          "rangePrev20Pct": 24.13
+        },
+        "volume": {
+          "ok": true,
+          "label": "거래량 급증",
+          "volRatio": 1.11,
+          "volLastRatio": 2.47,
+          "downVolRatio": 0.57
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -12.62,
+          "box20PosPct": -0.95,
+          "avg5ValueEok": 448.5,
+          "avg20ValueEok": 377.4
+        }
+      },
+      "volume": 945107,
+      "avg5ValueEok": 448.5,
+      "range20Pct": 26.53,
+      "ret12mPct": -20.42,
+      "ma200": 136586.94,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/247540",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=247540"
+    },
+    {
+      "code": "034020",
+      "name": "두산에너빌리티",
+      "market": "KOSPI",
+      "close": 56100.0,
+      "changePct": 0.36,
+      "volRatio": 1.08,
+      "maSpreadPct": 7.79,
+      "boxPosPct": -33.45,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 81277.0,
+          "ma200Up": false,
+          "ret12mPct": -32.57,
+          "monthlySlopePct": 8.65,
+          "last3mRangePct": 17.02
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 7.79,
+          "range20Pct": 21.12,
+          "rangePrev20Pct": 31.71
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 1.08,
+          "volLastRatio": 0.6,
+          "downVolRatio": 0.77
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -33.45,
+          "box20PosPct": -2.77,
+          "avg5ValueEok": 1484.0,
+          "avg20ValueEok": 1271.6
+        }
+      },
+      "volume": 1472382,
+      "avg5ValueEok": 1484.0,
+      "range20Pct": 21.12,
+      "ret12mPct": -32.57,
+      "ma200": 81277.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/034020",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=034020"
+    },
+    {
+      "code": "196170",
+      "name": "알테오젠",
+      "market": "KOSDAQ",
+      "close": 191200.0,
+      "changePct": 1.11,
+      "volRatio": 1.07,
+      "maSpreadPct": 8.16,
+      "boxPosPct": -28.26,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 249728.11,
+          "ma200Up": false,
+          "ret12mPct": -46.96,
+          "monthlySlopePct": -25.13,
+          "last3mRangePct": 8.99
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 8.16,
+          "range20Pct": 15.32,
+          "rangePrev20Pct": 37.22
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 1.07,
+          "volLastRatio": 1.22,
+          "downVolRatio": 0.75
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -28.26,
+          "box20PosPct": -2.75,
+          "avg5ValueEok": 703.7,
+          "avg20ValueEok": 650.3
+        }
+      },
+      "volume": 436402,
+      "avg5ValueEok": 703.7,
+      "range20Pct": 15.32,
+      "ret12mPct": -46.96,
+      "ma200": 249728.11,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/196170",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=196170"
+    },
+    {
+      "code": "003670",
+      "name": "포스코퓨처엠",
+      "market": "KOSPI",
+      "close": 185100.0,
+      "changePct": 4.05,
+      "volRatio": 1.04,
+      "maSpreadPct": 3.51,
+      "boxPosPct": -11.86,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 188686.0,
+          "ma200Up": false,
+          "ret12mPct": 2.27,
+          "monthlySlopePct": 10.01,
+          "last3mRangePct": 14.15
+        },
+        "energy": {
+          "ok": true,
+          "label": "이평 밀집",
+          "maSpreadPct": 3.51,
+          "range20Pct": 16.15,
+          "rangePrev20Pct": 22.31
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 1.04,
+          "volLastRatio": 1.37,
+          "downVolRatio": 0.87
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -11.86,
+          "box20PosPct": -4.09,
+          "avg5ValueEok": 528.3,
+          "avg20ValueEok": 522.6
+        }
+      },
+      "volume": 395153,
+      "avg5ValueEok": 528.3,
+      "range20Pct": 16.15,
+      "ret12mPct": 2.27,
+      "ma200": 188686.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/003670",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=003670"
+    },
+    {
+      "code": "053800",
+      "name": "안랩",
+      "market": "KOSDAQ",
+      "close": 383000.0,
+      "changePct": 0.92,
+      "volRatio": 1.04,
+      "maSpreadPct": 76.92,
+      "boxPosPct": -13.64,
+      "monthlyTrend": "uptrend",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기 상승",
+          "monthlyTrend": "uptrend",
+          "ma200": 91280.5,
+          "ma200Up": true,
+          "ret12mPct": 536.21,
+          "monthlySlopePct": 75.89,
+          "last3mRangePct": 115.34
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 76.92,
+          "range20Pct": 74.49,
+          "rangePrev20Pct": 58.17
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 1.04,
+          "volLastRatio": 1.24,
+          "downVolRatio": 0.98
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -13.64,
+          "box20PosPct": -13.64,
+          "avg5ValueEok": 3964.7,
+          "avg20ValueEok": 2818.6
+        }
+      },
+      "volume": 1234672,
+      "avg5ValueEok": 3964.7,
+      "range20Pct": 74.49,
+      "ret12mPct": 536.21,
+      "ma200": 91280.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/053800",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=053800"
+    },
+    {
+      "code": "226950",
+      "name": "올릭스",
+      "market": "KOSDAQ",
+      "close": 116400.0,
+      "changePct": -0.34,
+      "volRatio": 0.98,
+      "maSpreadPct": 11.06,
+      "boxPosPct": -8.27,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 127872.5,
+          "ma200Up": false,
+          "ret12mPct": -21.67,
+          "monthlySlopePct": 31.57,
+          "last3mRangePct": 21.46
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 11.06,
+          "range20Pct": 28.09,
+          "rangePrev20Pct": 45.97
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.98,
+          "volLastRatio": 0.91,
+          "downVolRatio": 0.72
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -8.27,
+          "box20PosPct": -3.88,
+          "avg5ValueEok": 348.9,
+          "avg20ValueEok": 352.1
+        }
+      },
+      "volume": 290872,
+      "avg5ValueEok": 348.9,
+      "range20Pct": 28.09,
+      "ret12mPct": -21.67,
+      "ma200": 127872.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/226950",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=226950"
+    },
+    {
+      "code": "207940",
+      "name": "삼성바이오로직스",
+      "market": "KOSPI",
+      "close": 1588000.0,
+      "changePct": 8.4,
+      "volRatio": 0.94,
+      "maSpreadPct": 6.53,
+      "boxPosPct": -1.49,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 1432777.56,
+          "ma200Up": false,
+          "ret12mPct": -6.58,
+          "monthlySlopePct": -9.84,
+          "last3mRangePct": 16.56
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 6.53,
+          "range20Pct": 20.84,
+          "rangePrev20Pct": 24.33
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.94,
+          "volLastRatio": 1.84,
+          "downVolRatio": 1.05
+        },
+        "breakout": {
+          "ok": true,
+          "label": "박스 상단 근접",
+          "boxPosPct": -1.49,
+          "box20PosPct": -1.49,
+          "avg5ValueEok": 889.7,
+          "avg20ValueEok": 893.9
+        }
+      },
+      "volume": 116231,
+      "avg5ValueEok": 889.7,
+      "range20Pct": 20.84,
+      "ret12mPct": -6.58,
+      "ma200": 1432777.56,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/207940",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=207940"
+    },
+    {
+      "code": "039030",
+      "name": "이오테크닉스",
+      "market": "KOSDAQ",
+      "close": 294500.0,
+      "changePct": 0.34,
+      "volRatio": 0.93,
+      "maSpreadPct": 19.81,
+      "boxPosPct": -46.36,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 407890.0,
+          "ma200Up": false,
+          "ret12mPct": -7.1,
+          "monthlySlopePct": 58.4,
+          "last3mRangePct": 26.85
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 19.81,
+          "range20Pct": 24.28,
+          "rangePrev20Pct": 36.91
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.93,
+          "volLastRatio": 0.97,
+          "downVolRatio": 0.74
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -46.36,
+          "box20PosPct": -15.13,
+          "avg5ValueEok": 237.3,
+          "avg20ValueEok": 261.5
+        }
+      },
+      "volume": 85095,
+      "avg5ValueEok": 237.3,
+      "range20Pct": 24.28,
+      "ret12mPct": -7.1,
+      "ma200": 407890.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/039030",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=039030"
+    },
+    {
+      "code": "108490",
+      "name": "로보티즈",
+      "market": "KOSDAQ",
+      "close": 289000.0,
+      "changePct": -0.52,
+      "volRatio": 0.87,
+      "maSpreadPct": 6.48,
+      "boxPosPct": -10.8,
+      "monthlyTrend": "recovery",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기선 회복",
+          "monthlyTrend": "recovery",
+          "ma200": 267588.0,
+          "ma200Up": true,
+          "ret12mPct": 10.1,
+          "monthlySlopePct": 50.94,
+          "last3mRangePct": 18.65
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 6.48,
+          "range20Pct": 19.38,
+          "rangePrev20Pct": 39.74
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.87,
+          "volLastRatio": 0.95,
+          "downVolRatio": 0.86
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -10.8,
+          "box20PosPct": -7.67,
+          "avg5ValueEok": 621.3,
+          "avg20ValueEok": 717.1
+        }
+      },
+      "volume": 240659,
+      "avg5ValueEok": 621.3,
+      "range20Pct": 19.38,
+      "ret12mPct": 10.1,
+      "ma200": 267588.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/108490",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=108490"
+    },
+    {
+      "code": "373220",
+      "name": "LG에너지솔루션",
+      "market": "KOSPI",
+      "close": 365000.0,
+      "changePct": 3.55,
+      "volRatio": 0.85,
+      "maSpreadPct": 2.75,
+      "boxPosPct": -15.7,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 372700.0,
+          "ma200Up": false,
+          "ret12mPct": -1.75,
+          "monthlySlopePct": 0.98,
+          "last3mRangePct": 12.41
+        },
+        "energy": {
+          "ok": true,
+          "label": "이평 밀집",
+          "maSpreadPct": 2.75,
+          "range20Pct": 21.51,
+          "rangePrev20Pct": 22.5
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.85,
+          "volLastRatio": 1.14,
+          "downVolRatio": 1.02
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -15.7,
+          "box20PosPct": -1.88,
+          "avg5ValueEok": 784.9,
+          "avg20ValueEok": 887.7
+        }
+      },
+      "volume": 298147,
+      "avg5ValueEok": 784.9,
+      "range20Pct": 21.51,
+      "ret12mPct": -1.75,
+      "ma200": 372700.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/373220",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=373220"
+    },
+    {
+      "code": "066570",
+      "name": "LG전자",
+      "market": "KOSPI",
+      "close": 169000.0,
+      "changePct": -0.76,
+      "volRatio": 0.85,
+      "maSpreadPct": 9.36,
+      "boxPosPct": -28.99,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 174673.5,
+          "ma200Up": true,
+          "ret12mPct": 81.72,
+          "monthlySlopePct": 104.81,
+          "last3mRangePct": 13.5
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 9.36,
+          "range20Pct": 21.48,
+          "rangePrev20Pct": 23.34
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.85,
+          "volLastRatio": 0.68,
+          "downVolRatio": 0.67
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -28.99,
+          "box20PosPct": -6.06,
+          "avg5ValueEok": 1117.1,
+          "avg20ValueEok": 1216.5
+        }
+      },
+      "volume": 514903,
+      "avg5ValueEok": 1117.1,
+      "range20Pct": 21.48,
+      "ret12mPct": 81.72,
+      "ma200": 174673.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/066570",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=066570"
+    },
+    {
+      "code": "000270",
+      "name": "기아",
+      "market": "KOSPI",
+      "close": 108600.0,
+      "changePct": -0.09,
+      "volRatio": 0.78,
+      "maSpreadPct": 8.31,
+      "boxPosPct": -6.7,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 132782.5,
+          "ma200Up": false,
+          "ret12mPct": -11.42,
+          "monthlySlopePct": 6.04,
+          "last3mRangePct": 13.74
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 8.31,
+          "range20Pct": 19.34,
+          "rangePrev20Pct": 18.72
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.78,
+          "volLastRatio": 0.51,
+          "downVolRatio": 0.58
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -6.7,
+          "box20PosPct": -5.24,
+          "avg5ValueEok": 724.7,
+          "avg20ValueEok": 855.3
+        }
+      },
+      "volume": 428841,
+      "avg5ValueEok": 724.7,
+      "range20Pct": 19.34,
+      "ret12mPct": -11.42,
+      "ma200": 132782.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/000270",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=000270"
+    },
+    {
+      "code": "096770",
+      "name": "SK이노베이션",
+      "market": "KOSPI",
+      "close": 99400.0,
+      "changePct": 2.79,
+      "volRatio": 0.77,
+      "maSpreadPct": 20.92,
+      "boxPosPct": -39.9,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 119081.5,
+          "ma200Up": false,
+          "ret12mPct": -3.21,
+          "monthlySlopePct": 6.63,
+          "last3mRangePct": 28.33
+        },
+        "energy": {
+          "ok": true,
+          "label": "변동폭 축소",
+          "maSpreadPct": 20.92,
+          "range20Pct": 13.68,
+          "rangePrev20Pct": 35.87
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.77,
+          "volLastRatio": 0.84,
+          "downVolRatio": 0.9
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -39.9,
+          "box20PosPct": -2.74,
+          "avg5ValueEok": 277.9,
+          "avg20ValueEok": 361.3
+        }
+      },
+      "volume": 320630,
+      "avg5ValueEok": 277.9,
+      "range20Pct": 13.68,
+      "ret12mPct": -3.21,
+      "ma200": 119081.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/096770",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=096770"
+    },
+    {
+      "code": "032830",
+      "name": "삼성생명",
+      "market": "KOSPI",
+      "close": 269000.0,
+      "changePct": -1.65,
+      "volRatio": 0.76,
+      "maSpreadPct": 6.52,
+      "boxPosPct": -8.97,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 292287.5,
+          "ma200Up": true,
+          "ret12mPct": 63.92,
+          "monthlySlopePct": 91.95,
+          "last3mRangePct": 3.77
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 6.52,
+          "range20Pct": 21.56,
+          "rangePrev20Pct": 22.6
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.76,
+          "volLastRatio": 0.86,
+          "downVolRatio": 0.72
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -8.97,
+          "box20PosPct": -7.56,
+          "avg5ValueEok": 550.9,
+          "avg20ValueEok": 711.4
+        }
+      },
+      "volume": 226106,
+      "avg5ValueEok": 550.9,
+      "range20Pct": 21.56,
+      "ret12mPct": 63.92,
+      "ma200": 292287.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/032830",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=032830"
+    },
+    {
+      "code": "042660",
+      "name": "한화오션",
+      "market": "KOSPI",
+      "close": 53000.0,
+      "changePct": 0.95,
+      "volRatio": 0.74,
+      "maSpreadPct": 2.14,
+      "boxPosPct": -33.08,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 90151.25,
+          "ma200Up": false,
+          "ret12mPct": -55.05,
+          "monthlySlopePct": -22.49,
+          "last3mRangePct": 13.01
+        },
+        "energy": {
+          "ok": true,
+          "label": "이평 밀집",
+          "maSpreadPct": 2.14,
+          "range20Pct": 13.58,
+          "rangePrev20Pct": 32.85
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.74,
+          "volLastRatio": 0.61,
+          "downVolRatio": 0.93
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -33.08,
+          "box20PosPct": -2.75,
+          "avg5ValueEok": 301.1,
+          "avg20ValueEok": 402.0
+        }
+      },
+      "volume": 470741,
+      "avg5ValueEok": 301.1,
+      "range20Pct": 13.58,
+      "ret12mPct": -55.05,
+      "ma200": 90151.25,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/042660",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=042660"
+    },
+    {
+      "code": "329180",
+      "name": "HD현대중공업",
+      "market": "KOSPI",
+      "close": 282000.0,
+      "changePct": 0.36,
+      "volRatio": 0.7,
+      "maSpreadPct": 6.02,
+      "boxPosPct": -34.27,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 466965.0,
+          "ma200Up": false,
+          "ret12mPct": -45.03,
+          "monthlySlopePct": -11.02,
+          "last3mRangePct": 9.47
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 6.02,
+          "range20Pct": 15.78,
+          "rangePrev20Pct": 22.61
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.7,
+          "volLastRatio": 0.81,
+          "downVolRatio": 0.67
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -34.27,
+          "box20PosPct": -1.91,
+          "avg5ValueEok": 394.5,
+          "avg20ValueEok": 543.9
+        }
+      },
+      "volume": 162990,
+      "avg5ValueEok": 394.5,
+      "range20Pct": 15.78,
+      "ret12mPct": -45.03,
+      "ma200": 466965.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/329180",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=329180"
+    },
+    {
+      "code": "003550",
+      "name": "LG",
+      "market": "KOSPI",
+      "close": 105500.0,
+      "changePct": 0.76,
+      "volRatio": 0.65,
+      "maSpreadPct": 7.11,
+      "boxPosPct": -8.97,
+      "monthlyTrend": "uptrend",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기 상승",
+          "monthlyTrend": "uptrend",
+          "ma200": 103312.0,
+          "ma200Up": true,
+          "ret12mPct": 29.45,
+          "monthlySlopePct": 29.03,
+          "last3mRangePct": 11.39
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 7.11,
+          "range20Pct": 18.2,
+          "rangePrev20Pct": 14.91
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.65,
+          "volLastRatio": 0.61,
+          "downVolRatio": 1.06
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -8.97,
+          "box20PosPct": -5.3,
+          "avg5ValueEok": 190.3,
+          "avg20ValueEok": 288.8
+        }
+      },
+      "volume": 168581,
+      "avg5ValueEok": 190.3,
+      "range20Pct": 18.2,
+      "ret12mPct": 29.45,
+      "ma200": 103312.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/003550",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=003550"
+    },
+    {
+      "code": "015760",
+      "name": "한국전력",
+      "market": "KOSPI",
+      "close": 27200.0,
+      "changePct": -1.45,
+      "volRatio": 0.63,
+      "maSpreadPct": 2.73,
+      "boxPosPct": -15.79,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 35027.0,
+          "ma200Up": false,
+          "ret12mPct": -45.44,
+          "monthlySlopePct": -22.68,
+          "last3mRangePct": 5.85
+        },
+        "energy": {
+          "ok": true,
+          "label": "이평 밀집",
+          "maSpreadPct": 2.73,
+          "range20Pct": 11.76,
+          "rangePrev20Pct": 30.22
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.63,
+          "volLastRatio": 0.31,
+          "downVolRatio": 0.97
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -15.79,
+          "box20PosPct": -4.56,
+          "avg5ValueEok": 289.1,
+          "avg20ValueEok": 453.2
+        }
+      },
+      "volume": 524454,
+      "avg5ValueEok": 289.1,
+      "range20Pct": 11.76,
+      "ret12mPct": -45.44,
+      "ma200": 35027.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/015760",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=015760"
+    },
+    {
+      "code": "145020",
+      "name": "휴젤",
+      "market": "KOSDAQ",
+      "close": 206000.0,
+      "changePct": 0.98,
+      "volRatio": 0.62,
+      "maSpreadPct": 4.81,
+      "boxPosPct": -5.94,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 231791.0,
+          "ma200Up": false,
+          "ret12mPct": -10.24,
+          "monthlySlopePct": -23.12,
+          "last3mRangePct": 14.54
+        },
+        "energy": {
+          "ok": true,
+          "label": "변동폭 축소",
+          "maSpreadPct": 4.81,
+          "range20Pct": 13.2,
+          "rangePrev20Pct": 22.92
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.62,
+          "volLastRatio": 0.51,
+          "downVolRatio": 1.35
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -5.94,
+          "box20PosPct": -5.94,
+          "avg5ValueEok": 36.5,
+          "avg20ValueEok": 59.6
+        }
+      },
+      "volume": 14800,
+      "avg5ValueEok": 36.5,
+      "range20Pct": 13.2,
+      "ret12mPct": -10.24,
+      "ma200": 231791.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/145020",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=145020"
+    },
+    {
+      "code": "240810",
+      "name": "원익IPS",
+      "market": "KOSDAQ",
+      "close": 69400.0,
+      "changePct": -0.72,
+      "volRatio": 0.62,
+      "maSpreadPct": 19.79,
+      "boxPosPct": -51.43,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 110171.5,
+          "ma200Up": false,
+          "ret12mPct": -11.93,
+          "monthlySlopePct": 77.55,
+          "last3mRangePct": 23.03
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 19.79,
+          "range20Pct": 23.05,
+          "rangePrev20Pct": 36.05
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.62,
+          "volLastRatio": 0.58,
+          "downVolRatio": 0.64
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -51.43,
+          "box20PosPct": -15.06,
+          "avg5ValueEok": 236.4,
+          "avg20ValueEok": 399.0
+        }
+      },
+      "volume": 317099,
+      "avg5ValueEok": 236.4,
+      "range20Pct": 23.05,
+      "ret12mPct": -11.93,
+      "ma200": 110171.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/240810",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=240810"
+    },
+    {
+      "code": "033780",
+      "name": "KT&G",
+      "market": "KOSPI",
+      "close": 160300.0,
+      "changePct": 0.31,
+      "volRatio": 0.59,
+      "maSpreadPct": 10.74,
+      "boxPosPct": -20.25,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 174885.0,
+          "ma200Up": true,
+          "ret12mPct": 13.05,
+          "monthlySlopePct": 26.76,
+          "last3mRangePct": 20.23
+        },
+        "energy": {
+          "ok": true,
+          "label": "변동폭 축소",
+          "maSpreadPct": 10.74,
+          "range20Pct": 8.67,
+          "rangePrev20Pct": 17.81
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.59,
+          "volLastRatio": 0.5,
+          "downVolRatio": 1.2
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -20.25,
+          "box20PosPct": -6.64,
+          "avg5ValueEok": 239.4,
+          "avg20ValueEok": 421.2
+        }
+      },
+      "volume": 128415,
+      "avg5ValueEok": 239.4,
+      "range20Pct": 8.67,
+      "ret12mPct": 13.05,
+      "ma200": 174885.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/033780",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=033780"
+    },
+    {
+      "code": "105560",
+      "name": "KB금융",
+      "market": "KOSPI",
+      "close": 142400.0,
+      "changePct": -1.59,
+      "volRatio": 0.58,
+      "maSpreadPct": 5.71,
+      "boxPosPct": -16.24,
+      "monthlyTrend": "base",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "바닥 횡보",
+          "monthlyTrend": "base",
+          "ma200": 159491.0,
+          "ma200Up": false,
+          "ret12mPct": 12.3,
+          "monthlySlopePct": 29.45,
+          "last3mRangePct": 8.26
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 5.71,
+          "range20Pct": 20.65,
+          "rangePrev20Pct": 14.17
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.58,
+          "volLastRatio": 0.74,
+          "downVolRatio": 0.8
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -16.24,
+          "box20PosPct": -9.59,
+          "avg5ValueEok": 669.9,
+          "avg20ValueEok": 1147.4
+        }
+      },
+      "volume": 589234,
+      "avg5ValueEok": 669.9,
+      "range20Pct": 20.65,
+      "ret12mPct": 12.3,
+      "ma200": 159491.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/105560",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=105560"
+    },
+    {
+      "code": "017670",
+      "name": "SK텔레콤",
+      "market": "KOSPI",
+      "close": 74600.0,
+      "changePct": 0.4,
+      "volRatio": 0.58,
+      "maSpreadPct": 3.9,
+      "boxPosPct": -16.55,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 86984.5,
+          "ma200Up": false,
+          "ret12mPct": 40.75,
+          "monthlySlopePct": 43.46,
+          "last3mRangePct": 9.7
+        },
+        "energy": {
+          "ok": true,
+          "label": "이평 밀집",
+          "maSpreadPct": 3.9,
+          "range20Pct": 13.4,
+          "rangePrev20Pct": 33.68
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.58,
+          "volLastRatio": 0.48,
+          "downVolRatio": 1.55
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -16.55,
+          "box20PosPct": -3.87,
+          "avg5ValueEok": 405.2,
+          "avg20ValueEok": 679.3
+        }
+      },
+      "volume": 453005,
+      "avg5ValueEok": 405.2,
+      "range20Pct": 13.4,
+      "ret12mPct": 40.75,
+      "ma200": 86984.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/017670",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=017670"
+    },
+    {
+      "code": "222800",
+      "name": "심텍",
+      "market": "KOSDAQ",
+      "close": 98500.0,
+      "changePct": -1.7,
+      "volRatio": 0.58,
+      "maSpreadPct": 15.26,
+      "boxPosPct": -46.06,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 106937.25,
+          "ma200Up": true,
+          "ret12mPct": 90.52,
+          "monthlySlopePct": 162.08,
+          "last3mRangePct": 12.74
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 15.26,
+          "range20Pct": 35.43,
+          "rangePrev20Pct": 38.65
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.58,
+          "volLastRatio": 0.62,
+          "downVolRatio": 0.7
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -46.06,
+          "box20PosPct": -22.99,
+          "avg5ValueEok": 395.9,
+          "avg20ValueEok": 730.6
+        }
+      },
+      "volume": 419000,
+      "avg5ValueEok": 395.9,
+      "range20Pct": 35.43,
+      "ret12mPct": 90.52,
+      "ma200": 106937.25,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/222800",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=222800"
+    },
+    {
+      "code": "298040",
+      "name": "효성중공업",
+      "market": "KOSPI",
+      "close": 2225000.0,
+      "changePct": -2.84,
+      "volRatio": 0.56,
+      "maSpreadPct": 9.86,
+      "boxPosPct": -22.96,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 2770085.0,
+          "ma200Up": false,
+          "ret12mPct": 16.31,
+          "monthlySlopePct": 66.5,
+          "last3mRangePct": 21.41
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 9.86,
+          "range20Pct": 22.29,
+          "rangePrev20Pct": 32.44
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.56,
+          "volLastRatio": 0.53,
+          "downVolRatio": 0.66
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -22.96,
+          "box20PosPct": -10.86,
+          "avg5ValueEok": 580.2,
+          "avg20ValueEok": 1032.0
+        }
+      },
+      "volume": 24665,
+      "avg5ValueEok": 580.2,
+      "range20Pct": 22.29,
+      "ret12mPct": 16.31,
+      "ma200": 2770085.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/298040",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=298040"
+    },
+    {
+      "code": "010120",
+      "name": "LS ELECTRIC",
+      "market": "KOSPI",
+      "close": 157000.0,
+      "changePct": -2.42,
+      "volRatio": 0.55,
+      "maSpreadPct": 5.45,
+      "boxPosPct": -31.44,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 191706.0,
+          "ma200Up": true,
+          "ret12mPct": 54.53,
+          "monthlySlopePct": 133.7,
+          "last3mRangePct": 17.35
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 5.45,
+          "range20Pct": 22.61,
+          "rangePrev20Pct": 37.3
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.55,
+          "volLastRatio": 0.52,
+          "downVolRatio": 0.64
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -31.44,
+          "box20PosPct": -10.23,
+          "avg5ValueEok": 569.4,
+          "avg20ValueEok": 1023.5
+        }
+      },
+      "volume": 342779,
+      "avg5ValueEok": 569.4,
+      "range20Pct": 22.61,
+      "ret12mPct": 54.53,
+      "ma200": 191706.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/010120",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=010120"
+    },
+    {
+      "code": "058610",
+      "name": "에스피지",
+      "market": "KOSDAQ",
+      "close": 111900.0,
+      "changePct": 0.0,
+      "volRatio": 0.54,
+      "maSpreadPct": 16.89,
+      "boxPosPct": -5.49,
+      "monthlyTrend": "uptrend",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기 상승",
+          "monthlyTrend": "uptrend",
+          "ma200": 98696.0,
+          "ma200Up": false,
+          "ret12mPct": 39.87,
+          "monthlySlopePct": 65.88,
+          "last3mRangePct": 32.25
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 16.89,
+          "range20Pct": 26.63,
+          "rangePrev20Pct": 41.76
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.54,
+          "volLastRatio": 0.6,
+          "downVolRatio": 1.0
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -5.49,
+          "box20PosPct": -5.49,
+          "avg5ValueEok": 294.9,
+          "avg20ValueEok": 534.4
+        }
+      },
+      "volume": 302703,
+      "avg5ValueEok": 294.9,
+      "range20Pct": 26.63,
+      "ret12mPct": 39.87,
+      "ma200": 98696.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/058610",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=058610"
+    },
+    {
+      "code": "437730",
+      "name": "삼현",
+      "market": "KOSDAQ",
+      "close": 79800.0,
+      "changePct": -1.72,
+      "volRatio": 0.44,
+      "maSpreadPct": 29.08,
+      "boxPosPct": -12.79,
+      "monthlyTrend": "uptrend",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": true,
+          "label": "장기 상승",
+          "monthlyTrend": "uptrend",
+          "ma200": 48159.75,
+          "ma200Up": true,
+          "ret12mPct": 38.78,
+          "monthlySlopePct": 49.11,
+          "last3mRangePct": 61.67
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 29.08,
+          "range20Pct": 40.6,
+          "rangePrev20Pct": 59.6
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.44,
+          "volLastRatio": 0.38,
+          "downVolRatio": 1.38
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -12.79,
+          "box20PosPct": -12.79,
+          "avg5ValueEok": 378.0,
+          "avg20ValueEok": 849.6
+        }
+      },
+      "volume": 413132,
+      "avg5ValueEok": 378.0,
+      "range20Pct": 40.6,
+      "ret12mPct": 38.78,
+      "ma200": 48159.75,
+      "lastDate": "20261230",
+      "bars": 676,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/437730",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=437730"
+    },
+    {
+      "code": "267260",
+      "name": "HD현대일렉트릭",
+      "market": "KOSPI",
+      "close": 574000.0,
+      "changePct": -1.03,
+      "volRatio": 0.42,
+      "maSpreadPct": 13.49,
+      "boxPosPct": -18.12,
+      "monthlyTrend": "down",
+      "score": 1,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 791420.0,
+          "ma200Up": false,
+          "ret12mPct": -33.87,
+          "monthlySlopePct": 12.71,
+          "last3mRangePct": 32.27
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 13.49,
+          "range20Pct": 23.61,
+          "rangePrev20Pct": 29.85
+        },
+        "volume": {
+          "ok": true,
+          "label": "하락일 거래량 감소",
+          "volRatio": 0.42,
+          "volLastRatio": 0.42,
+          "downVolRatio": 0.74
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -18.12,
+          "box20PosPct": -7.27,
+          "avg5ValueEok": 491.2,
+          "avg20ValueEok": 1122.2
+        }
+      },
+      "volume": 87217,
+      "avg5ValueEok": 491.2,
+      "range20Pct": 23.61,
+      "ret12mPct": -33.87,
+      "ma200": 791420.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/267260",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=267260"
+    },
+    {
+      "code": "010130",
+      "name": "고려아연",
+      "market": "KOSPI",
+      "close": 968000.0,
+      "changePct": 1.68,
+      "volRatio": 1.5,
+      "maSpreadPct": 7.72,
+      "boxPosPct": -12.79,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 1190835.0,
+          "ma200Up": false,
+          "ret12mPct": -25.94,
+          "monthlySlopePct": -2.05,
+          "last3mRangePct": 15.8
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 7.72,
+          "range20Pct": 28.93,
+          "rangePrev20Pct": 36.0
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 1.5,
+          "volLastRatio": 0.8,
+          "downVolRatio": 0.99
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -12.79,
+          "box20PosPct": -11.44,
+          "avg5ValueEok": 347.3,
+          "avg20ValueEok": 226.3
+        }
+      },
+      "volume": 18317,
+      "avg5ValueEok": 347.3,
+      "range20Pct": 28.93,
+      "ret12mPct": -25.94,
+      "ma200": 1190835.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/010130",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=010130"
+    },
+    {
+      "code": "005380",
+      "name": "현대차",
+      "market": "KOSPI",
+      "close": 318500.0,
+      "changePct": 0.95,
+      "volRatio": 1.21,
+      "maSpreadPct": 10.32,
+      "boxPosPct": -9.77,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 430577.5,
+          "ma200Up": false,
+          "ret12mPct": 4.6,
+          "monthlySlopePct": 37.67,
+          "last3mRangePct": 13.67
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 10.32,
+          "range20Pct": 24.8,
+          "rangePrev20Pct": 24.02
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 1.21,
+          "volLastRatio": 0.69,
+          "downVolRatio": 0.97
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -9.77,
+          "box20PosPct": -5.77,
+          "avg5ValueEok": 2799.5,
+          "avg20ValueEok": 2160.7
+        }
+      },
+      "volume": 498753,
+      "avg5ValueEok": 2799.5,
+      "range20Pct": 24.8,
+      "ret12mPct": 4.6,
+      "ma200": 430577.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/005380",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=005380"
+    },
+    {
+      "code": "310210",
+      "name": "보로노이",
+      "market": "KOSDAQ",
+      "close": 227500.0,
+      "changePct": -3.19,
+      "volRatio": 1.15,
+      "maSpreadPct": 38.97,
+      "boxPosPct": -5.21,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 193851.5,
+          "ma200Up": false,
+          "ret12mPct": 6.06,
+          "monthlySlopePct": 7.34,
+          "last3mRangePct": 75.79
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 38.97,
+          "range20Pct": 43.52,
+          "rangePrev20Pct": 45.63
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 1.15,
+          "volLastRatio": 0.96,
+          "downVolRatio": 0.81
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -5.21,
+          "box20PosPct": -5.21,
+          "avg5ValueEok": 419.3,
+          "avg20ValueEok": 323.1
+        }
+      },
+      "volume": 160232,
+      "avg5ValueEok": 419.3,
+      "range20Pct": 43.52,
+      "ret12mPct": 6.06,
+      "ma200": 193851.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/310210",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=310210"
+    },
+    {
+      "code": "005935",
+      "name": "삼성전자우",
+      "market": "KOSPI",
+      "close": 146300.0,
+      "changePct": -2.79,
+      "volRatio": 1.15,
+      "maSpreadPct": 5.9,
+      "boxPosPct": -27.93,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 174298.5,
+          "ma200Up": true,
+          "ret12mPct": 43.43,
+          "monthlySlopePct": 120.55,
+          "last3mRangePct": 15.8
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 5.9,
+          "range20Pct": 23.65,
+          "rangePrev20Pct": 30.37
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 1.15,
+          "volLastRatio": 0.82,
+          "downVolRatio": 1.1
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -27.93,
+          "box20PosPct": -15.82,
+          "avg5ValueEok": 7315.2,
+          "avg20ValueEok": 6403.0
+        }
+      },
+      "volume": 3405479,
+      "avg5ValueEok": 7315.2,
+      "range20Pct": 23.65,
+      "ret12mPct": 43.43,
+      "ma200": 174298.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/005935",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=005935"
+    },
+    {
+      "code": "006400",
+      "name": "삼성SDI",
+      "market": "KOSPI",
+      "close": 472000.0,
+      "changePct": 1.07,
+      "volRatio": 1.0,
+      "maSpreadPct": 8.97,
+      "boxPosPct": -21.33,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 503872.5,
+          "ma200Up": true,
+          "ret12mPct": 71.64,
+          "monthlySlopePct": 94.08,
+          "last3mRangePct": 12.88
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 8.97,
+          "range20Pct": 16.74,
+          "rangePrev20Pct": 35.31
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 1.0,
+          "volLastRatio": 0.81,
+          "downVolRatio": 0.81
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -21.33,
+          "box20PosPct": -4.26,
+          "avg5ValueEok": 2223.6,
+          "avg20ValueEok": 2284.5
+        }
+      },
+      "volume": 397745,
+      "avg5ValueEok": 2223.6,
+      "range20Pct": 16.74,
+      "ret12mPct": 71.64,
+      "ma200": 503872.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/006400",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=006400"
+    },
+    {
+      "code": "028260",
+      "name": "삼성물산",
+      "market": "KOSPI",
+      "close": 298500.0,
+      "changePct": -3.86,
+      "volRatio": 0.98,
+      "maSpreadPct": 6.5,
+      "boxPosPct": -15.56,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 343315.0,
+          "ma200Up": false,
+          "ret12mPct": 17.29,
+          "monthlySlopePct": 56.56,
+          "last3mRangePct": 10.73
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 6.5,
+          "range20Pct": 19.43,
+          "rangePrev20Pct": 29.67
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.98,
+          "volLastRatio": 1.16,
+          "downVolRatio": 1.0
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -15.56,
+          "box20PosPct": -9.27,
+          "avg5ValueEok": 862.0,
+          "avg20ValueEok": 856.6
+        }
+      },
+      "volume": 327488,
+      "avg5ValueEok": 862.0,
+      "range20Pct": 19.43,
+      "ret12mPct": 17.29,
+      "ma200": 343315.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/028260",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=028260"
+    },
+    {
+      "code": "214450",
+      "name": "파마리서치",
+      "market": "KOSDAQ",
+      "close": 237000.0,
+      "changePct": 2.6,
+      "volRatio": 0.98,
+      "maSpreadPct": 9.86,
+      "boxPosPct": -24.4,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 309200.0,
+          "ma200Up": false,
+          "ret12mPct": -43.5,
+          "monthlySlopePct": -38.86,
+          "last3mRangePct": 28.78
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 9.86,
+          "range20Pct": 22.57,
+          "rangePrev20Pct": 29.48
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.98,
+          "volLastRatio": 0.72,
+          "downVolRatio": 0.96
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -24.4,
+          "box20PosPct": -13.5,
+          "avg5ValueEok": 120.0,
+          "avg20ValueEok": 131.8
+        }
+      },
+      "volume": 38831,
+      "avg5ValueEok": 120.0,
+      "range20Pct": 22.57,
+      "ret12mPct": -43.5,
+      "ma200": 309200.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/214450",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=214450"
+    },
+    {
+      "code": "005930",
+      "name": "삼성전자",
+      "market": "KOSPI",
+      "close": 176500.0,
+      "changePct": -2.16,
+      "volRatio": 0.87,
+      "maSpreadPct": 11.82,
+      "boxPosPct": -36.85,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 242200.0,
+          "ma200Up": true,
+          "ret12mPct": 27.81,
+          "monthlySlopePct": 131.26,
+          "last3mRangePct": 22.45
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 11.82,
+          "range20Pct": 24.82,
+          "rangePrev20Pct": 31.83
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.87,
+          "volLastRatio": 0.66,
+          "downVolRatio": 0.99
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -36.85,
+          "box20PosPct": -16.15,
+          "avg5ValueEok": 26422.1,
+          "avg20ValueEok": 30579.3
+        }
+      },
+      "volume": 10969439,
+      "avg5ValueEok": 26422.1,
+      "range20Pct": 24.82,
+      "ret12mPct": 27.81,
+      "ma200": 242200.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/005930",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=005930"
+    },
+    {
+      "code": "087010",
+      "name": "펩트론",
+      "market": "KOSDAQ",
+      "close": 116000.0,
+      "changePct": 1.93,
+      "volRatio": 0.84,
+      "maSpreadPct": 18.62,
+      "boxPosPct": -15.02,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 177957.0,
+          "ma200Up": false,
+          "ret12mPct": -55.04,
+          "monthlySlopePct": -35.62,
+          "last3mRangePct": 24.32
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 18.62,
+          "range20Pct": 52.07,
+          "rangePrev20Pct": 31.69
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.84,
+          "volLastRatio": 1.03,
+          "downVolRatio": 0.83
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -15.02,
+          "box20PosPct": -3.33,
+          "avg5ValueEok": 274.8,
+          "avg20ValueEok": 261.4
+        }
+      },
+      "volume": 315240,
+      "avg5ValueEok": 274.8,
+      "range20Pct": 52.07,
+      "ret12mPct": -55.04,
+      "ma200": 177957.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/087010",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=087010"
+    },
+    {
+      "code": "035420",
+      "name": "NAVER",
+      "market": "KOSPI",
+      "close": 155300.0,
+      "changePct": -1.33,
+      "volRatio": 0.83,
+      "maSpreadPct": 8.07,
+      "boxPosPct": -21.53,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 199154.0,
+          "ma200Up": false,
+          "ret12mPct": -37.76,
+          "monthlySlopePct": -20.27,
+          "last3mRangePct": 9.48
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 8.07,
+          "range20Pct": 17.58,
+          "rangePrev20Pct": 32.06
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.83,
+          "volLastRatio": 1.13,
+          "downVolRatio": 1.01
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -21.53,
+          "box20PosPct": -10.28,
+          "avg5ValueEok": 887.4,
+          "avg20ValueEok": 1074.0
+        }
+      },
+      "volume": 768391,
+      "avg5ValueEok": 887.4,
+      "range20Pct": 17.58,
+      "ret12mPct": -37.76,
+      "ma200": 199154.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/035420",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=035420"
+    },
+    {
+      "code": "012450",
+      "name": "한화에어로스페이스",
+      "market": "KOSPI",
+      "close": 750000.0,
+      "changePct": -3.35,
+      "volRatio": 0.81,
+      "maSpreadPct": 5.62,
+      "boxPosPct": -32.49,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 1042530.0,
+          "ma200Up": false,
+          "ret12mPct": -25.89,
+          "monthlySlopePct": 0.58,
+          "last3mRangePct": 10.53
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 5.62,
+          "range20Pct": 22.27,
+          "rangePrev20Pct": 28.9
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.81,
+          "volLastRatio": 0.66,
+          "downVolRatio": 0.98
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -32.49,
+          "box20PosPct": -4.94,
+          "avg5ValueEok": 842.2,
+          "avg20ValueEok": 968.5
+        }
+      },
+      "volume": 90777,
+      "avg5ValueEok": 842.2,
+      "range20Pct": 22.27,
+      "ret12mPct": -25.89,
+      "ma200": 1042530.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/012450",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=012450"
+    },
+    {
+      "code": "036930",
+      "name": "주성엔지니어링",
+      "market": "KOSDAQ",
+      "close": 141000.0,
+      "changePct": 0.57,
+      "volRatio": 0.72,
+      "maSpreadPct": 19.99,
+      "boxPosPct": -50.35,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 160003.5,
+          "ma200Up": true,
+          "ret12mPct": 351.92,
+          "monthlySlopePct": 380.53,
+          "last3mRangePct": 16.54
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 19.99,
+          "range20Pct": 30.64,
+          "rangePrev20Pct": 35.1
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.72,
+          "volLastRatio": 0.48,
+          "downVolRatio": 1.08
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -50.35,
+          "box20PosPct": -20.65,
+          "avg5ValueEok": 1040.6,
+          "avg20ValueEok": 1559.5
+        }
+      },
+      "volume": 493446,
+      "avg5ValueEok": 1040.6,
+      "range20Pct": 30.64,
+      "ret12mPct": 351.92,
+      "ma200": 160003.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/036930",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=036930"
+    },
+    {
+      "code": "009150",
+      "name": "삼성전기",
+      "market": "KOSPI",
+      "close": 887000.0,
+      "changePct": -3.48,
+      "volRatio": 0.7,
+      "maSpreadPct": 12.17,
+      "boxPosPct": -47.79,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 1174907.5,
+          "ma200Up": true,
+          "ret12mPct": 228.52,
+          "monthlySlopePct": 464.38,
+          "last3mRangePct": 28.21
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 12.17,
+          "range20Pct": 26.61,
+          "rangePrev20Pct": 44.26
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.7,
+          "volLastRatio": 0.86,
+          "downVolRatio": 0.9
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -47.79,
+          "box20PosPct": -19.66,
+          "avg5ValueEok": 3989.2,
+          "avg20ValueEok": 5997.9
+        }
+      },
+      "volume": 533297,
+      "avg5ValueEok": 3989.2,
+      "range20Pct": 26.61,
+      "ret12mPct": 228.52,
+      "ma200": 1174907.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/009150",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=009150"
+    },
+    {
+      "code": "034730",
+      "name": "SK",
+      "market": "KOSPI",
+      "close": 518000.0,
+      "changePct": -1.33,
+      "volRatio": 0.69,
+      "maSpreadPct": 7.83,
+      "boxPosPct": -16.32,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 527702.5,
+          "ma200Up": true,
+          "ret12mPct": 91.85,
+          "monthlySlopePct": 119.06,
+          "last3mRangePct": 5.57
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 7.83,
+          "range20Pct": 22.39,
+          "rangePrev20Pct": 25.5
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.69,
+          "volLastRatio": 0.65,
+          "downVolRatio": 1.32
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -16.32,
+          "box20PosPct": -16.32,
+          "avg5ValueEok": 616.3,
+          "avg20ValueEok": 952.8
+        }
+      },
+      "volume": 110899,
+      "avg5ValueEok": 616.3,
+      "range20Pct": 22.39,
+      "ret12mPct": 91.85,
+      "ma200": 527702.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/034730",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=034730"
+    },
+    {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "market": "KOSPI",
+      "close": 1129000.0,
+      "changePct": -2.34,
+      "volRatio": 0.69,
+      "maSpreadPct": 9.6,
+      "boxPosPct": -38.54,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 1567505.0,
+          "ma200Up": true,
+          "ret12mPct": 62.21,
+          "monthlySlopePct": 214.33,
+          "last3mRangePct": 20.85
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 9.6,
+          "range20Pct": 29.23,
+          "rangePrev20Pct": 36.78
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.69,
+          "volLastRatio": 0.53,
+          "downVolRatio": 0.92
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -38.54,
+          "box20PosPct": -21.1,
+          "avg5ValueEok": 22930.2,
+          "avg20ValueEok": 35385.2
+        }
+      },
+      "volume": 1543521,
+      "avg5ValueEok": 22930.2,
+      "range20Pct": 29.23,
+      "ret12mPct": 62.21,
+      "ma200": 1567505.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/000660",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=000660"
+    },
+    {
+      "code": "402340",
+      "name": "SK스퀘어",
+      "market": "KOSPI",
+      "close": 685000.0,
+      "changePct": -3.25,
+      "volRatio": 0.61,
+      "maSpreadPct": 11.67,
+      "boxPosPct": -42.87,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 972055.0,
+          "ma200Up": true,
+          "ret12mPct": 64.66,
+          "monthlySlopePct": 232.58,
+          "last3mRangePct": 24.38
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 11.67,
+          "range20Pct": 37.81,
+          "rangePrev20Pct": 42.24
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.61,
+          "volLastRatio": 0.58,
+          "downVolRatio": 0.85
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -42.87,
+          "box20PosPct": -24.06,
+          "avg5ValueEok": 2112.0,
+          "avg20ValueEok": 3699.4
+        }
+      },
+      "volume": 288158,
+      "avg5ValueEok": 2112.0,
+      "range20Pct": 37.81,
+      "ret12mPct": 64.66,
+      "ma200": 972055.0,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/402340",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=402340"
+    },
+    {
+      "code": "403870",
+      "name": "HPSP",
+      "market": "KOSDAQ",
+      "close": 41500.0,
+      "changePct": 1.34,
+      "volRatio": 0.53,
+      "maSpreadPct": 6.58,
+      "boxPosPct": -40.71,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 47226.75,
+          "ma200Up": false,
+          "ret12mPct": 18.57,
+          "monthlySlopePct": 43.88,
+          "last3mRangePct": 2.74
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 6.58,
+          "range20Pct": 17.95,
+          "rangePrev20Pct": 29.2
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.53,
+          "volLastRatio": 0.49,
+          "downVolRatio": 0.93
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -40.71,
+          "box20PosPct": -9.68,
+          "avg5ValueEok": 256.0,
+          "avg20ValueEok": 492.4
+        }
+      },
+      "volume": 577928,
+      "avg5ValueEok": 256.0,
+      "range20Pct": 17.95,
+      "ret12mPct": 18.57,
+      "ma200": 47226.75,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/403870",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=403870"
+    },
+    {
+      "code": "277810",
+      "name": "레인보우로보틱스",
+      "market": "KOSDAQ",
+      "close": 559000.0,
+      "changePct": 3.14,
+      "volRatio": 0.52,
+      "maSpreadPct": 18.78,
+      "boxPosPct": -9.55,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 523167.5,
+          "ma200Up": false,
+          "ret12mPct": 17.31,
+          "monthlySlopePct": 20.27,
+          "last3mRangePct": 43.98
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 18.78,
+          "range20Pct": 22.81,
+          "rangePrev20Pct": 51.27
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.52,
+          "volLastRatio": 0.69,
+          "downVolRatio": 1.89
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -9.55,
+          "box20PosPct": -9.55,
+          "avg5ValueEok": 598.4,
+          "avg20ValueEok": 1175.0
+        }
+      },
+      "volume": 146964,
+      "avg5ValueEok": 598.4,
+      "range20Pct": 22.81,
+      "ret12mPct": 17.31,
+      "ma200": 523167.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/277810",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=277810"
+    },
+    {
+      "code": "058470",
+      "name": "리노공업",
+      "market": "KOSDAQ",
+      "close": 53600.0,
+      "changePct": 1.9,
+      "volRatio": 0.5,
+      "maSpreadPct": 8.75,
+      "boxPosPct": -40.31,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 79400.5,
+          "ma200Up": false,
+          "ret12mPct": -17.54,
+          "monthlySlopePct": 20.08,
+          "last3mRangePct": 3.31
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 8.75,
+          "range20Pct": 16.23,
+          "rangePrev20Pct": 24.35
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.5,
+          "volLastRatio": 0.71,
+          "downVolRatio": 0.81
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -40.31,
+          "box20PosPct": -8.06,
+          "avg5ValueEok": 128.4,
+          "avg20ValueEok": 259.1
+        }
+      },
+      "volume": 347613,
+      "avg5ValueEok": 128.4,
+      "range20Pct": 16.23,
+      "ret12mPct": -17.54,
+      "ma200": 79400.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/058470",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=058470"
+    },
+    {
+      "code": "086790",
+      "name": "하나금융지주",
+      "market": "KOSPI",
+      "close": 113600.0,
+      "changePct": -0.79,
+      "volRatio": 0.42,
+      "maSpreadPct": 4.96,
+      "boxPosPct": -12.55,
+      "monthlyTrend": "down",
+      "score": 0,
+      "checks": {
+        "longTerm": {
+          "ok": false,
+          "label": "장기 하락",
+          "monthlyTrend": "down",
+          "ma200": 122610.5,
+          "ma200Up": false,
+          "ret12mPct": 20.72,
+          "monthlySlopePct": 33.02,
+          "last3mRangePct": 5.2
+        },
+        "energy": {
+          "ok": false,
+          "label": "응축 아님",
+          "maSpreadPct": 4.96,
+          "range20Pct": 25.26,
+          "rangePrev20Pct": 11.76
+        },
+        "volume": {
+          "ok": false,
+          "label": "평범",
+          "volRatio": 0.42,
+          "volLastRatio": 0.44,
+          "downVolRatio": 0.94
+        },
+        "breakout": {
+          "ok": false,
+          "label": "상단과 거리",
+          "boxPosPct": -12.55,
+          "box20PosPct": -11.94,
+          "avg5ValueEok": 386.4,
+          "avg20ValueEok": 923.3
+        }
+      },
+      "volume": 354605,
+      "avg5ValueEok": 386.4,
+      "range20Pct": 25.26,
+      "ret12mPct": 20.72,
+      "ma200": 122610.5,
+      "lastDate": "20261230",
+      "bars": 734,
+      "source": "naver",
+      "updatedAt": "2026-12-31T08:37:43+09:00",
+      "naverUrl": "https://m.stock.naver.com/domestic/stock/086790",
+      "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=086790"
+    }
+  ]
+}

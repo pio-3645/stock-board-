@@ -225,10 +225,10 @@ button {
 }
 .hero-stat-v span { display: block; }
 
-/* Segmented tabs (6 tabs: 보유 · 관심 · 일정 · 차트 · 분석 · 이슈) */
+/* Segmented tabs (7 tabs: 보유 · 관심 · 일정 · 차트 · 분석 · 이슈 · 후보) */
 .seg {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   background: var(--card);
   border-radius: 999px;
   padding: 4px;
@@ -248,7 +248,10 @@ button {
   transition: transform 120ms ease-out;
 }
 @media (max-width: 360px) {
-  .seg-btn { font-size: 12px; }
+  .seg-btn { font-size: 11.5px; }
+}
+@media (max-width: 420px) {
+  .seg-btn { font-size: 12px; letter-spacing: -0.04em; }
 }
 .seg-btn:active { transform: scale(.97); }
 .seg-btn[aria-selected="true"] {
@@ -1662,6 +1665,64 @@ textarea.input {
 .an-trade-sub { font-size: 11.5px; color: var(--quiet); line-height: 1.45; overflow-wrap: anywhere; }
 .an-trade-sub b { font-weight: 800; }
 .an-open-tag { color: var(--amber); font-weight: 800; }
+
+/* 후보 스캐너 (급등 전 차트 조건 필터링) */
+#tab-scan > .card + .card { margin-top: 14px; }
+.scan-banner {
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-radius: var(--radius-part);
+  padding: 10px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.scan-meta { margin: 0 0 12px; font-size: 11.5px; color: var(--quiet); line-height: 1.55; }
+.scan-controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.scan-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.scan-chips .chip { min-height: 40px; padding: 0 12px; font-size: 12.5px; }
+.scan-sort-row { display: flex; align-items: center; gap: 8px; }
+.scan-sort-label { font-size: 12px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.scan-sort.input { flex: 1 1 auto; width: auto; min-height: 40px; padding: 0 10px; font-size: 12.5px; }
+.scan-list { display: flex; flex-direction: column; gap: 10px; }
+.scan-item { background: var(--fill); border-radius: var(--radius-part); padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.scan-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.scan-item-name { font-size: 15px; font-weight: 800; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
+.scan-item-sub { display: block; font-size: 11.5px; font-weight: 600; color: var(--quiet); margin-top: 2px; }
+.scan-score { flex-shrink: 0; display: inline-flex; align-items: baseline; gap: 2px; background: var(--card); border-radius: 999px; padding: 4px 10px; font-weight: 800; }
+.scan-score b { font-size: 16px; }
+.scan-score span { font-size: 11px; color: var(--quiet); }
+.scan-score.s3 b, .scan-score.s4 b { color: var(--green); }
+.scan-price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.scan-price { font-size: 16px; font-weight: 800; }
+.scan-chg { font-size: 12.5px; font-weight: 800; }
+.scan-chg.up { color: var(--up); }
+.scan-chg.down { color: var(--down); }
+.scan-chg.flat { color: var(--quiet); }
+.scan-date { font-size: 11px; color: var(--faint); margin-left: auto; }
+.scan-badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.scan-badge { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 5px 8px; border-radius: 8px; font-size: 11.5px; font-weight: 800; line-height: 1.3; min-width: 0; }
+.scan-badge b { flex-shrink: 0; white-space: nowrap; }
+.scan-badge i { font-style: normal; font-size: 10.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.scan-badge.on { background: var(--green-soft); color: var(--green); }
+.scan-badge.off { background: var(--tag-bg); color: var(--quiet); }
+.scan-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.scan-stat { background: var(--card); border-radius: 8px; padding: 6px 8px; min-width: 0; }
+.scan-stat span { display: block; font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.3; }
+.scan-stat b { display: block; font-size: 12.5px; font-weight: 800; margin-top: 1px; white-space: nowrap; }
+.scan-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.scan-actions .btn-mini { min-height: 38px; padding: 0 10px; font-size: 12px; text-decoration: none; }
+.scan-mock-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.scan-mock-item { background: var(--fill); border-radius: var(--radius-part); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.scan-mock-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.scan-mock-name { font-size: 13px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; min-width: 0; }
+.scan-mock-line { font-size: 12px; color: var(--quiet); line-height: 1.5; display: flex; flex-wrap: wrap; gap: 3px 10px; }
+.scan-mock-line b { color: var(--text); font-weight: 800; }
+.scan-mock-line b.up { color: var(--up); }
+.scan-mock-line b.down { color: var(--down); }
+.scan-mock-memo { font-size: 12px; color: var(--text); line-height: 1.5; overflow-wrap: anywhere; }
+.scan-mock-del { min-height: 36px; padding: 0 10px; border-radius: 999px; background: var(--card); color: var(--red); font-size: 12px; font-weight: 700; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -1722,6 +1783,7 @@ textarea.input {
     <button type="button" class="seg-btn" role="tab" data-tab="chart" aria-controls="tab-chart" aria-selected="false">차트</button>
     <button type="button" class="seg-btn" role="tab" data-tab="analysis" aria-controls="tab-analysis" aria-selected="false">분석</button>
     <button type="button" class="seg-btn" role="tab" data-tab="issue" aria-controls="tab-issue" aria-selected="false">이슈</button>
+    <button type="button" class="seg-btn" role="tab" data-tab="scan" aria-controls="tab-scan" aria-selected="false">후보</button>
   </div>
 
   <div id="sampleNote" class="sample-note hidden">
@@ -2032,6 +2094,65 @@ textarea.input {
     </section>
   </section>
 
+  <!-- Tab 7: 급등 전 후보 스캐너 (차트·거래량 조건 필터링 · 참고용) -->
+  <section id="tab-scan" class="tab-panel hidden" role="tabpanel" aria-label="후보">
+    <section class="card" id="scanCard">
+      <div class="section-head">
+        <h2 class="section-title">후보 스캐너 <span class="chart-disclaimer-tag">참고 지표 · 투자 권유 아님</span></h2>
+        <button type="button" class="btn-mini" id="scanReloadBtn" aria-label="후보 스캔 데이터 새로고침">
+          <svg class="glyph glyph-sm" aria-hidden="true"><use href="#glyph-refresh"></use></svg>새로고침
+        </button>
+      </div>
+      <div class="scan-banner" role="note">차트·거래량 조건 일치 참고 후보예요. 매수 추천이 아니며 공시·실적·뉴스를 꼭 확인하세요.</div>
+      <p class="scan-meta" id="scanMeta">후보 데이터를 불러오는 중…</p>
+      <div class="scan-controls">
+        <div class="scan-chips" id="scanFilterChips" role="group" aria-label="조건 필터">
+          <button type="button" class="chip" data-scan-filter="all" aria-pressed="true">전체</button>
+          <button type="button" class="chip" data-scan-filter="score3" aria-pressed="false">3점 이상</button>
+          <button type="button" class="chip" data-scan-filter="energy" aria-pressed="false">이평 밀집</button>
+          <button type="button" class="chip" data-scan-filter="volume" aria-pressed="false">거래량↑</button>
+          <button type="button" class="chip" data-scan-filter="breakout" aria-pressed="false">돌파 근접</button>
+          <button type="button" class="chip" data-scan-filter="longTerm" aria-pressed="false">장기 회복</button>
+        </div>
+        <div class="scan-sort-row">
+          <label for="scanSort" class="scan-sort-label">정렬</label>
+          <select id="scanSort" class="input scan-sort" aria-label="후보 정렬 기준">
+            <option value="score">점수순</option>
+            <option value="volRatio">거래량배수순</option>
+            <option value="changePct">등락률순</option>
+          </select>
+        </div>
+      </div>
+      <div id="scanList" class="scan-list"></div>
+      <div id="scanEmpty" class="empty hidden">
+        <p id="scanEmptyText">아직 후보 데이터가 없어요.<br>GitHub Actions의 스캐너가 처음 실행되면 자동으로 채워집니다.</p>
+        <button type="button" class="btn-quiet" id="scanEmptyRetry">다시 불러오기</button>
+      </div>
+      <details class="chart-logic" id="scanLogic">
+        <summary>점수 계산 기준 (그대로 공개)</summary>
+        <ul>
+          <li><b>월봉</b>: 종가 ≥ 200일선이고 200일선이 20일 전보다 하락하지 않으면 '장기선 회복', 최근 12개월 ±15% 안쪽·최근 3개월 월봉 변동 12% 이하·월봉 10개월선 기울기 -5% 이상이면 '바닥 횡보', 200일선 위에서 12개월 +20% 이상이면 '장기 상승'으로 봅니다.</li>
+          <li><b>밀집</b>: 5·20·60일 이동평균선 밀집도(최대-최소)/20일선 ≤ 4.5% 또는 20일 고저 변동폭이 직전 20일보다 20% 이상 줄고 15% 이내.</li>
+          <li><b>거래량</b>: 5일 평균 거래량 / 20일 평균 ≥ 1.8배 또는 당일 거래량 / 20일 평균 ≥ 2.0배 또는 최근 10일 하락일 평균 거래량이 상승일 평균의 0.8배 미만(매도 물량 감소).</li>
+          <li><b>돌파</b>: 60일 고점 대비 -5% 이내(또는 20일 신고가)이고 최근 5일 평균 거래대금(종가×거래량 근사) ≥ 30억원.</li>
+          <li><b>점수</b> = 위 4가지 중 맞는 개수(0~4점). 거래대금은 종가×거래량으로 근사하며 배당·분할은 원천 데이터 그대로입니다.</li>
+        </ul>
+        <p class="note">지연·종가 데이터 기준의 기술적 조건 점수이며, 매수·매도 추천이 아닙니다. 공시·실적·뉴스는 별도로 확인해 주세요.</p>
+      </details>
+    </section>
+
+    <section class="card" id="scanMockCard">
+      <div class="section-head">
+        <h2 class="section-title">모의 기록(검증용) <span class="section-count" id="scanMockCount">0개</span></h2>
+      </div>
+      <p class="note">후보 카드의 <b>모의 기록</b> 버튼으로 기록일·기준가·메모를 남기면, 나중에 현재가 대비 가상 등락을 보여 드려요. 2~4주 지켜보는 검증용이며 실제 주문이 아닙니다.</p>
+      <div id="scanMockList" class="scan-mock-list"></div>
+      <div id="scanMockEmpty" class="empty" style="padding-bottom:4px;">
+        <p>아직 모의 기록이 없어요.<br>마음에 드는 후보 카드에서 <b>모의 기록</b>을 눌러 남겨 보세요.</p>
+      </div>
+    </section>
+  </section>
+
   <footer class="foot-note">
     <svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg>
     <span>참고용 기록·분석 보드이며 투자 권유가 아닙니다. 인터넷 동기화 시세는 지연·종가 시세일 수 있고, 직접 입력한 기준가를 우선합니다. 환율·현재가 반영은 직접 누를 때만 실행됩니다.</span>
@@ -2224,6 +2345,35 @@ textarea.input {
   </div>
 </div>
 
+<!-- 후보 스캐너 모의 기록 sheet -->
+<div class="sheet-backdrop" id="scanMockSheet" role="dialog" aria-modal="true" aria-labelledby="scanMockSheetTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="scanMockSheetTitle">모의 기록 추가</h2>
+      <button type="button" class="icon-btn" data-close="scanMockSheet" aria-label="닫기">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <p class="note" id="scanMockTarget" style="margin:0 0 12px;">—</p>
+    <div class="field-row">
+      <div class="field">
+        <label for="scanMockDate">기록일</label>
+        <input id="scanMockDate" class="input" type="date">
+      </div>
+      <div class="field">
+        <label for="scanMockPrice">기준가 (원)</label>
+        <input id="scanMockPrice" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 78700">
+      </div>
+    </div>
+    <div class="field">
+      <label for="scanMockMemo">관찰 메모 (선택)</label>
+      <textarea id="scanMockMemo" class="input" rows="2" maxlength="140" placeholder="예: 거래량 붙는지 2주 지켜보기 · 실적 공시 확인"></textarea>
+    </div>
+    <p class="note" style="margin:0 0 14px;">가상 검증용 기록이며 실제 주문이 아닙니다. 기록은 이 기기(localStorage)에만 저장돼요.</p>
+    <button type="button" class="btn-primary" id="saveScanMock">모의 기록 저장</button>
+  </div>
+</div>
+
 <datalist id="sectorList">
   <option value="반도체"></option>
   <option value="빅테크"></option>
@@ -2245,7 +2395,7 @@ textarea.input {
 (() => {
   'use strict';
 
-  const TABS = ['hold', 'watch', 'event', 'chart', 'analysis', 'issue'];
+  const TABS = ['hold', 'watch', 'event', 'chart', 'analysis', 'issue', 'scan'];
   const DEFAULT_FX = 1400;
   const PALETTE = ['#4C7DF0', '#1F9D8B', '#8A63E8', '#D07A2E', '#5B6B7C', '#C2568E', '#3D8B5B', '#A5862F'];
   const MARKET_COLORS = { KR: '#4C7DF0', US: '#1F9D8B' };
@@ -2802,6 +2952,7 @@ textarea.input {
     renderIndexCard();
     renderSyncPill();
     renderChartTab();
+    renderScanner();
   }
 
   function handleDeleteClick(kind, id) {
@@ -2998,6 +3149,7 @@ textarea.input {
     });
     if (tab === 'chart') chartOnShow();
     if (tab === 'analysis') analysisOnShow();
+    if (tab === 'scan') renderScanner();
     if (save) {
       try { sessionStorage.setItem('view:tab', tab); } catch (_) {}
     }
@@ -6300,6 +6452,360 @@ textarea.input {
     analysisWire();
   }
 
+  /* ======================================================================
+   * 📡 후보 스캐너 (data/scanner.json) — 급등 전 차트 조건 참고 후보
+   *  · GitHub Actions가 하루 1~2번 data/scanner.json 을 갱신해요.
+   *  · 실패하면 마지막 저장본(localStorage 'cache:scanner')을 보여 줘요.
+   *  · 매수·매도 추천이 아니라 기술적 조건 점수(0~4점)만 보여 주는 참고용 화면입니다.
+   * ====================================================================== */
+  const SCANNER_URL = './data/scanner.json';
+  const SCANNER_CACHE_KEY = 'cache:scanner';
+  const SCAN_MOCK_PREFIX = 'scanmock:';
+  const SCAN_TREND_LABEL = { recovery: '장기선 회복', base: '바닥 횡보', uptrend: '장기 상승', down: '장기 하락' };
+  let scannerData = null;
+  let scannerMeta = { fetchedAt: null, offline: false, error: null, loading: false };
+  let scanFilter = 'all';
+  let scanSortMode = 'score';
+  let scanMockDraft = null;
+
+  function scanStocks() {
+    return scannerData && Array.isArray(scannerData.stocks) ? scannerData.stocks : [];
+  }
+  function scanFindStock(code) {
+    const target = String(code || '').toUpperCase();
+    const list = scanStocks();
+    for (let i = 0; i < list.length; i++) {
+      if (String(list[i].code || '').toUpperCase() === target) return list[i];
+    }
+    return null;
+  }
+  function scanPriceFor(code) {
+    const s = scanFindStock(code);
+    if (s && Number.isFinite(Number(s.close))) return Number(s.close);
+    const qs = quotesData && Array.isArray(quotesData.quotes) ? quotesData.quotes : [];
+    for (let i = 0; i < qs.length; i++) {
+      const q = qs[i];
+      if (String(q.symbol || '') === String(code) && Number.isFinite(Number(q.price))) return Number(q.price);
+    }
+    return null;
+  }
+  function scanFmtKst(isoStr) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(isoStr || ''));
+    if (!m) return String(isoStr || '—');
+    return Number(m[2]) + '월 ' + Number(m[3]) + '일 ' + m[4] + ':' + m[5] + ' KST';
+  }
+  function scanMetaText() {
+    const d = scannerData;
+    if (scannerMeta.loading && !d) return '후보 데이터를 불러오는 중…';
+    if (!d) {
+      return scannerMeta.error
+        ? '후보 데이터를 불러오지 못했어요. 새로고침을 눌러 다시 시도해 주세요.'
+        : '후보 데이터가 아직 없어요.';
+    }
+    const u = d.universe || {};
+    const total = scanStocks().length;
+    const parts = [];
+    parts.push('기준 ' + scanFmtKst(d.updated_at_kst || d.updated_at) + (scannerMeta.offline ? ' · 오프라인 저장본' : ''));
+    parts.push('수집 ' + (u.success != null ? u.success : total) + '/' + (u.requested != null ? u.requested : total) + '종목' + (u.failed ? ' · 실패 ' + u.failed : ''));
+    if (d.source_label) parts.push(d.source_label);
+    return parts.join(' · ');
+  }
+  function scanMatchFilter(s, f) {
+    const c = s.checks || {};
+    if (f === 'score3') return (Number(s.score) || 0) >= 3;
+    if (f === 'energy') return !!(c.energy && c.energy.ok);
+    if (f === 'volume') return !!(c.volume && c.volume.ok);
+    if (f === 'breakout') return !!(c.breakout && c.breakout.ok);
+    if (f === 'longTerm') return !!(c.longTerm && c.longTerm.ok);
+    return true;
+  }
+  function scanCompare(a, b) {
+    const n = function (x) { return Number(x) || 0; };
+    if (scanSortMode === 'volRatio') return n(b.volRatio) - n(a.volRatio) || n(b.score) - n(a.score);
+    if (scanSortMode === 'changePct') return n(b.changePct) - n(a.changePct) || n(b.score) - n(a.score);
+    return n(b.score) - n(a.score) || n(b.volRatio) - n(a.volRatio) || n(b.boxPosPct) - n(a.boxPosPct);
+  }
+  function scanCardHtml(s, watched) {
+    const c = s.checks || {};
+    const code = String(s.code || '');
+    const name = String(s.name || code);
+    const chg = Number.isFinite(Number(s.changePct)) ? Number(s.changePct) : 0;
+    const score = Number(s.score) || 0;
+    const volRatioTxt = s.volRatio != null ? Number(s.volRatio).toFixed(2) : '—';
+    const spread = s.maSpreadPct != null ? Number(s.maSpreadPct).toFixed(1) + '%' : '—';
+    const box = s.boxPosPct != null ? fmtPct(Number(s.boxPosPct), true) : '—';
+    const trendLabel = c.longTerm && c.longTerm.label ? c.longTerm.label : (SCAN_TREND_LABEL[s.monthlyTrend] || '—');
+    const energyLabel = c.energy && c.energy.label ? c.energy.label : '—';
+    let volTag = volRatioTxt === '—' ? '—' : volRatioTxt + '배';
+    if (c.volume && c.volume.ok && Number(s.volRatio) < 1.8) {
+      if (Number(c.volume.volLastRatio) >= 2) volTag = '당일 ' + Number(c.volume.volLastRatio).toFixed(1) + '배';
+      else if (c.volume.downVolRatio != null) volTag = '하락일↓';
+    }
+    function badge(key, title, val) {
+      const ok = !!(c[key] && c[key].ok);
+      return '<span class="scan-badge ' + (ok ? 'on' : 'off') + '"><b>' + (ok ? '✓ ' : '– ') + title + '</b><i>' + esc(val) + '</i></span>';
+    }
+    const naverUrl = s.naverUrl || ('https://m.stock.naver.com/domestic/stock/' + encodeURIComponent(code));
+    const krxUrl = s.krxUrl || ('https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=' + encodeURIComponent(code));
+    const isWatched = !!watched[code.toUpperCase()];
+    const dateNote = s.lastDate && String(s.lastDate).length === 8
+      ? String(s.lastDate).slice(4, 6) + '/' + String(s.lastDate).slice(6, 8) + ' 종가'
+      : '';
+    return '' +
+      '<article class="scan-item" data-scan-code="' + esc(code) + '" data-scan-score="' + score + '">' +
+        '<div class="scan-item-top">' +
+          '<div style="min-width:0;">' +
+            '<div class="scan-item-name">' + esc(name) + '</div>' +
+            '<span class="scan-item-sub">' + esc(code) + ' · ' + esc(s.market || 'KR') + (dateNote ? ' · ' + esc(dateNote) : '') + '</span>' +
+          '</div>' +
+          '<span class="scan-score s' + score + '" aria-label="조건 ' + score + '점 / 4점"><b>' + score + '</b><span>/4점</span></span>' +
+        '</div>' +
+        '<div class="scan-price-row">' +
+          '<span class="scan-price">' + (Number.isFinite(Number(s.close)) ? fmtKrw(Number(s.close)) : '—') + '</span>' +
+          '<span class="scan-chg ' + pnlClass(chg) + '">' + fmtPct(chg, true) + '</span>' +
+        '</div>' +
+        '<div class="scan-badges">' +
+          badge('longTerm', '월봉', trendLabel) +
+          badge('energy', '밀집', energyLabel) +
+          badge('volume', '거래량', volTag) +
+          badge('breakout', '돌파', box) +
+        '</div>' +
+        '<div class="scan-stats">' +
+          '<div class="scan-stat"><span>거래량 배수(5일/20일)</span><b>' + esc(volRatioTxt) + (volRatioTxt === '—' ? '' : '배') + '</b></div>' +
+          '<div class="scan-stat"><span>이평 밀집도</span><b>' + esc(spread) + '</b></div>' +
+          '<div class="scan-stat"><span>60일 고점 대비</span><b>' + esc(box) + '</b></div>' +
+        '</div>' +
+        '<div class="scan-actions">' +
+          '<button type="button" class="btn-mini primary" data-scan-action="chart" data-scan-code="' + esc(code) + '">차트 보기</button>' +
+          '<a class="btn-mini" href="' + esc(naverUrl) + '" target="_blank" rel="noopener noreferrer">네이버 증권</a>' +
+          '<a class="btn-mini" href="' + esc(krxUrl) + '" target="_blank" rel="noopener noreferrer">KIND 공시</a>' +
+          '<button type="button" class="btn-mini" data-scan-action="watch" data-scan-code="' + esc(code) + '"' + (isWatched ? ' disabled' : '') + '>' + (isWatched ? '관심 ✓' : '관심 추가') + '</button>' +
+          '<button type="button" class="btn-mini" data-scan-action="mock" data-scan-code="' + esc(code) + '">모의 기록</button>' +
+        '</div>' +
+      '</article>';
+  }
+  function renderScanMock() {
+    const listEl = $('scanMockList');
+    const emptyEl = $('scanMockEmpty');
+    const countEl = $('scanMockCount');
+    if (!listEl) return;
+    const recs = readAll(SCAN_MOCK_PREFIX).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    if (countEl) countEl.textContent = recs.length + '개';
+    if (!recs.length) {
+      listEl.innerHTML = '';
+      if (emptyEl) emptyEl.classList.remove('hidden');
+      return;
+    }
+    if (emptyEl) emptyEl.classList.add('hidden');
+    const today = startOfToday();
+    listEl.innerHTML = recs.map(function (m) {
+      const base = Number(m.basePrice) || 0;
+      const cur = scanPriceFor(m.code);
+      let pctTxt = '—';
+      let cls = '';
+      if (cur != null && base > 0) {
+        const pct = (cur / base - 1) * 100;
+        pctTxt = fmtPct(pct, true);
+        cls = pnlClass(pct);
+      }
+      let daysTxt = '';
+      const d = parseDateStr(m.date);
+      if (d) {
+        const days = Math.round((today.getTime() - d.getTime()) / 86400000);
+        daysTxt = 'D+' + days;
+      }
+      return '' +
+        '<div class="scan-mock-item" data-mock-id="' + esc(m.id) + '">' +
+          '<div class="scan-mock-top">' +
+            '<div class="scan-mock-name">' + esc(m.name || m.code || '') + ' <span class="scan-item-sub" style="display:inline;">' + esc(m.code || '') + (daysTxt ? ' · ' + esc(daysTxt) : '') + '</span></div>' +
+            '<button type="button" class="scan-mock-del" data-scan-mock-del="' + esc(m.id) + '" aria-label="' + esc((m.name || m.code || '') + ' 모의 기록 삭제') + '">삭제</button>' +
+          '</div>' +
+          '<div class="scan-mock-line">' +
+            '<span>기록일 <b>' + esc(m.date || '—') + '</b></span>' +
+            '<span>기준가 <b>' + fmtKrw(base) + '</b></span>' +
+            '<span>현재가 <b>' + (cur != null ? fmtKrw(cur) : '—') + '</b></span>' +
+            '<span>가상 등락 <b class="' + cls + '">' + esc(pctTxt) + '</b></span>' +
+          '</div>' +
+          (m.memo ? '<p class="scan-mock-memo">' + esc(m.memo) + '</p>' : '') +
+        '</div>';
+    }).join('');
+  }
+  function renderScanner() {
+    const listEl = $('scanList');
+    if (!listEl) return;
+    document.querySelectorAll('#scanFilterChips .chip').forEach(function (c) {
+      c.setAttribute('aria-pressed', String(c.getAttribute('data-scan-filter') === scanFilter));
+    });
+    const sortEl = $('scanSort');
+    if (sortEl && sortEl.value !== scanSortMode) sortEl.value = scanSortMode;
+    const metaEl = $('scanMeta');
+    if (metaEl) metaEl.textContent = scanMetaText();
+    const emptyEl = $('scanEmpty');
+    const emptyText = $('scanEmptyText');
+    const retryBtn = $('scanEmptyRetry');
+    const stocks = scanStocks();
+    const watched = {};
+    readAll('watch:').forEach(function (w) { if (w.ticker) watched[String(w.ticker).toUpperCase()] = true; });
+    const items = stocks.filter(function (s) { return scanMatchFilter(s, scanFilter); }).sort(scanCompare);
+    if (!items.length) {
+      listEl.innerHTML = '';
+      if (emptyEl) emptyEl.classList.remove('hidden');
+      if (!stocks.length) {
+        if (emptyText) {
+          emptyText.innerHTML = scannerMeta.loading
+            ? '후보 데이터를 불러오는 중…'
+            : (scannerMeta.error
+              ? '후보 데이터를 불러오지 못했어요.<br>새로고침을 눌러 다시 시도해 주세요.'
+              : '아직 후보 데이터가 없어요.<br>GitHub Actions의 스캐너가 처음 실행되면 자동으로 채워집니다.');
+        }
+        if (retryBtn) retryBtn.classList.remove('hidden');
+      } else {
+        if (emptyText) emptyText.innerHTML = '이 조건에 맞는 후보가 없어요.<br>다른 필터를 눌러 보세요.';
+        if (retryBtn) retryBtn.classList.add('hidden');
+      }
+    } else {
+      if (emptyEl) emptyEl.classList.add('hidden');
+      listEl.innerHTML = items.map(function (s) { return scanCardHtml(s, watched); }).join('');
+    }
+    renderScanMock();
+  }
+  function loadScanner(isManual) {
+    if (scannerMeta.loading) return;
+    scannerMeta.loading = true;
+    renderScanner();
+    if (isManual) showToast('후보 데이터를 불러오는 중…');
+    let p;
+    if (typeof fetch !== 'function') {
+      p = Promise.reject(new Error('fetch 를 지원하지 않는 브라우저'));
+    } else {
+      p = fetch(SCANNER_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      });
+    }
+    p.then(function (data) {
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('형식이 올바르지 않음');
+      scannerData = data;
+      scannerMeta = { fetchedAt: new Date().toISOString(), offline: false, error: null, loading: false };
+      try { localStorage.setItem(SCANNER_CACHE_KEY, JSON.stringify(data)); } catch (_) {}
+    }).catch(function (err) {
+      let cached = null;
+      try { cached = JSON.parse(localStorage.getItem(SCANNER_CACHE_KEY)); } catch (_) {}
+      if (cached && typeof cached === 'object' && !Array.isArray(cached)) {
+        scannerData = cached;
+        scannerMeta = { fetchedAt: new Date().toISOString(), offline: true, error: String((err && err.message) || err), loading: false };
+        if (isManual) showToast('인터넷 연결이 안 되어 저장본을 보여 드려요');
+      } else {
+        scannerData = null;
+        scannerMeta = { fetchedAt: new Date().toISOString(), offline: true, error: String((err && err.message) || err), loading: false };
+        if (isManual) showToast('후보 데이터를 불러오지 못했어요');
+      }
+    }).then(function () {
+      scannerMeta.loading = false;
+      renderScanner();
+      if (isManual && scannerData && !scannerMeta.offline) showToast('후보 데이터를 새로 불러왔어요');
+    });
+  }
+  function openChartFromScan(code) {
+    const s = scanFindStock(code);
+    const name = s ? s.name : code;
+    setTab('chart', true);
+    chartSelectTicker(code, 'KR', name);
+    render();
+  }
+  function addWatchFromScan(code) {
+    const s = scanFindStock(code);
+    if (!s) return;
+    const ticker = String(s.code).toUpperCase();
+    const dup = readAll('watch:').some(function (w) {
+      return String(w.ticker || '').toUpperCase() === ticker && (w.market === 'KR' || !w.market);
+    });
+    if (dup) { showToast(s.name + '은(는) 이미 관심 목록에 있어요'); render(); return; }
+    const id = makeId();
+    const obj = {
+      id: id, ticker: ticker, name: s.name, market: 'KR', sector: '기타',
+      price: Number(s.close) || 0, per: null, pbr: null, divy: null, ter: null,
+      memo: '후보 스캐너에서 추가 (' + dateStr(startOfToday()) + ')', ts: Date.now()
+    };
+    if (!store('watch:' + id, obj)) return;
+    render();
+    showToast(s.name + '을(를) 관심 목록에 추가했어요');
+  }
+  function openScanMockSheet(code) {
+    const s = scanFindStock(code);
+    if (!s) { showToast('후보 정보를 찾지 못했어요'); return; }
+    scanMockDraft = { code: s.code, name: s.name, market: s.market || 'KR' };
+    $('scanMockSheetTitle').textContent = '모의 기록 추가';
+    $('scanMockTarget').textContent = s.name + ' (' + s.code + ' · ' + (s.market || 'KR') + ') · 기준가 기본값은 최근 종가예요.';
+    $('scanMockDate').value = dateStr(startOfToday());
+    $('scanMockPrice').value = Number.isFinite(Number(s.close)) ? String(s.close) : '';
+    $('scanMockMemo').value = '';
+    openSheet('scanMockSheet');
+  }
+  function saveScanMock() {
+    if (!scanMockDraft) { showToast('종목을 다시 선택해 주세요'); closeSheet('scanMockSheet'); return; }
+    const dateVal = $('scanMockDate').value;
+    const price = parseNum($('scanMockPrice').value);
+    if (!parseDateStr(dateVal)) { showToast('기록일을 선택해 주세요'); $('scanMockDate').focus(); return; }
+    if (!Number.isFinite(price) || price <= 0) { showToast('기준가를 입력해 주세요'); $('scanMockPrice').focus(); return; }
+    const id = makeId();
+    const obj = {
+      id: id, code: scanMockDraft.code, name: scanMockDraft.name, market: scanMockDraft.market || 'KR',
+      date: dateVal, basePrice: price, memo: $('scanMockMemo').value.trim(), ts: Date.now()
+    };
+    if (!store(SCAN_MOCK_PREFIX + id, obj)) return;
+    closeSheet('scanMockSheet');
+    scanMockDraft = null;
+    render();
+    showToast('모의 기록을 저장했어요');
+  }
+
+  const scanListEl = $('scanList');
+  if (scanListEl) {
+    scanListEl.addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-scan-action]');
+      if (!btn || btn.disabled) return;
+      const code = btn.getAttribute('data-scan-code');
+      const action = btn.getAttribute('data-scan-action');
+      if (action === 'chart') openChartFromScan(code);
+      else if (action === 'watch') addWatchFromScan(code);
+      else if (action === 'mock') openScanMockSheet(code);
+    });
+  }
+  const scanFilterEl = $('scanFilterChips');
+  if (scanFilterEl) {
+    scanFilterEl.addEventListener('click', function (e) {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      scanFilter = chip.getAttribute('data-scan-filter') || 'all';
+      renderScanner();
+    });
+  }
+  const scanSortEl = $('scanSort');
+  if (scanSortEl) {
+    scanSortEl.addEventListener('change', function () {
+      scanSortMode = scanSortEl.value || 'score';
+      renderScanner();
+    });
+  }
+  const scanReloadBtn = $('scanReloadBtn');
+  if (scanReloadBtn) scanReloadBtn.addEventListener('click', function () { loadScanner(true); });
+  const scanEmptyRetry = $('scanEmptyRetry');
+  if (scanEmptyRetry) scanEmptyRetry.addEventListener('click', function () { loadScanner(true); });
+  const saveScanMockBtn = $('saveScanMock');
+  if (saveScanMockBtn) saveScanMockBtn.addEventListener('click', saveScanMock);
+  const scanMockListEl = $('scanMockList');
+  if (scanMockListEl) {
+    scanMockListEl.addEventListener('click', function (e) {
+      const del = e.target.closest('[data-scan-mock-del]');
+      if (!del) return;
+      const id = del.getAttribute('data-scan-mock-del');
+      try { localStorage.removeItem(SCAN_MOCK_PREFIX + id); } catch (_) {}
+      render();
+      showToast('모의 기록을 삭제했어요');
+    });
+  }
+
   analysisInit();
   chartInitPrefs();
   chartWire();
@@ -6312,6 +6818,7 @@ textarea.input {
   setTab(initTab, false);
   render();
   loadQuotes(false);
+  loadScanner(false);
 })();
 </script>
 <!-- PWA service worker (https / localhost 에서만 등록 · file:// 에서는 조용히 넘어감) -->

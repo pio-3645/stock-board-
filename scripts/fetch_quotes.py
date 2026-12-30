@@ -39,6 +39,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import time
@@ -62,6 +63,10 @@ KIS_TR_OVERSEAS_INDEX = "FHKST03030100"
 
 YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=1d&interval=1d"
 FRANKFURTER_LATEST = "https://api.frankfurter.app/latest?from=USD&to=KRW"
+
+# 후보 스캐너 (2026-12-31 추가) — 기존 update-quotes.yml 워크플로가 하루 2번(08:25·16:05 KST) 불러 주므로
+# 별도 워크플로 파일 없이도 data/scanner.json 이 자동 갱신됩니다.
+SCANNER_OUT = ROOT / "data" / "scanner.json"
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -782,12 +787,90 @@ def write_json_atomic(path: Path, data: dict) -> None:
         raise
 
 
+def scanner_due(now: dt.datetime | None = None) -> bool:
+    """GitHub Actions 에서 후보 스캐너를 지금 돌릴지 판단.
+
+    · workflow_dispatch(수동 Run workflow): 항상 실행
+    · 예약 실행: 한국장 마감 직후인 16시(KST) 실행, 또는 어제 종가 반영이 아직 없으면 장 시작 전(9시 전) 보충 실행
+    · 로컬 PC 실행: 기본 꺼짐 (--with-scanner 로 직접 켤 수 있음)
+    """
+    if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        return True
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return False
+    now = now or now_kst()
+    if now.hour == 16:
+        return True
+    last_date = None
+    try:
+        data = json.loads(SCANNER_OUT.read_text(encoding="utf-8"))
+        ts = dt.datetime.fromisoformat(str(data.get("updated_at") or ""))
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=KST)
+        last_date = ts.astimezone(KST).date()
+    except Exception:
+        return True  # 파일이 없거나 깨져 있으면 실행
+    # 장 시작 전(0~8시)에는 어제 종가가 아직 반영되지 않았을 때만 보충 실행
+    return now.hour < 9 and last_date < (now.date() - dt.timedelta(days=1))
+
+
+def run_scanner(verbose: bool = False) -> int:
+    """scripts/scan_candidates.py 를 같은 파이썬으로 실행해 data/scanner.json 을 갱신.
+    실패해도 시세 수집은 계속되도록 예외를 삼키고 종료 코드만 돌려줍니다."""
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import scan_candidates  # 같은 scripts 폴더의 스캐너 모듈
+    except Exception as e:  # noqa: BLE001
+        print(f"[경고] 후보 스캐너 모듈을 불러오지 못했습니다(시세 수집은 계속): {e}", file=sys.stderr)
+        return 2
+    try:
+        argv = ["--out", str(SCANNER_OUT)] + (["--verbose"] if verbose else [])
+        return int(scan_candidates.main(argv) or 0)
+    except Exception as e:  # noqa: BLE001
+        print(f"[경고] 후보 스캐너 실행 실패(시세 수집은 계속): {e}", file=sys.stderr)
+        return 1
+
+
+def commit_scanner_file(verbose: bool = False) -> None:
+    """GitHub Actions 안에서만 data/scanner.json 을 커밋·푸시.
+    (update-quotes.yml 의 커밋 단계는 data/quotes.json 만 add 하므로 스캐너 파일은 여기서 따로 올립니다.)"""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+
+    def git(*git_args):
+        return subprocess.run(
+            ["git", "-C", str(ROOT), *git_args], check=True, capture_output=True, text=True
+        )
+
+    try:
+        git("config", "user.name", "github-actions[bot]")
+        git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+        git("add", "data/scanner.json")
+        diff = subprocess.run(
+            ["git", "-C", str(ROOT), "diff", "--cached", "--quiet"], capture_output=True
+        )
+        if diff.returncode == 0:
+            print("후보 스캐너: data/scanner.json 변경 없음 — 커밋을 생략합니다.")
+            return
+        stamp = now_kst().strftime("%Y-%m-%d %H:%M KST")
+        git("commit", "-m", f"chore: 후보 스캐너 자동 업데이트 ({stamp})")
+        git("push")
+        print("후보 스캐너: data/scanner.json 커밋·푸시 완료")
+    except subprocess.CalledProcessError as e:
+        detail = (e.stderr or e.stdout or str(e)).strip().splitlines()
+        print(f"[경고] 후보 스캐너 커밋/푸시 실패(시세 수집은 계속): {detail[-1] if detail else e}", file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print(f"[경고] 후보 스캐너 커밋/푸시 실패(시세 수집은 계속): {e}", file=sys.stderr)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="주식 보드 시세 수집 (KIS Open API 또는 무료 공개 시세)")
     parser.add_argument("--config", default=str(DEFAULT_CONFIG), help="watchlist.config.json 경로")
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="출력 data/quotes.json 경로")
     parser.add_argument("--force-free", action="store_true", help="KIS 키가 있어도 무료 공개 시세만 사용")
     parser.add_argument("--strict", action="store_true", help="status가 error면 종료 코드 1")
+    parser.add_argument("--with-scanner", action="store_true", help="같이 후보 스캐너(data/scanner.json)도 실행")
+    parser.add_argument("--no-scanner", action="store_true", help="후보 스캐너 자동 실행 끄기")
     parser.add_argument("--verbose", "-v", action="store_true", help="상세 로그")
     args = parser.parse_args(argv)
 
@@ -815,6 +898,16 @@ def main(argv=None) -> int:
     )
     for err in result["errors"]:
         print(f"  - {err}", file=sys.stderr)
+
+    # 후보 스캐너: GitHub Actions 예약 실행의 16시(마감 후) · 수동 실행 · 어제 종가 미반영 보충 때 자동 실행
+    want_scanner = args.with_scanner or (not args.no_scanner and scanner_due())
+    if want_scanner:
+        rc = run_scanner(args.verbose)
+        if rc == 0:
+            commit_scanner_file(args.verbose)
+        else:
+            print(f"[경고] 후보 스캐너 종료 코드 {rc} — 이번 실행에서는 data/scanner.json 을 갱신하지 못했습니다.", file=sys.stderr)
+
     if args.strict and result["status"] == "error":
         return 1
     return 0
