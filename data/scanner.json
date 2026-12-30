@@ -3,8 +3,8 @@
   "status": "ok",
   "source": "naver+yahoo-fallback",
   "source_label": "네이버페이 증권 시가총액·일봉 (무료 공개, 실패 시 Yahoo 대체)",
-  "updated_at": "2026-12-31T08:45:24+09:00",
-  "updated_at_kst": "2026-12-31T08:45:24+09:00",
+  "updated_at": "2026-12-31T08:49:51+09:00",
+  "updated_at_kst": "2026-12-31T08:49:51+09:00",
   "universe": {
     "requested": 71,
     "success": 71,
@@ -193,7 +193,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/086520",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=086520"
     },
@@ -270,7 +270,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/068270",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=068270"
     },
@@ -347,7 +347,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/138040",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=138040"
     },
@@ -424,7 +424,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/005490",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=005490"
     },
@@ -501,7 +501,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/360750",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=360750"
     },
@@ -570,7 +570,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/316140",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=316140"
     },
@@ -639,7 +639,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/055550",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=055550"
     },
@@ -708,7 +708,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/000250",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=000250"
     },
@@ -777,7 +777,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/140410",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=140410"
     },
@@ -854,7 +854,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/086280",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=086280"
     },
@@ -923,7 +923,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/018260",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=018260"
     },
@@ -992,7 +992,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/031980",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=031980"
     },
@@ -1061,7 +1061,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/051910",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=051910"
     },
@@ -1130,7 +1130,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/012330",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=012330"
     },
@@ -1207,7 +1207,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/028300",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=028300"
     },
@@ -1284,7 +1284,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/011200",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=011200"
     },
@@ -1361,7 +1361,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/141080",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=141080"
     },
@@ -1438,7 +1438,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/000810",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=000810"
     },
@@ -1507,7 +1507,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/042700",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=042700"
     },
@@ -1576,7 +1576,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/009540",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=009540"
     },
@@ -1645,7 +1645,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/298380",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=298380"
     },
@@ -1714,7 +1714,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/272210",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=272210"
     },
@@ -1783,7 +1783,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/247540",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=247540"
     },
@@ -1852,7 +1852,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/034020",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=034020"
     },
@@ -1921,7 +1921,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/196170",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=196170"
     },
@@ -1998,7 +1998,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/003670",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=003670"
     },
@@ -2067,7 +2067,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/053800",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=053800"
     },
@@ -2144,7 +2144,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/226950",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=226950"
     },
@@ -2235,7 +2235,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/207940",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=207940"
     },
@@ -2304,7 +2304,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/039030",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=039030"
     },
@@ -2373,7 +2373,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/108490",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=108490"
     },
@@ -2442,7 +2442,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/373220",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=373220"
     },
@@ -2511,7 +2511,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/066570",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=066570"
     },
@@ -2580,7 +2580,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/000270",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=000270"
     },
@@ -2657,7 +2657,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/096770",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=096770"
     },
@@ -2726,7 +2726,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/032830",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=032830"
     },
@@ -2803,7 +2803,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/042660",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=042660"
     },
@@ -2880,7 +2880,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/329180",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=329180"
     },
@@ -2949,7 +2949,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/003550",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=003550"
     },
@@ -3018,7 +3018,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/015760",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=015760"
     },
@@ -3087,7 +3087,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/145020",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=145020"
     },
@@ -3156,7 +3156,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/240810",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=240810"
     },
@@ -3233,7 +3233,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/033780",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=033780"
     },
@@ -3302,7 +3302,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/105560",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=105560"
     },
@@ -3371,7 +3371,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/017670",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=017670"
     },
@@ -3440,7 +3440,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/222800",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=222800"
     },
@@ -3509,7 +3509,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/298040",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=298040"
     },
@@ -3578,7 +3578,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/010120",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=010120"
     },
@@ -3647,7 +3647,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/058610",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=058610"
     },
@@ -3716,7 +3716,7 @@
       "lastDate": "20261230",
       "bars": 676,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/437730",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=437730"
     },
@@ -3785,7 +3785,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/267260",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=267260"
     },
@@ -3854,7 +3854,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/010130",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=010130"
     },
@@ -3923,7 +3923,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/005380",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=005380"
     },
@@ -3992,7 +3992,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/310210",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=310210"
     },
@@ -4061,7 +4061,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/005935",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=005935"
     },
@@ -4138,7 +4138,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/006400",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=006400"
     },
@@ -4207,7 +4207,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/028260",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=028260"
     },
@@ -4276,7 +4276,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/214450",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=214450"
     },
@@ -4345,7 +4345,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/005930",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=005930"
     },
@@ -4414,7 +4414,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/087010",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=087010"
     },
@@ -4483,7 +4483,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/035420",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=035420"
     },
@@ -4560,7 +4560,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/012450",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=012450"
     },
@@ -4629,7 +4629,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/036930",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=036930"
     },
@@ -4698,7 +4698,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/009150",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=009150"
     },
@@ -4775,7 +4775,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/034730",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=034730"
     },
@@ -4844,7 +4844,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/000660",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=000660"
     },
@@ -4913,7 +4913,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/402340",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=402340"
     },
@@ -4982,7 +4982,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/403870",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=403870"
     },
@@ -5051,7 +5051,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/277810",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=277810"
     },
@@ -5120,7 +5120,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/058470",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=058470"
     },
@@ -5189,7 +5189,7 @@
       "lastDate": "20261230",
       "bars": 734,
       "source": "naver",
-      "updatedAt": "2026-12-31T08:45:24+09:00",
+      "updatedAt": "2026-12-31T08:49:51+09:00",
       "naverUrl": "https://m.stock.naver.com/domestic/stock/086790",
       "krxUrl": "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do?kosreq=y&method=searchDisclosureByCorpMain&searchCorpName=086790"
     }
