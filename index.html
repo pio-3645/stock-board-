@@ -1285,6 +1285,83 @@ textarea.input {
 .search-badge.kr { background: var(--blue-soft); color: var(--blue); }
 .search-badge.us { background: var(--green-soft); color: var(--green); }
 
+/* ---- 검색 자동 입력 확인 칩 · 시장 태그 · 내 매수 정보(직접 입력) 구역 ---- */
+.picked-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -4px 0 12px;
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--radius-part);
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.picked-chip.hidden { display: none; }
+.picked-chip-text { min-width: 0; overflow-wrap: anywhere; }
+.picked-chip .btn-mini { min-height: 32px; padding: 0 10px; background: var(--card); color: var(--text); font-size: 12px; }
+.market-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.market-tag.us { background: var(--green-soft); color: var(--green); }
+.market-tag.hidden { display: none; }
+.buy-info {
+  margin: 2px 0 12px;
+  padding: 12px;
+  border-radius: var(--radius-part);
+  background: var(--fill);
+  display: flex;
+  flex-direction: column;
+}
+.buy-info .input { background: var(--card); }
+.buy-info .field:last-child { margin-bottom: 0; }
+.buy-info-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.buy-info-title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+}
+.buy-info-sub {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--green);
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.buy-info-head .note b { color: var(--text); font-weight: 700; }
+.price-ref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+.price-ref-text { min-width: 0; font-size: 12px; line-height: 1.45; font-weight: 600; color: var(--quiet); overflow-wrap: anywhere; }
+.price-ref-text strong { color: var(--text); font-weight: 800; }
+.price-ref-row .btn-mini { min-height: 32px; padding: 0 10px; background: var(--card); color: var(--text); font-size: 12px; }
+
 /* ---- 📈 차트 탭 (일봉 캔들 · EMA · BUY/SELL 지표 시그널) ---- */
 .chart-disclaimer-tag {
   font-size: 11px;
@@ -2319,16 +2396,20 @@ textarea.input {
       </button>
     </div>
     <div class="search-box" role="search" aria-label="종목 검색">
-      <label for="holdSearchInput">종목 검색 · 현재가 자동 입력</label>
+      <label for="holdSearchInput">종목 검색 · 결과를 누르면 자동 입력</label>
       <div class="search-row">
-        <input id="holdSearchInput" class="input" type="search" maxlength="40" placeholder="종목명 · 티커 · 코드 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <input id="holdSearchInput" class="input" type="search" maxlength="40" placeholder="종목명 · 초성(ㅁㅈㅇ) · 코드 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button type="button" class="btn-mini primary" id="holdSearchBtn">검색</button>
       </div>
       <p class="search-note tip" id="holdSearchNote" aria-live="polite"></p>
       <div class="search-results hidden" id="holdSearchResults"></div>
     </div>
+    <div class="picked-chip hidden" id="holdPickedChip" role="status" aria-live="polite">
+      <span class="picked-chip-text" id="holdPickedText"></span>
+      <button type="button" class="btn-mini" id="holdPickedChange">변경</button>
+    </div>
     <div class="field">
-      <label>시장</label>
+      <label id="holdMarketLabel">시장 <span class="market-tag hidden" id="holdMarketTag"></span></label>
       <div class="chips" id="holdMarketChips" role="group" aria-label="시장 선택">
         <button type="button" class="chip" data-market="KR" aria-pressed="true">국내 (원)</button>
         <button type="button" class="chip" data-market="US" aria-pressed="false">미국 (달러)</button>
@@ -2348,20 +2429,30 @@ textarea.input {
         <input id="holdSector" class="input" type="text" maxlength="20" list="sectorList" placeholder="예: 반도체" autocomplete="off">
       </div>
     </div>
-    <div class="field-row">
-      <div class="field">
-        <label for="holdAvg">평균 매수가 (<span id="holdAvgUnit">원</span>)</label>
-        <input id="holdAvg" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 68500">
+    <section class="buy-info" id="holdBuyInfo" aria-labelledby="holdBuyInfoTitle">
+      <div class="buy-info-head">
+        <h3 class="buy-info-title" id="holdBuyInfoTitle">내 매수 정보 <span class="buy-info-sub">직접 입력</span></h3>
+        <p class="note">종목을 검색해 골라도 <b>평단가</b>는 자동으로 채우지 않아요. 직접 입력한 값은 그대로 유지됩니다.</p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="holdQty">보유 수량 (주)</label>
+          <input id="holdQty" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 40">
+        </div>
+        <div class="field">
+          <label for="holdAvg">평균 매수가 (평단가, <span id="holdAvgUnit">원</span>)</label>
+          <input id="holdAvg" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 68500">
+        </div>
       </div>
       <div class="field">
-        <label for="holdPrice">현재가 (<span id="holdPriceUnit">원</span>)</label>
+        <label for="holdPrice">현재가 (참고, <span id="holdPriceUnit">원</span>)</label>
         <input id="holdPrice" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 74200">
+        <div class="price-ref-row">
+          <span class="price-ref-text" id="holdRefPriceText">현재가 참고: 아직 없음</span>
+          <button type="button" class="btn-mini" id="holdFillRefBtn" disabled>참고가로 채우기</button>
+        </div>
       </div>
-    </div>
-    <div class="field">
-      <label for="holdQty">보유 수량 (주)</label>
-      <input id="holdQty" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="예: 40">
-    </div>
+    </section>
     <div class="preview-box">
       <div class="preview-line"><span>평가금액</span><strong id="holdPreviewVal">0원</strong></div>
       <div class="preview-line"><span>평가손익</span><span id="holdPreviewPnl" class="preview-pnl">0원 (0.0%)</span></div>
@@ -2381,16 +2472,20 @@ textarea.input {
       </button>
     </div>
     <div class="search-box" role="search" aria-label="종목 검색">
-      <label for="watchSearchInput">종목 검색 · 현재가 자동 입력</label>
+      <label for="watchSearchInput">종목 검색 · 결과를 누르면 자동 입력</label>
       <div class="search-row">
-        <input id="watchSearchInput" class="input" type="search" maxlength="40" placeholder="종목명 · 티커 · 코드 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <input id="watchSearchInput" class="input" type="search" maxlength="40" placeholder="종목명 · 초성(ㅁㅈㅇ) · 코드 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button type="button" class="btn-mini primary" id="watchSearchBtn">검색</button>
       </div>
       <p class="search-note tip" id="watchSearchNote" aria-live="polite"></p>
       <div class="search-results hidden" id="watchSearchResults"></div>
     </div>
+    <div class="picked-chip hidden" id="watchPickedChip" role="status" aria-live="polite">
+      <span class="picked-chip-text" id="watchPickedText"></span>
+      <button type="button" class="btn-mini" id="watchPickedChange">변경</button>
+    </div>
     <div class="field">
-      <label>시장</label>
+      <label id="watchMarketLabel">시장 <span class="market-tag hidden" id="watchMarketTag"></span></label>
       <div class="chips" id="watchMarketChips" role="group" aria-label="시장 선택">
         <button type="button" class="chip" data-market="KR" aria-pressed="true">국내 (원)</button>
         <button type="button" class="chip" data-market="US" aria-pressed="false">미국 (달러)</button>
@@ -3157,6 +3252,13 @@ textarea.input {
     $('holdQty').value = rec && rec.qty !== undefined && rec.qty !== null ? String(rec.qty) : '';
     syncHoldMarketUI();
     clearSearchUI('hold');
+    // 저장된 종목을 수정할 때는 로컬 검색 풀에서 참고가를 찾아 보여 줍니다(평단가·현재가 입력값은 그대로).
+    const refHit = rec && rec.ticker ? lookupLocalRef(holdMarket, rec.ticker) : null;
+    if (refHit && refHit.price !== null && refHit.price !== undefined && Number.isFinite(Number(refHit.price))) {
+      searchState.hold.ref = { price: Number(refHit.price), market: refHit.market, asOf: refHit.asOf || null, symbol: refHit.symbol };
+      if (refHit.marketName) setMarketTag('hold', refHit.marketName, refHit.market);
+      updateHoldRefPriceUI();
+    }
     openSheet('holdSheet');
   }
 
@@ -3271,12 +3373,14 @@ textarea.input {
     c.addEventListener('click', function () {
       holdMarket = c.dataset.market === 'US' ? 'US' : 'KR';
       syncHoldMarketUI();
+      setMarketTag('hold', '');
     });
   });
   document.querySelectorAll('#watchMarketChips .chip').forEach(function (c) {
     c.addEventListener('click', function () {
       watchMarket = c.dataset.market === 'US' ? 'US' : 'KR';
       syncWatchMarketUI();
+      setMarketTag('watch', '');
     });
   });
   document.querySelectorAll('#evTypeChips .chip').forEach(function (c) {
@@ -3839,12 +3943,12 @@ textarea.input {
    * ====================================================================== */
   const WORKER_URL_KEY = 'setting:searchWorkerUrl';
   const SEARCH_DEBOUNCE_MS = 300;
-  const SEARCH_TIP = '전 종목 실시간 검색은 동기화 설정에서 Worker 주소를 입력해 주세요';
+  const SEARCH_TIP = '이름·초성·코드로 바로 검색돼요(시세 동기화 + 스캔 종목). 전 종목 실시간 검색은 동기화 설정에서 Worker 주소를 입력해 주세요';
 
   let workerTestState = { status: 'idle', message: '' }; // idle | testing | ok | fail
   const searchState = {
-    hold: { seq: 0, pick: 0, timer: null, results: [], source: '', selected: -1 },
-    watch: { seq: 0, pick: 0, timer: null, results: [], source: '', selected: -1 }
+    hold: { seq: 0, pick: 0, timer: null, results: [], source: '', selected: -1, ref: null, pickOnEnter: false },
+    watch: { seq: 0, pick: 0, timer: null, results: [], source: '', selected: -1, ref: null, pickOnEnter: false }
   };
 
   function normalizeWorkerUrl(v) {
@@ -3912,32 +4016,149 @@ textarea.input {
     });
   }
 
-  /** Worker 주소가 없거나 연결이 안 될 때: data/quotes.json 의 11개 동기화 종목에서 찾기 */
-  function localQuoteResults(q) {
-    const qc = String(q || '').toLowerCase().replace(/\s+/g, '');
-    if (!qc) return [];
+  /* ---- 로컬 검색 풀: 시세 동기화(data/quotes.json) + 후보 스캔(data/scanner.json)
+   *  quotes.json 종목 + scanner.json 전체 스캔 종목(71개) + 자동 선별 top_candidates
+   *  + 9시 전 거래량 상위(premarket_volume_top10.items)를 중복 제거해 합칩니다.
+   *  Worker 주소가 없거나 연결에 실패해도 이 풀에서 이름·초성·코드로 바로 찾을 수 있어요. ---- */
+  const HANGUL_CHOSEONG = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const LOCAL_SEARCH_LIMIT = 30;
+
+  function toChoseong(s) {
+    const str = String(s || '');
+    let out = '';
+    for (let i = 0; i < str.length; i++) {
+      const code = str.charCodeAt(i);
+      if (code >= 0xAC00 && code <= 0xD7A3) out += HANGUL_CHOSEONG.charAt(Math.floor((code - 0xAC00) / 588));
+      else if (code >= 0x3131 && code <= 0x318E) out += str.charAt(i);
+      else out += str.charAt(i).toLowerCase();
+    }
+    return out;
+  }
+
+  function buildLocalSearchPool() {
+    const pool = [];
+    const seen = Object.create(null);
+    function add(src) {
+      if (!src || !src.symbol || !src.name) return;
+      const sym = String(src.symbol).trim().toUpperCase();
+      if (!sym) return;
+      const mk = src.market === 'US' ? 'US' : 'KR';
+      const key = mk + ':' + sym;
+      const rawPrice = parseNum(src.price);
+      const price = Number.isFinite(rawPrice) && rawPrice > 0 ? rawPrice : null;
+      if (seen[key]) {
+        // 이미 있는 종목이면 빠진 표시(시장명 KOSPI/KOSDAQ 등)만 보충하고 가격은 먼저 들어온 값(시세)을 유지
+        const prev = seen[key];
+        if (!prev.marketName && src.marketName) prev.marketName = src.marketName;
+        if (!prev.exchange && src.exchange) prev.exchange = src.exchange;
+        if (!prev.type && src.type) prev.type = src.type;
+        if (prev.price === null && price !== null) { prev.price = price; prev.asOf = src.asOf || prev.asOf; }
+        return;
+      }
+      const entry = {
+        symbol: sym,
+        name: String(src.name),
+        market: mk,
+        marketName: src.marketName || '',
+        exchange: src.exchange || '',
+        type: src.type || '',
+        currency: src.currency || (mk === 'US' ? 'USD' : 'KRW'),
+        yahooSymbol: src.yahooSymbol || '',
+        local: true,
+        price: price,
+        asOf: src.asOf || null,
+        source: src.source || ''
+      };
+      seen[key] = entry;
+      pool.push(entry);
+    }
+
+    // 1) 시세 동기화 목록 (data/quotes.json) — 현재가가 가장 최신
     const qs = quotesData && Array.isArray(quotesData.quotes) ? quotesData.quotes : [];
-    const out = [];
     qs.forEach(function (item) {
       if (!item || !item.symbol) return;
-      const nameC = String(item.name || '').toLowerCase().replace(/\s+/g, '');
-      const symC = String(item.symbol || '').toLowerCase();
-      if (nameC.indexOf(qc) < 0 && symC.indexOf(qc) < 0) return;
-      const price = parseNum(item.price);
-      out.push({
-        symbol: String(item.symbol).toUpperCase(),
-        name: item.name || item.symbol,
-        market: item.market === 'US' ? 'US' : 'KR',
-        exchange: '',
-        type: '',
-        currency: item.currency || (item.market === 'US' ? 'USD' : 'KRW'),
-        yahooSymbol: '',
-        local: true,
-        price: Number.isFinite(price) && price > 0 ? price : null,
-        asOf: item.as_of || null
+      add({
+        symbol: item.symbol, name: item.name || item.symbol, market: item.market,
+        currency: item.currency, price: item.price,
+        asOf: item.as_of || (quotesData && quotesData.updated_at_kst) || null,
+        source: 'quote'
       });
     });
-    return out;
+
+    // 2) 후보 스캔 목록 (data/scanner.json) — 자동 선별 · 9시 전 거래량 상위 · 전체 스캔 종목
+    if (scannerData) {
+      const scannerAsOf = scannerData.updated_at_kst || scannerData.updated_at || null;
+      function addScan(item, source) {
+        if (!item || !item.code || !item.name) return;
+        add({
+          symbol: item.code, name: item.name, market: 'KR',
+          marketName: item.market === 'KOSDAQ' ? 'KOSDAQ' : (item.market === 'KOSPI' ? 'KOSPI' : ''),
+          currency: 'KRW', price: item.close, asOf: item.updatedAt || scannerAsOf, source: source
+        });
+      }
+      if (Array.isArray(scannerData.top_candidates)) scannerData.top_candidates.forEach(function (x) { addScan(x, 'scanner'); });
+      const pv = scannerData.premarket_volume_top10;
+      if (pv && Array.isArray(pv.items)) pv.items.forEach(function (x) { addScan(x, 'scanner'); });
+      if (Array.isArray(scannerData.stocks)) scannerData.stocks.forEach(function (x) { addScan(x, 'scanner'); });
+    }
+    return pool;
+  }
+
+  /** 로컬 검색 풀에서 이름 · 초성(예: ㅁㅈㅇ) · 코드/티커로 찾기 (정확 일치 → 앞부분 일치 → 포함 순) */
+  function localSearchResults(q) {
+    const raw = String(q || '').trim();
+    const qc = raw.toLowerCase().replace(/\s+/g, '');
+    if (!qc) return [];
+    const jamoOnly = /^[\u3131-\u318E]+$/.test(qc);
+    const pool = buildLocalSearchPool();
+    const scored = [];
+    for (let i = 0; i < pool.length; i++) {
+      const item = pool[i];
+      const nameN = String(item.name || '').toLowerCase().replace(/\s+/g, '');
+      const symN = String(item.symbol || '').toLowerCase();
+      let rank = -1;
+      if (jamoOnly) {
+        const cho = toChoseong(item.name).replace(/\s+/g, '');
+        if (cho.indexOf(qc) === 0) rank = 2;
+        else if (cho.indexOf(qc) > 0) rank = 4;
+      } else if (symN === qc) rank = 0;
+      else if (nameN === qc) rank = 1;
+      else if (symN.indexOf(qc) === 0) rank = 2;
+      else if (nameN.indexOf(qc) === 0) rank = 3;
+      else if (nameN.indexOf(qc) > 0) rank = 4;
+      else if (symN.indexOf(qc) > 0) rank = 5;
+      if (rank < 0) continue;
+      scored.push({ item: item, rank: rank });
+    }
+    scored.sort(function (a, b) {
+      if (a.rank !== b.rank) return a.rank - b.rank;
+      if (a.item.name.length !== b.item.name.length) return a.item.name.length - b.item.name.length;
+      return a.item.name.localeCompare(b.item.name, 'ko');
+    });
+    return scored.slice(0, LOCAL_SEARCH_LIMIT).map(function (x) { return x.item; });
+  }
+
+  /** 저장된 보유·관심 종목을 수정할 때도 로컬 검색 풀에서 참고가(현재가)를 찾아 둡니다. */
+  function lookupLocalRef(market, symbol) {
+    const mk = market === 'US' ? 'US' : 'KR';
+    const target = String(symbol || '').trim().toUpperCase();
+    if (!target) return null;
+    const pool = buildLocalSearchPool();
+    for (let i = 0; i < pool.length; i++) {
+      if (pool[i].market === mk && pool[i].symbol === target) return pool[i];
+    }
+    return null;
+  }
+
+  /** 결과 줄·확인 칩에 보여 줄 시장 표시: KOSPI / KOSDAQ / 미국 / 국내 */
+  function marketLabelOf(r) {
+    if (!r) return '';
+    if (r.marketName) return r.marketName;
+    const ex = String(r.exchange || '').toUpperCase();
+    if (ex === 'KSC' || ex === 'KOSPI') return 'KOSPI';
+    if (ex === 'KOE' || ex === 'KOSDAQ') return 'KOSDAQ';
+    if (r.market === 'US') return ex || '미국';
+    return '국내';
   }
 
   function searchEls(kind) {
@@ -3961,15 +4182,49 @@ textarea.input {
     }
     els.list.classList.remove('hidden');
     els.list.innerHTML = st.results.map(function (r, i) {
-      const badgeCls = r.local ? '' : (r.market === 'US' ? ' us' : ' kr');
-      const badge = r.local ? '동기화 목록' : (r.market + (r.type ? ' · ' + r.type : ''));
-      const sub = [r.market === 'US' ? '미국' : '국내', r.symbol, r.exchange || ''].filter(Boolean).join(' · ');
-      const priceTxt = (r.local && r.price !== null && r.price !== undefined) ? ' · ' + fmtQuotePrice(r.price, r.market) : '';
+      const isUS = r.market === 'US';
+      const badgeCls = isUS ? ' us' : ' kr';
+      const badge = marketLabelOf(r);
+      const sub = [(isUS ? '미국' : '국내'), r.symbol].filter(Boolean).join(' · ');
+      const priceTxt = (r.price !== null && r.price !== undefined) ? ' · ' + fmtQuotePrice(r.price, r.market) : '';
       return '<button type="button" class="search-item' + (st.selected === i ? ' selected' : '') + '" data-search-kind="' + kind + '" data-search-index="' + i + '">' +
         '<span class="search-item-main"><span class="search-item-name">' + esc(r.name) + '</span><span class="search-item-sub">' + esc(sub + priceTxt) + '</span></span>' +
         '<span class="search-badge' + badgeCls + '">' + esc(badge) + '</span>' +
       '</button>';
     }).join('');
+  }
+  function setMarketTag(kind, text, market) {
+    const tag = $(kind === 'hold' ? 'holdMarketTag' : 'watchMarketTag');
+    if (!tag) return;
+    if (!text) { tag.textContent = ''; tag.className = 'market-tag hidden'; return; }
+    tag.textContent = text;
+    tag.className = 'market-tag' + (market === 'US' ? ' us' : '');
+  }
+  function setPickedChip(kind, r) {
+    const p = kind === 'hold' ? 'hold' : 'watch';
+    const chip = $(p + 'PickedChip');
+    const txt = $(p + 'PickedText');
+    if (!chip || !txt) return;
+    txt.textContent = '✓ ' + r.name + ' (' + r.symbol + ' · ' + marketLabelOf(r) + ') 자동 입력됨';
+    chip.classList.remove('hidden');
+  }
+  function hidePickedChip(kind) {
+    const p = kind === 'hold' ? 'hold' : 'watch';
+    const chip = $(p + 'PickedChip');
+    if (chip) chip.classList.add('hidden');
+  }
+  function updateHoldRefPriceUI() {
+    const txt = $('holdRefPriceText');
+    const btn = $('holdFillRefBtn');
+    if (!txt || !btn) return;
+    const ref = searchState.hold.ref;
+    if (ref && Number.isFinite(ref.price) && ref.price > 0) {
+      txt.innerHTML = '현재가 참고: <strong>' + esc(fmtQuotePrice(ref.price, ref.market)) + '</strong>';
+      btn.disabled = false;
+    } else {
+      txt.textContent = '현재가 참고: 아직 없음';
+      btn.disabled = true;
+    }
   }
   function clearSearchUI(kind) {
     const els = searchEls(kind);
@@ -3979,9 +4234,14 @@ textarea.input {
     st.results = [];
     st.source = '';
     st.selected = -1;
+    st.ref = null;
+    st.pickOnEnter = false;
     if (st.timer) { clearTimeout(st.timer); st.timer = null; }
     if (els.input) els.input.value = '';
     if (els.list) { els.list.innerHTML = ''; els.list.classList.add('hidden'); }
+    setMarketTag(kind, '');
+    hidePickedChip(kind);
+    if (kind === 'hold') updateHoldRefPriceUI();
     if (getWorkerUrl()) setSearchNote(kind, '', '');
     else setSearchNote(kind, SEARCH_TIP, 'tip');
   }
@@ -3997,6 +4257,7 @@ textarea.input {
       st.results = [];
       st.source = '';
       st.selected = -1;
+      st.pickOnEnter = false;
       renderSearchResults(kind);
       if (getWorkerUrl()) setSearchNote(kind, '', '');
       else setSearchNote(kind, SEARCH_TIP, 'tip');
@@ -4004,13 +4265,14 @@ textarea.input {
     }
     const workerUrl = getWorkerUrl();
     if (!workerUrl) {
-      const local = localQuoteResults(q);
+      const local = localSearchResults(q);
       st.results = local;
       st.source = 'local';
       st.selected = -1;
       renderSearchResults(kind);
-      if (local.length) setSearchNote(kind, '동기화 목록에서 ' + local.length + '개 찾았어요 · ' + SEARCH_TIP, 'tip');
-      else setSearchNote(kind, '동기화 목록에서 찾지 못했어요. ' + SEARCH_TIP, 'tip');
+      if (local.length) setSearchNote(kind, '로컬 검색 ' + local.length + '개 찾았어요 · 결과를 누르면 자동 입력 · ' + SEARCH_TIP, 'tip');
+      else setSearchNote(kind, '로컬 목록에서 찾지 못했어요. ' + SEARCH_TIP, 'tip');
+      maybeAutoPickOnEnter(kind, q);
       return;
     }
     setSearchNote(kind, '전 종목 검색 중…', '');
@@ -4019,33 +4281,62 @@ textarea.input {
       if (!Array.isArray(data)) throw new Error('형식이 올바르지 않음');
       st.results = data.filter(function (x) { return x && x.symbol && x.market; }).map(function (x) {
         const mk = x.market === 'US' ? 'US' : 'KR';
+        const ex = String(x.exchange || '');
+        const exU = ex.toUpperCase();
         return {
           symbol: String(x.symbol).toUpperCase(),
           name: x.name || x.symbol,
           market: mk,
-          exchange: x.exchange || '',
+          marketName: mk === 'KR' ? (exU === 'KSC' ? 'KOSPI' : exU === 'KOE' ? 'KOSDAQ' : '') : '',
+          exchange: ex,
           type: x.type || '',
           currency: x.currency || (mk === 'US' ? 'USD' : 'KRW'),
           yahooSymbol: x.yahooSymbol || '',
-          local: false
+          local: false,
+          price: null,
+          asOf: null
         };
       });
       st.source = 'worker';
       st.selected = -1;
       renderSearchResults(kind);
-      if (st.results.length) setSearchNote(kind, st.results.length + '개 찾음 · 결과를 누르면 현재가까지 채워요', '');
+      if (st.results.length) setSearchNote(kind, st.results.length + '개 찾음 · 결과를 누르면 종목명·코드·시장·현재가를 자동 입력해요', '');
       else setSearchNote(kind, '검색 결과가 없어요. 6자리 코드나 영문 티커로도 찾아보세요.', 'tip');
+      maybeAutoPickOnEnter(kind, q);
     }).catch(function (err) {
       if (seq !== st.seq) return;
-      const local = localQuoteResults(q);
+      const local = localSearchResults(q);
       st.results = local;
       st.source = 'local';
       st.selected = -1;
       renderSearchResults(kind);
       const why = (err && err.status) ? ('HTTP ' + err.status) : (err && err.message === 'timeout' ? '시간 초과' : '연결 실패');
-      if (local.length) setSearchNote(kind, '검색 서버 요청 실패(' + why + ') — 동기화 목록에서 ' + local.length + '개 찾았어요', 'err');
+      if (local.length) setSearchNote(kind, '검색 서버 요청 실패(' + why + ') — 로컬 목록에서 ' + local.length + '개 찾았어요', 'err');
       else setSearchNote(kind, '검색 서버에 연결하지 못했어요(' + why + '). 잠시 뒤 다시 시도해 주세요.', 'err');
+      maybeAutoPickOnEnter(kind, q);
     });
+  }
+
+  /** Enter를 누른 뒤 결과가 1개뿐이거나, 정확히 일치하는 종목이 딱 1개뿐이면 바로 첫 항목을 자동 입력 */
+  function maybeAutoPickOnEnter(kind, q) {
+    const st = searchState[kind];
+    if (!st.pickOnEnter) return;
+    st.pickOnEnter = false;
+    if (!st.results.length) return;
+    const qn = String(q || '').toLowerCase().replace(/\s+/g, '');
+    if (!qn) return;
+    let idx = -1;
+    if (st.results.length === 1) {
+      idx = 0;
+    } else {
+      const exact = [];
+      for (let i = 0; i < st.results.length; i++) {
+        const r = st.results[i];
+        if (String(r.symbol || '').toLowerCase() === qn || String(r.name || '').toLowerCase().replace(/\s+/g, '') === qn) exact.push(i);
+      }
+      if (exact.length === 1) idx = exact[0];
+    }
+    if (idx >= 0) selectSearchResult(kind, idx);
   }
 
   function setSearchPrice(priceEl, value, market, kind) {
@@ -4055,12 +4346,24 @@ textarea.input {
     if (kind === 'hold') updateHoldPreview();
   }
 
+  /** 검색 결과를 고른 뒤 보유 모달에서는 바로 타이핑할 수 있게 수량(또는 평단가) 칸으로 초점을 옮깁니다. */
+  function focusAfterHoldPick() {
+    const qtyEl = $('holdQty');
+    const avgEl = $('holdAvg');
+    if (qtyEl && !String(qtyEl.value || '').trim()) { qtyEl.focus(); return; }
+    if (avgEl && !String(avgEl.value || '').trim()) { avgEl.focus(); return; }
+  }
+
   function selectSearchResult(kind, idx) {
     const st = searchState[kind];
     const r = st.results[idx];
     if (!r) return;
     st.selected = idx;
+    st.pickOnEnter = false;
     renderSearchResults(kind);
+    // 고른 뒤에는 결과 목록을 접고 확인 칩으로 바뀝니다(변경 버튼을 누르면 목록이 다시 열림).
+    const listEl = searchEls(kind).list;
+    if (listEl) listEl.classList.add('hidden');
     const pick = ++st.pick;
     const seq = st.seq;
     const p = kind === 'hold' ? 'hold' : 'watch';
@@ -4068,46 +4371,74 @@ textarea.input {
     const tickerEl = $(p + 'Ticker');
     const priceEl = $(p + 'Price');
 
-    // 시장(KR/US) + 종목명 + 티커만 채웁니다. 평단가·수량·메모·섹터·PER 등은 그대로 둡니다.
+    // 시장(KR/US) · 종목명 · 티커를 자동 입력합니다.
+    // 보유 모달의 평단가(holdAvg) · 보유 수량 · 섹터 · 메모 · PER 같은 직접 입력값은 절대 건드리지 않아요.
     if (kind === 'hold') { holdMarket = r.market === 'US' ? 'US' : 'KR'; syncHoldMarketUI(); }
     else { watchMarket = r.market === 'US' ? 'US' : 'KR'; syncWatchMarketUI(); }
     if (nameEl) nameEl.value = r.name;
     if (tickerEl) tickerEl.value = r.symbol;
+    setMarketTag(kind, marketLabelOf(r), r.market);
+    setPickedChip(kind, r);
+    st.ref = null;
+    if (kind === 'hold') updateHoldRefPriceUI();
 
     if (r.local) {
-      if (r.price !== null && r.price !== undefined) {
-        setSearchPrice(priceEl, r.price, r.market, kind);
+      if (r.price !== null && r.price !== undefined && Number.isFinite(Number(r.price))) {
+        const price = Number(r.price);
+        setSearchPrice(priceEl, price, r.market, kind);
+        st.ref = { price: price, market: r.market, asOf: r.asOf || null, symbol: r.symbol };
+        if (kind === 'hold') updateHoldRefPriceUI();
         const at = r.asOf ? ' · ' + fmtShortTime(r.asOf) + ' 기준' : '';
-        setSearchNote(kind, '자동 입력됨 · ' + fmtQuotePrice(r.price, r.market) + ' · 동기화 시세' + at, 'ok');
+        setSearchNote(kind, '자동 입력됨 · 현재가 참고 ' + fmtQuotePrice(price, r.market) + ' · ' + (r.source === 'scanner' ? '후보 스캔 종가' : '동기화 시세') + at, 'ok');
       } else {
-        setSearchNote(kind, '종목명·티커를 입력했어요. 현재가는 비어 있어 직접 입력해 주세요.', '');
+        setSearchNote(kind, '종목명·코드·시장을 입력했어요. 현재가는 비어 있어 직접 입력해 주세요.', '');
       }
+      if (kind === 'hold') focusAfterHoldPick();
       return;
     }
 
     const workerUrl = getWorkerUrl();
-    if (!workerUrl) { setSearchNote(kind, SEARCH_TIP, 'tip'); return; }
+    if (!workerUrl) { setSearchNote(kind, SEARCH_TIP, 'tip'); if (kind === 'hold') focusAfterHoldPick(); return; }
     setSearchNote(kind, '현재가 불러오는 중…', '');
+    if (kind === 'hold') focusAfterHoldPick();
     const qs = 'symbol=' + encodeURIComponent(r.symbol) + '&market=' + encodeURIComponent(r.market) + (r.yahooSymbol ? '&yahoo=' + encodeURIComponent(r.yahooSymbol) : '');
     fetchJsonWithTimeout(workerUrl + '/quote?' + qs, 9000).then(function (d) {
       if (pick !== st.pick || seq !== st.seq) return;
       const price = d && d.ok === true ? parseNum(d.price) : NaN;
       if (!Number.isFinite(price) || price <= 0) throw new Error((d && d.error) ? String(d.error) : '시세 없음');
       setSearchPrice(priceEl, price, r.market, kind);
+      st.ref = { price: price, market: r.market, asOf: d.asOf || null, symbol: r.symbol };
+      if (kind === 'hold') updateHoldRefPriceUI();
       const at = d.asOf ? ' · ' + fmtShortTime(d.asOf) + ' 기준' : '';
-      setSearchNote(kind, '자동 입력됨 · ' + fmtQuotePrice(price, r.market) + ' · Yahoo 지연/종가' + at, 'ok');
+      setSearchNote(kind, '자동 입력됨 · 현재가 참고 ' + fmtQuotePrice(price, r.market) + ' · Yahoo 지연/종가' + at, 'ok');
     }).catch(function (err) {
       if (pick !== st.pick || seq !== st.seq) return;
-      setSearchNote(kind, '종목명·티커는 입력했어요. 현재가는 불러오지 못했어요(' + String((err && err.message) || '오류') + ') — 직접 입력해 주세요.', 'err');
+      setSearchNote(kind, '종목명·코드·시장은 입력했어요. 현재가는 불러오지 못했어요(' + String((err && err.message) || '오류') + ') — 직접 입력해 주세요.', 'err');
     });
   }
 
-  // 전 종목 검색 입력 연결: 300ms 디바운스 · Enter · 검색 버튼 · 결과 탭
+  /** 확인 칩의 '변경' 버튼: 자동 입력을 취소하고 검색 칸으로 되돌아갑니다(이미 채운 값은 그대로 둠). */
+  function unselectSearchResult(kind) {
+    const st = searchState[kind];
+    st.selected = -1;
+    st.pick += 1;
+    st.pickOnEnter = false;
+    hidePickedChip(kind);
+    renderSearchResults(kind);
+    const els = searchEls(kind);
+    if (els.input) {
+      els.input.focus();
+      try { els.input.select(); } catch (_) {}
+    }
+  }
+
+  // 전 종목 검색 입력 연결: 300ms 디바운스 · Enter(1개/정확 일치 시 바로 자동 입력) · 검색 버튼 · 결과 탭 · 변경
   ['hold', 'watch'].forEach(function (kind) {
     const els = searchEls(kind);
     if (!els.input) return;
     els.input.addEventListener('input', function () {
       const st = searchState[kind];
+      st.pickOnEnter = false;
       if (st.timer) clearTimeout(st.timer);
       st.timer = setTimeout(function () { st.timer = null; runSearch(kind); }, SEARCH_DEBOUNCE_MS);
     });
@@ -4116,12 +4447,14 @@ textarea.input {
         e.preventDefault();
         const st = searchState[kind];
         if (st.timer) { clearTimeout(st.timer); st.timer = null; }
+        st.pickOnEnter = true;
         runSearch(kind);
       }
     });
     if (els.btn) els.btn.addEventListener('click', function () {
       const st = searchState[kind];
       if (st.timer) { clearTimeout(st.timer); st.timer = null; }
+      st.pickOnEnter = false;
       runSearch(kind);
     });
     if (els.list) els.list.addEventListener('click', function (e) {
@@ -4129,6 +4462,18 @@ textarea.input {
       if (!item) return;
       selectSearchResult(kind, Number(item.getAttribute('data-search-index')));
     });
+    const changeBtn = $(kind === 'hold' ? 'holdPickedChange' : 'watchPickedChange');
+    if (changeBtn) changeBtn.addEventListener('click', function () { unselectSearchResult(kind); });
+  });
+
+  // 보유 모달: 원할 때만 누르는 보조 버튼 — 현재가 입력칸을 참고가(시세)로 채웁니다. 평단가는 건드리지 않아요.
+  const holdFillRefBtn = $('holdFillRefBtn');
+  if (holdFillRefBtn) holdFillRefBtn.addEventListener('click', function () {
+    const ref = searchState.hold.ref;
+    if (!ref || !Number.isFinite(ref.price) || ref.price <= 0) return;
+    setSearchPrice($('holdPrice'), ref.price, ref.market, 'hold');
+    updateHoldPreview();
+    setSearchNote('hold', '현재가를 참고가 ' + fmtQuotePrice(ref.price, ref.market) + '로 채웠어요. 평단가는 그대로예요.', 'ok');
   });
 
   /* ======================================================================
