@@ -8,8 +8,9 @@
  * · v5 (2026-12-29): 분석 탭 추가(지표 요약 · 과거 시그널 백테스트 · 자산 곡선)
  * · v6 (2026-12-29): 캐시 정리를 stock-board-pwa- 접두사 캐시로만 한정 (같은 도메인의 다른 PWA 캐시 보존)
  * · v7 (2026-12-31): 후보 스캐너 탭 추가(data/scanner.json network-first · 7개 탭)
+ * · v8 (2026-12-31): 예시 시드·예시 차트 제거, 자동 선별 상위 10종목 + 9시 전 거래량 상위 10종목 + 관심 탭 자동 후보 연동
  */
-const CACHE_NAME = 'stock-board-pwa-v7';
+const CACHE_NAME = 'stock-board-pwa-v8';
 const CACHE_PREFIX = 'stock-board-pwa-';
 const APP_SHELL = [
   './',

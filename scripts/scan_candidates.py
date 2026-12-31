@@ -53,6 +53,24 @@ NAVER_DAILY = (
 )
 YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=3y&interval=1d"
 
+# 9시 전 거래량 상위 10종목 — 네이버페이 증권 '실시간 랭킹 > 거래량 상위' 공개 API
+#  · exchangeType=krx : 한국거래소(KRX) 직전 거래일 마감 기준 거래량 상위 (코스피+코스닥)
+#  · exchangeType=nxt : 넥스트레이드(NXT) 기준 — NXT 프리마켓(08:00~08:50) 운영 중에는 프리마켓 체결 기준
+NAVER_RANKING_API = "https://stock.naver.com/api/domestic/market/stock/ranking"
+NAVER_REALTIME_NXT = "https://polling.finance.naver.com/api/realtime/domestic/NXT/stock/005930"
+NAVER_REALTIME_KRX = "https://polling.finance.naver.com/api/realtime/domestic/stock/005930"
+RANKING_SOURCE_URL = "https://stock.naver.com/market/stock/kr/stocklist/trading"
+VOLUME_TOP_LIMIT = 10
+TOP_CANDIDATE_LIMIT = 10
+
+STATE_LABELS = {
+    "retest_hold": "돌파 후 지지 확인",
+    "fresh_break": "돌파 직후 · 대기",
+    "failed_break": "선 안 복귀 · 주의",
+    "near": "돌파 근접",
+    "below": "돌파 전",
+}
+
 NAVER_MOBILE_STOCK = "https://m.stock.naver.com/domestic/stock/{code}"
 KIND_CORP_DISCLOSURE = (
     "https://kind.krx.co.kr/disclosure/searchdisclosurebycorp.do"
@@ -910,6 +928,209 @@ def sort_key(s: dict):
     )
 
 
+# --------------------------------------------------------------------------- #
+# 자동 선별 상위 최대 10종목 (top_candidates)
+# --------------------------------------------------------------------------- #
+def top_candidate_key(s: dict):
+    """객관적 우선순위(설명 가능·투명).
+
+    1) retest_hold(돌파 후 지지 확인) 우선
+    2) 조건 점수(score 0~4) 높은 순
+    3) 규칙 기반 패턴 감지(patterns.length > 0) 가점
+    4) 동점 시 거래량 배수(volRatio) 높은 순
+    5) 그래도 같으면 60일 고점 대비 위치(boxPosPct) 높은 순, 코드 순
+    (failed_break 는 이 함수에 들어오기 전에 제외)
+    """
+    state = str(s.get("breakoutState") or "below")
+    retest = 1 if state == "retest_hold" else 0
+    score = int(s.get("score") or 0)
+    has_pat = 1 if len(s.get("patterns") or []) > 0 else 0
+    vol = float(s.get("volRatio") or 0.0)
+    box = float(s.get("boxPosPct") if s.get("boxPosPct") is not None else -999.0)
+    return (-retest, -score, -has_pat, -vol, -box, str(s.get("code") or ""))
+
+
+def build_top_candidates(stocks: list, limit: int = TOP_CANDIDATE_LIMIT) -> tuple:
+    """(top_candidates, excluded_failed_break_count) — 스캔 결과에서 상위 최대 10종목 자동 선별."""
+    excluded = sum(1 for s in stocks if str(s.get("breakoutState") or "") == "failed_break")
+    pool = [s for s in stocks if str(s.get("breakoutState") or "") != "failed_break"]
+    pool.sort(key=top_candidate_key)
+    out = []
+    for i, s in enumerate(pool[:max(0, limit)]):
+        st = str(s.get("breakoutState") or "below")
+        pats = s.get("patterns") or []
+        pat_names = [str(p.get("name") or "") for p in pats[:2] if p.get("name")]
+        score = int(s.get("score") or 0)
+        vol = float(s.get("volRatio") or 0.0)
+        parts = [STATE_LABELS.get(st, st), f"{score}점"]
+        parts.append(" · ".join(pat_names) if pat_names else "패턴 없음")
+        parts.append(f"거래량 {vol:.2f}배")
+        out.append({
+            "rank": i + 1,
+            "reasonSummary": " · ".join(parts),
+            "code": s.get("code"),
+            "name": s.get("name"),
+            "market": s.get("market"),
+            "close": s.get("close"),
+            "changePct": s.get("changePct"),
+            "score": score,
+            "breakoutState": st,
+            "breakoutLabel": STATE_LABELS.get(st, st),
+            "patterns": pats,
+            "volRatio": s.get("volRatio"),
+            "boxPosPct": s.get("boxPosPct"),
+            "maSpreadPct": s.get("maSpreadPct"),
+            "breakoutDetail": s.get("breakoutDetail"),
+            "lastDate": s.get("lastDate"),
+            "naverUrl": s.get("naverUrl"),
+            "krxUrl": s.get("krxUrl"),
+        })
+    return out, excluded
+
+
+# --------------------------------------------------------------------------- #
+# 9시 전 거래량 상위 10종목 (premarket_volume_top10)
+# --------------------------------------------------------------------------- #
+def fetch_realtime_session(url: str, verbose: bool = False):
+    """네이버 실시간 시세 응답에서 현재 세션 상태만 읽는다. 실패하면 None."""
+    try:
+        data = json.loads(http_request(url, verbose=verbose))
+        datas = (data or {}).get("datas") or []
+        if not datas:
+            return None
+        it = datas[0] or {}
+        return {
+            "session": str(it.get("marketSessionType") or ""),
+            "status": str(it.get("marketStatus") or ""),
+            "localTradedAt": str(it.get("localTradedAt") or ""),
+            "time": str((data or {}).get("time") or ""),
+        }
+    except Exception as e:  # noqa: BLE001
+        log(f"실시간 세션 확인 실패: {e}", verbose)
+        return None
+
+
+def fetch_volume_ranking(exchange_type: str, size: int = 40, verbose: bool = False) -> list:
+    """네이버페이 증권 실시간 랭킹 — 거래량 상위(listingType=tradingVolumeDesc)."""
+    url = (
+        NAVER_RANKING_API
+        + "?exchangeType=" + urllib.parse.quote(exchange_type)
+        + "&index=0&size=" + str(size)
+        + "&listingType=tradingVolumeDesc"
+    )
+    data = json.loads(http_request(url, verbose=verbose))
+    return data.get("items") or []
+
+
+def build_premarket_volume_top10(now=None, verbose: bool = False, limit: int = VOLUME_TOP_LIMIT) -> dict:
+    """9시 전 거래량 상위 10종목.
+
+    무료 공개 데이터(네이버페이 증권)는 장전 실시간 거래량 순위를
+    NXT(넥스트레이드) 프리마켓 운영 시간(08:00~08:50)에만 exchangeType=nxt 로 제공한다.
+    휴장일이거나 그 시간이 아니면 직전 거래일 KRX 마감 기준 거래량 상위로 폴백하고,
+    dataSourceType · basisLabel 에 그 사실을 그대로 적는다.
+    """
+    now = now or now_kst()
+    generated_at = iso(now)
+    nxt_sess = fetch_realtime_session(NAVER_REALTIME_NXT, verbose)
+    krx_sess = fetch_realtime_session(NAVER_REALTIME_KRX, verbose)
+
+    is_live = bool(
+        nxt_sess
+        and nxt_sess.get("session") == "preMarket"
+        and str(nxt_sess.get("status") or "").upper() in ("OPEN", "BREAK")
+    )
+    exchange = "nxt" if is_live else "krx"
+
+    def date_of(sess):
+        s = str((sess or {}).get("localTradedAt") or "")
+        return s[:10] if len(s) >= 10 and s[4] == "-" else ""
+
+    basis_at = str(((nxt_sess if is_live else krx_sess) or {}).get("localTradedAt") or "")
+    basis_date = date_of(nxt_sess if is_live else krx_sess) or date_of(krx_sess) or now.strftime("%Y-%m-%d")
+
+    if is_live:
+        data_source_type = "premarket_live_nxt"
+        basis_label = f"NXT 프리마켓 실시간(08:00~08:50) 기준 · {basis_date}"
+    else:
+        data_source_type = "prev_close_fallback"
+        basis_label = f"직전 거래일({basis_date}) 마감 기준 (장전 실시간 미제공 시 폴백)"
+
+    items_out = []
+    error = None
+    try:
+        raw_items = fetch_volume_ranking(exchange, 60, verbose)
+        for it in raw_items:
+            if str(it.get("stockEndType") or "stock").lower() != "stock":
+                continue
+            mk = str(it.get("marketType") or "").upper()
+            market = "KOSPI" if mk == "KOSPI" else ("KOSDAQ" if mk == "KOSDAQ" else "")
+            if not market:
+                continue
+            quote = it.get(exchange) if isinstance(it.get(exchange), dict) else None
+            if quote is None:
+                if is_live:
+                    quote = it.get("krx") if isinstance(it.get("krx"), dict) else None
+                else:
+                    quote = None
+            if not quote:
+                continue
+            close = to_float(quote.get("currentPrice"))
+            volume = to_float(quote.get("tradingVolume"))
+            if close is None or volume is None:
+                continue
+            code = str(it.get("itemCode") or "").strip()
+            name = str(it.get("itemName") or code).strip()
+            if not code or not name:
+                continue
+            value = to_float(quote.get("tradingValue"))
+            prev_vol = to_float(it.get("prevTradingVolume"))
+            inc = to_float(it.get("tradingVolumeIncreaseRate"))
+            items_out.append({
+                "rank": len(items_out) + 1,
+                "code": code,
+                "name": name,
+                "market": market,
+                "close": r(close, 2),
+                "change": r(quote.get("changePrice"), 2),
+                "changePct": r(quote.get("changeRate"), 2),
+                "volume": int(round(volume)),
+                "tradingValue": int(round(value)) if value is not None else None,
+                "tradingValueEok": r(value / 1e8, 1) if value is not None else None,
+                "prevVolume": int(round(prev_vol)) if prev_vol is not None else None,
+                "volumeIncreasePct": r(inc, 2),
+                "naverUrl": NAVER_MOBILE_STOCK.format(code=code),
+                "krxUrl": KIND_CORP_DISCLOSURE.format(code=urllib.parse.quote(code)),
+            })
+            if len(items_out) >= limit:
+                break
+    except Exception as e:  # noqa: BLE001
+        error = str(e)[:200]
+        log(f"거래량 상위 조회 실패: {e}", verbose)
+
+    if not items_out and error:
+        data_source_type = "unavailable"
+        basis_label = "거래량 순위 수집 실패 (잠시 뒤 다시 시도)"
+
+    return {
+        "dataSourceType": data_source_type,
+        "isLivePremarket": is_live,
+        "basisLabel": basis_label,
+        "basisDate": basis_date,
+        "basisAt": basis_at,
+        "generatedAt": generated_at,
+        "exchangeType": exchange,
+        "marketSession": str((nxt_sess if is_live else krx_sess or {}).get("session") or ""),
+        "marketStatus": str((nxt_sess if is_live else krx_sess or {}).get("status") or ""),
+        "sourceLabel": "네이버페이 증권 실시간 랭킹 — 거래량 상위 (코스피+코스닥)",
+        "sourceUrl": RANKING_SOURCE_URL,
+        "liveAvailability": "NXT 프리마켓(08:00~08:50) 운영 중에는 NXT 체결 기준 실시간 거래량 순위로 자동 전환됩니다(네이버페이 증권 exchangeType=nxt). 휴장일·장외 시간에는 직전 거래일 KRX 마감 기준으로 폴백합니다.",
+        "note": "매수·매도 추천이 아닙니다. 공시·실적·뉴스를 꼭 확인하세요.",
+        "error": error,
+        "items": items_out,
+    }
+
+
 def write_json_atomic(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix="scanner-", suffix=".json", dir=str(path.parent))
@@ -969,6 +1190,8 @@ def main(argv=None) -> int:
             time.sleep(args.sleep)
 
     stocks.sort(key=sort_key)
+    top_candidates, excluded_failed_break = build_top_candidates(stocks)
+    premarket_volume_top10 = build_premarket_volume_top10(now, args.verbose)
     success = len(stocks)
     failed = len(errors)
     if success == 0:
@@ -996,7 +1219,17 @@ def main(argv=None) -> int:
         "patternCatalog": PATTERN_CATALOG,
         "patternNote": "규칙 기반 근사 감지(참고용) — 실제 패턴 인식·매매 신호가 아니며, 이미지 속 성공률 수치는 출처 미검증 외부 요약 자료입니다.",
         "thresholds": THRESHOLDS,
-        "disclaimer": "차트·거래량 조건 일치 참고 후보 (공시·뉴스 별도 확인 필수, 모의 검증용). 매수·매도 추천이 아닙니다.",
+        "disclaimer": "차트·거래량 조건으로 자동 선별한 참고 후보(최대 10종목)예요. 매수 추천이 아니며 공시·실적·뉴스를 꼭 확인하세요.",
+        "top_candidates": top_candidates,
+        "top_candidates_meta": {
+            "rule": "1) 돌파 후 지지 확인(retest_hold) 우선 → 2) 조건 점수(score 0~4) 높은 순 → 3) 규칙 기반 패턴 감지(patterns.length>0) 가점 → 4) 선 안 복귀·주의(failed_break) 제외 → 5) 동점 시 거래량 배수(volRatio) 높은 순. 최대 10종목.",
+            "limit": TOP_CANDIDATE_LIMIT,
+            "selected": len(top_candidates),
+            "excludedFailedBreak": excluded_failed_break,
+            "generatedAt": updated_at,
+            "disclaimer": "차트·거래량 조건으로 자동 선별한 참고 후보(최대 10종목)예요. 매수 추천이 아니며 공시·실적·뉴스를 꼭 확인하세요.",
+        },
+        "premarket_volume_top10": premarket_volume_top10,
         "stocks": stocks,
     }
 
@@ -1010,9 +1243,13 @@ def main(argv=None) -> int:
 
     write_json_atomic(out_path, out)
     print(f"scanner.json 생성: {out_path} — {status} · 성공 {success} / 실패 {failed} / 요청 {len(universe)}")
-    if stocks:
-        top = stocks[:5]
-        print("상위 후보: " + ", ".join(f"{s['name']}({s['score']}점)" for s in top))
+    if top_candidates:
+        print("자동 선별 상위 10종목: " + ", ".join(f"{c['rank']}.{c['name']}({c['score']}점)" for c in top_candidates[:10]))
+    pv = premarket_volume_top10 or {}
+    if pv.get("items"):
+        print(f"9시 전 거래량 상위 10종목: {pv.get('dataSourceType')} · {pv.get('basisLabel')} — " + ", ".join(c["name"] for c in pv["items"][:10]))
+    elif pv.get("error"):
+        print(f"[경고] 9시 전 거래량 상위 10종목 수집 실패: {pv.get('error')}", file=sys.stderr)
     if errors:
         for e in errors[:5]:
             print(f"  실패: {e['code']} {e['name']} — {e['error']}")

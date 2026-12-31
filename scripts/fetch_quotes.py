@@ -791,7 +791,8 @@ def scanner_due(now: dt.datetime | None = None) -> bool:
     """GitHub Actions 에서 후보 스캐너를 지금 돌릴지 판단.
 
     · workflow_dispatch(수동 Run workflow): 항상 실행
-    · 예약 실행: 한국장 마감 직후인 16시(KST) 실행, 또는 어제 종가 반영이 아직 없으면 장 시작 전(9시 전) 보충 실행
+    · 예약 실행: 한국장 마감 직후인 16시(KST) 실행, 08시대(08:25 예약)에 그날 첫 실행이면 함께 실행(9시 전 거래량 상위 10종목 갱신),
+      또는 어제 종가 반영이 아직 없으면 장 시작 전(9시 전) 보충 실행
     · 로컬 PC 실행: 기본 꺼짐 (--with-scanner 로 직접 켤 수 있음)
     """
     if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
@@ -810,7 +811,11 @@ def scanner_due(now: dt.datetime | None = None) -> bool:
         last_date = ts.astimezone(KST).date()
     except Exception:
         return True  # 파일이 없거나 깨져 있으면 실행
-    # 장 시작 전(0~8시)에는 어제 종가가 아직 반영되지 않았을 때만 보충 실행
+    # 08시대(08:25 예약)에는 그날 첫 실행이면 스캐너를 함께 돌려
+    # '9시 전 거래량 상위 10종목'(NXT 프리마켓 08:00~08:50 기준)까지 갱신합니다.
+    if 8 <= now.hour < 9 and last_date < now.date():
+        return True
+    # 그 밖의 장 시작 전(0~8시)에는 어제 종가가 아직 반영되지 않았을 때만 보충 실행
     return now.hour < 9 and last_date < (now.date() - dt.timedelta(days=1))
 
 
