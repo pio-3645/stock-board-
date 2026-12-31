@@ -1037,7 +1037,7 @@ def build_premarket_volume_top10(now=None, verbose: bool = False, limit: int = V
 
     is_live = bool(
         nxt_sess
-        and nxt_sess.get("session") == "preMarket"
+        and str(nxt_sess.get("session") or "").lower() == "premarket"
         and str(nxt_sess.get("status") or "").upper() in ("OPEN", "BREAK")
     )
     exchange = "nxt" if is_live else "krx"
