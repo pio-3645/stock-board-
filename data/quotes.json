@@ -3,8 +3,8 @@
   "status": "ok",
   "source": "free",
   "source_label": "무료 공개 시세",
-  "updated_at": "2026-12-31T07:44:59+00:00",
-  "updated_at_kst": "2026-12-31T16:44:59+09:00",
+  "updated_at": "2026-12-31T08:13:13+00:00",
+  "updated_at_kst": "2026-12-31T17:13:13+09:00",
   "fx": {
     "pair": "USDKRW",
     "rate": 1333.4,
@@ -50,7 +50,7 @@
       "prev_close": 7393.4,
       "change": -61.96,
       "change_rate": -0.84,
-      "as_of": "2026-12-31T06:31:57+09:00",
+      "as_of": "2026-12-31T06:00:00+09:00",
       "source": "free",
       "stale": false
     },
