@@ -1241,6 +1241,7 @@ textarea.input {
   gap: 8px;
 }
 .search-box > label { font-size: 13px; font-weight: 600; color: var(--quiet); }
+.name-search-hint { font-weight: 600; color: var(--quiet); opacity: .85; }
 .search-row { display: flex; gap: 8px; }
 .search-row .input { flex: 1 1 auto; background: var(--card); }
 .search-row .btn-mini { min-height: 44px; padding: 0 14px; }
@@ -2478,14 +2479,14 @@ textarea.input {
         <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
       </button>
     </div>
-    <div class="search-box" role="search" aria-label="종목 검색">
-      <label for="holdSearchInput">종목 검색 · 결과를 누르면 자동 입력</label>
+    <div class="search-box name-search" role="search" aria-label="종목명 검색">
+      <label for="holdName">종목명 <span class="name-search-hint">검색 · 결과를 누르면 자동 입력</span></label>
       <div class="market-seg" id="holdSearchSeg" role="tablist" aria-label="검색 시장 선택">
         <button type="button" class="market-seg-btn" role="tab" data-search-market="KR" aria-selected="true">국내주식 (KR)</button>
         <button type="button" class="market-seg-btn" role="tab" data-search-market="US" aria-selected="false">미국주식 (US)</button>
       </div>
       <div class="search-row">
-        <input id="holdSearchInput" class="input" type="search" maxlength="40" placeholder="국내 종목명 · 초성(ㅁㅈㅇ) · 6자리 코드" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <input id="holdName" class="input" type="search" maxlength="40" placeholder="예: 삼성전자 · 초성(ㅁㅈㅇ) · 6자리 코드" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button type="button" class="btn-mini primary" id="holdSearchBtn">검색</button>
       </div>
       <p class="search-note tip" id="holdSearchNote" aria-live="polite"></p>
@@ -2501,10 +2502,6 @@ textarea.input {
         <button type="button" class="chip" data-market="KR" aria-pressed="true">국내 (원)</button>
         <button type="button" class="chip" data-market="US" aria-pressed="false">미국 (달러)</button>
       </div>
-    </div>
-    <div class="field">
-      <label for="holdName">종목명</label>
-      <input id="holdName" class="input" type="text" maxlength="40" placeholder="예: 삼성전자" autocomplete="off">
     </div>
     <div class="field-row">
       <div class="field">
@@ -2558,14 +2555,14 @@ textarea.input {
         <svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg>
       </button>
     </div>
-    <div class="search-box" role="search" aria-label="종목 검색">
-      <label for="watchSearchInput">종목 검색 · 결과를 누르면 자동 입력</label>
+    <div class="search-box name-search" role="search" aria-label="종목명 검색">
+      <label for="watchName">종목명 <span class="name-search-hint">검색 · 결과를 누르면 자동 입력</span></label>
       <div class="market-seg" id="watchSearchSeg" role="tablist" aria-label="검색 시장 선택">
         <button type="button" class="market-seg-btn" role="tab" data-search-market="KR" aria-selected="true">국내주식 (KR)</button>
         <button type="button" class="market-seg-btn" role="tab" data-search-market="US" aria-selected="false">미국주식 (US)</button>
       </div>
       <div class="search-row">
-        <input id="watchSearchInput" class="input" type="search" maxlength="40" placeholder="국내 종목명 · 초성(ㅁㅈㅇ) · 6자리 코드" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <input id="watchName" class="input" type="search" maxlength="40" placeholder="예: TIGER 미국S&amp;P500 · 삼성전자" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
         <button type="button" class="btn-mini primary" id="watchSearchBtn">검색</button>
       </div>
       <p class="search-note tip" id="watchSearchNote" aria-live="polite"></p>
@@ -2581,10 +2578,6 @@ textarea.input {
         <button type="button" class="chip" data-market="KR" aria-pressed="true">국내 (원)</button>
         <button type="button" class="chip" data-market="US" aria-pressed="false">미국 (달러)</button>
       </div>
-    </div>
-    <div class="field">
-      <label for="watchName">종목명</label>
-      <input id="watchName" class="input" type="text" maxlength="40" placeholder="예: TIGER 미국S&amp;P500" autocomplete="off">
     </div>
     <div class="field-row">
       <div class="field">
@@ -3338,7 +3331,6 @@ textarea.input {
     const unit = holdMarket === 'US' ? '$' : '원';
     $('holdAvgUnit').textContent = unit;
     $('holdPriceUnit').textContent = unit;
-    $('holdName').placeholder = holdMarket === 'US' ? '예: NVIDIA' : '예: 삼성전자';
     $('holdTicker').placeholder = holdMarket === 'US' ? '예: NVDA' : '예: 005930';
     $('holdAvg').placeholder = holdMarket === 'US' ? '예: 215.00' : '예: 68500';
     $('holdPrice').placeholder = holdMarket === 'US' ? '예: 232.50' : '예: 74200';
@@ -3398,7 +3390,6 @@ textarea.input {
       c.setAttribute('aria-pressed', String(c.dataset.market === watchMarket));
     });
     $('watchPriceUnit').textContent = watchMarket === 'US' ? '$' : '원';
-    $('watchName').placeholder = watchMarket === 'US' ? '예: Tesla' : '예: TIGER 미국S&P500';
     $('watchTicker').placeholder = watchMarket === 'US' ? '예: TSLA' : '예: 360750';
     $('watchPrice').placeholder = watchMarket === 'US' ? '예: 56.40' : '예: 21450';
   }
@@ -4096,8 +4087,8 @@ textarea.input {
 
   let workerTestState = { status: 'idle', message: '' }; // idle | testing | ok | fail
   const searchState = {
-    hold: { seq: 0, pick: 0, timer: null, results: [], source: '', selected: -1, ref: null, pickOnEnter: false, query: '', priceAuto: false, composing: false, pointerPickedAt: 0 },
-    watch: { seq: 0, pick: 0, timer: null, results: [], source: '', selected: -1, ref: null, pickOnEnter: false, query: '', priceAuto: false, composing: false, pointerPickedAt: 0 }
+    hold: { seq: 0, pick: 0, timer: null, results: [], source: '', selected: -1, ref: null, pickOnEnter: false, query: '', priceAuto: false, composing: false, pointerPickedAt: 0, userTyped: false },
+    watch: { seq: 0, pick: 0, timer: null, results: [], source: '', selected: -1, ref: null, pickOnEnter: false, query: '', priceAuto: false, composing: false, pointerPickedAt: 0, userTyped: false }
   };
 
   function normalizeWorkerUrl(v) {
@@ -4464,7 +4455,8 @@ textarea.input {
 
   function searchEls(kind) {
     const p = kind === 'hold' ? 'hold' : 'watch';
-    return { input: $(p + 'SearchInput'), btn: $(p + 'SearchBtn'), note: $(p + 'SearchNote'), list: $(p + 'SearchResults') };
+    // v11: 별도 검색 칸을 없애고 종목명 칸(#holdName · #watchName) 자체가 검색 입력이 됩니다.
+    return { input: $(p + 'Name'), btn: $(p + 'SearchBtn'), note: $(p + 'SearchNote'), list: $(p + 'SearchResults') };
   }
   function setSearchNote(kind, text, cls) {
     const el = searchEls(kind).note;
@@ -4522,8 +4514,8 @@ textarea.input {
   }
 
   function searchTipFor(mk) {
-    if (mk === 'US') return '미국 티커 · 영문명 · 한글 별칭(엔비디아·테슬라 등)으로 바로 찾아요. 결과를 누르면 종목명·티커·USD가 자동 입력돼요.';
-    return '국내 종목명 · 초성(ㅁㅈㅇ) · 6자리 코드로 바로 찾아요. 결과를 누르면 종목명·코드·시장이 자동 입력돼요.';
+    if (mk === 'US') return '종목명 칸에 미국 티커 · 영문명 · 한글 별칭(엔비디아·테슬라 등)을 치면 바로 찾아요. 결과를 누르면 종목명·티커·현재가가 자동 입력돼요.';
+    return '종목명 칸에 국내 종목명 · 초성(ㅁㅈㅇ) · 6자리 코드를 치면 바로 찾아요. 결과를 누르면 종목명·코드·시장·현재가가 자동 입력돼요.';
   }
   function defaultSearchTip(kind) {
     const mk = searchMarket[kind];
@@ -4537,11 +4529,13 @@ textarea.input {
     document.querySelectorAll('#' + p + 'SearchSeg .market-seg-btn').forEach(function (b) {
       b.setAttribute('aria-selected', String(b.dataset.searchMarket === mk));
     });
-    const input = $(p + 'SearchInput');
+    const input = $(p + 'Name');
     if (input) {
       input.placeholder = mk === 'US'
-        ? '미국 티커 · 영문명 · 한글 별칭(엔비디아)'
-        : '국내 종목명 · 초성(ㅁㅈㅇ) · 6자리 코드';
+        ? '예: NVIDIA · 엔비디아 · NVDA'
+        : (kind === 'watch'
+          ? '예: TIGER 미국S&P500 · 삼성전자 · 초성(ㅁㅈㅇ)'
+          : '예: 삼성전자 · 초성(ㅁㅈㅇ) · 6자리 코드');
     }
     if (kind === 'hold') { holdMarket = mk; syncHoldMarketUI(); }
     else { watchMarket = mk; syncWatchMarketUI(); }
@@ -4559,7 +4553,8 @@ textarea.input {
     const st = searchState[kind];
     st.selected = -1;
     if (st.timer) { clearTimeout(st.timer); st.timer = null; }
-    if (els.input && els.input.value.trim()) {
+    // 수정 모드로 연 직후처럼 사용자가 직접 입력(input)하지 않은 상태에서는 탭 전환만으로 드롭다운을 열지 않습니다.
+    if (st.userTyped && els.input && els.input.value.trim()) {
       runSearch(kind);
     } else {
       st.results = [];
@@ -4573,18 +4568,28 @@ textarea.input {
   function directFillFromSearch(kind) {
     const els = searchEls(kind);
     const st = searchState[kind];
-    const q = String(st.query || (els.input ? els.input.value : '')).trim();
     const p = kind === 'hold' ? 'hold' : 'watch';
     const nameEl = $(p + 'Name');
-    if (nameEl && q) nameEl.value = q;
+    // 종목명 칸에 이미 입력한 검색어가 그대로 종목명이 됩니다(칸을 비우지 않음).
+    if (nameEl && !String(nameEl.value || '').trim()) {
+      const q = String(st.query || '').trim();
+      if (q) nameEl.value = q;
+    }
     st.results = [];
     st.selected = -1;
     st.pickOnEnter = false;
+    st.source = '';
+    st.userTyped = false;
+    if (st.timer) { clearTimeout(st.timer); st.timer = null; }
+    st.seq += 1;
     if (els.list) { els.list.innerHTML = ''; els.list.classList.add('hidden'); }
-    if (els.input) els.input.value = '';
     st.query = '';
-    setSearchNote(kind, '직접 입력 모드예요. 종목명을 확인하고 나머지 정보를 직접 입력해 주세요.', 'tip');
-    if (nameEl) nameEl.focus();
+    hidePickedChip(kind);
+    setSearchNote(kind, '직접 입력 모드예요. 종목명을 확인하고 티커·현재가·수량·평단가를 직접 입력해 주세요.', 'tip');
+    if (nameEl) {
+      nameEl.focus();
+      try { const len = nameEl.value.length; nameEl.setSelectionRange(len, len); } catch (_) {}
+    }
   }
   function setMarketTag(kind, text, market) {
     const tag = $(kind === 'hold' ? 'holdMarketTag' : 'watchMarketTag');
@@ -4633,8 +4638,9 @@ textarea.input {
     st.priceAuto = false;
     st.composing = false;
     st.pointerPickedAt = 0;
+    st.userTyped = false;
     if (st.timer) { clearTimeout(st.timer); st.timer = null; }
-    if (els.input) els.input.value = '';
+    // els.input 은 종목명 칸(#holdName · #watchName)이므로 여기서 값을 지우지 않습니다(수정 모드 이름 보존).
     if (els.list) { els.list.innerHTML = ''; els.list.classList.add('hidden'); }
     setMarketTag(kind, '');
     hidePickedChip(kind);
@@ -4815,6 +4821,9 @@ textarea.input {
     if (!r) return;
     st.selected = idx;
     st.pickOnEnter = false;
+    st.userTyped = false;
+    if (st.timer) { clearTimeout(st.timer); st.timer = null; }
+    st.seq += 1; // 선택 뒤 늦게 도착한 검색 응답이 드롭다운을 다시 열지 않게 취소
     renderSearchResults(kind);
     // 고른 뒤에는 결과 목록을 접고 확인 칩으로 바뀝니다(변경 버튼을 누르면 목록이 다시 열림).
     const listEl = searchEls(kind).list;
@@ -4885,6 +4894,7 @@ textarea.input {
     st.selected = -1;
     st.pick += 1;
     st.pickOnEnter = false;
+    st.userTyped = false;
     hidePickedChip(kind);
     renderSearchResults(kind);
     const els = searchEls(kind);
@@ -4910,6 +4920,8 @@ textarea.input {
     els.input.addEventListener('input', function () {
       const st = searchState[kind];
       st.pickOnEnter = false;
+      st.userTyped = true;
+      hidePickedChip(kind);
       if (st.timer) { clearTimeout(st.timer); st.timer = null; }
       runSearchLocalQuick(kind);
       if (getWorkerUrl()) st.timer = setTimeout(function () { st.timer = null; runSearch(kind); }, SEARCH_DEBOUNCE_MS);

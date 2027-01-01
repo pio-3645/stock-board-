@@ -13,8 +13,11 @@
  * · v9 (2026-12-31): 검색 풀을 시세+후보 스캔(전체 71종목·자동 선별·9시 전 거래량)으로 확장, 검색 결과 탭 시 종목명·코드·시장·현재가 자동 입력 + 확인 칩, 보유 모달의 내 매수 정보(평단가 별도 입력) 구역
  * · v10 (2026-12-31): 국내주식(KR) / 미국주식(US) 검색 세그먼트 탭 분리 + 미국 대표 주식·ETF 60종목·한글 별칭 검색 + 국내 보강 목록,
  *                     앱 HTML 을 network-first 로 바꿔 새 배포 직후 옛 화면이 남지 않게 함(skipWaiting + clients.claim 유지 · stock-board-pwa- 접두사 격리 유지)
+ * · v11 (2027-01-01): 별도 상단 검색 칸을 없애고 종목명 칸(#holdName · #watchName) 자체를 검색 입력으로 통합 —
+ *                     종목명 칸에 입력해도 로컬 183종목 + Worker 전 종목 실시간 검색 드롭다운·현재가 자동 입력,
+ *                     수정 모드에서는 직접 입력(input)할 때만 드롭다운을 열고 평단가·수량·메모·섹터는 유지
  */
-const CACHE_NAME = 'stock-board-pwa-v10';
+const CACHE_NAME = 'stock-board-pwa-v11';
 const CACHE_PREFIX = 'stock-board-pwa-';
 const APP_SHELL = [
   './',
