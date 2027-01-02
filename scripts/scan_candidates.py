@@ -4,13 +4,17 @@
 주식 보드 — 급등 전 후보 스캐너 (Python 표준 라이브러리만 사용 · 외부 패키지 0개)
 
 GitHub Actions(또는 내 PC)에서 하루 1~2번 실행되어
-국내 대표 종목(코스피·코스닥 시가총액 상위 + 관심 목록의 국내 종목)의
+국내 상장 주식(코스피·코스닥 시가총액 상위 약 300종목 — 보통주·우선주만, ETF·ETN 제외)의
 일봉 3년치를 무료 공개 데이터로 받아 4가지 기술적 조건을 점수화한 뒤
 `data/scanner.json` 을 갱신합니다.
 
-  · 유니버스: 네이버페이 증권 시가총액 순위 API
-        https://m.stock.naver.com/api/stocks/marketValue/{KOSPI|KOSDAQ}?page=1&pageSize=N
-      + watchlist.config.json 의 국내(KR) 종목
+  · 유니버스(국내 전용): 네이버페이 증권 시가총액 순위 API
+        https://m.stock.naver.com/api/stocks/marketValue/{KOSPI|KOSDAQ}?page=1&pageSize=100
+      → 코스피 시가총액 상위 190 + 코스닥 시가총액 상위 100 (ETF·ETN 제외, stockEndType=stock)
+      + 대표 중견 IT·반도체·기판 종목(EXTRA_STOCKS, 007810 코리아써키트 등)
+      + watchlist.config.json 의 국내(KR) 종목 중 ETF가 아닌 종목
+  · 요청 부담을 줄이기 위해 워커(기본 4개)로 나눠 받고, 종목당 재시도·백오프와
+    전체 제한 시간(--timeout-seconds, 기본 480초) 안전장치를 둡니다.
   · 일봉: 네이버 금융 일별 시세 (기본)
         https://api.finance.naver.com/siseJson.naver?symbol={code}&requestType=1&startTime=YYYYMMDD&endTime=YYYYMMDD&timeframe=day
       실패하면 Yahoo Finance chart 엔드포인트로 대체 시도
@@ -32,12 +36,14 @@ import datetime as dt
 import json
 import math
 import os
+import random
 import sys
 import tempfile
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,6 +57,33 @@ NAVER_DAILY = (
     "https://api.finance.naver.com/siseJson.naver"
     "?symbol={code}&requestType=1&startTime={start}&endTime={end}&timeframe=day"
 )
+
+# 대표 중견 IT·반도체·기판 종목 — 시가총액 상위 목록 밖으로 밀려도 항상 스캔 대상에 넣습니다.
+#  · 코드와 종목명은 2027-01-02 네이버페이 증권 실시간 조회(polling.finance.naver.com)로 확인한
+#    실제 상장 종목만 적었습니다. (지어낸 코드 0건 — 중복은 build_universe 에서 자동 제거)
+EXTRA_STOCKS = [
+    # 기판·PCB
+    {"code": "007810", "name": "코리아써키트", "market": "KOSPI"},
+    {"code": "195870", "name": "해성디에스", "market": "KOSPI"},
+    {"code": "090460", "name": "비에이치", "market": "KOSPI"},
+    {"code": "051370", "name": "인터플렉스", "market": "KOSDAQ"},
+    # 반도체·장비·부품
+    {"code": "101490", "name": "에스앤에스텍", "market": "KOSDAQ"},
+    {"code": "122640", "name": "예스티", "market": "KOSDAQ"},
+    {"code": "033640", "name": "네패스", "market": "KOSDAQ"},
+    {"code": "093370", "name": "후성", "market": "KOSPI"},
+    {"code": "161580", "name": "필옵틱스", "market": "KOSDAQ"},
+    # 보안·로봇
+    {"code": "263860", "name": "지니언스", "market": "KOSDAQ"},
+    {"code": "388720", "name": "유일로보틱스", "market": "KOSDAQ"},
+]
+
+# 국내 ETF 브랜드 접두사 — 관심 목록(watchlist)에 ETF가 들어와도 스캔 대상(보통주·우선주)에서 뺍니다.
+ETF_NAME_PREFIXES = (
+    "TIGER", "KODEX", "ARIRANG", "KBSTAR", "HANARO", "SOL", "ACE", "RISE", "PLUS",
+    "TIMEFOLIO", "WON", "히어로즈", "파워", "마이티", "에셋플러스", "BNK", "마이다스",
+)
+
 YAHOO_CHART = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?range=3y&interval=1d"
 
 # 9시 전 거래량 상위 10종목 — 네이버페이 증권 '실시간 랭킹 > 거래량 상위' 공개 API
@@ -143,6 +176,11 @@ def log(msg: str, verbose: bool = False) -> None:
         print(msg, file=sys.stderr)
 
 
+class SkipStock(Exception):
+    """요청은 성공했지만 분석에서 제외하는 종목(상장 초기 일봉 부족 · 거래정지 등).
+    실패(errors)와 구분해 skipped 목록에 사유와 함께 기록합니다."""
+
+
 def now_kst() -> dt.datetime:
     return dt.datetime.now(KST)
 
@@ -177,6 +215,7 @@ def r(value, digits=2):
 def http_request(url: str, *, verbose: bool = False, timeout: int = HTTP_TIMEOUT) -> str:
     last_err = None
     for attempt in range(HTTP_RETRIES + 1):
+        throttle = False
         try:
             req = urllib.request.Request(
                 url,
@@ -192,10 +231,13 @@ def http_request(url: str, *, verbose: bool = False, timeout: int = HTTP_TIMEOUT
                 return raw.decode("utf-8", errors="replace")
         except urllib.error.HTTPError as e:
             last_err = f"HTTP {e.code}"
+            # 429(요청 제한)·5xx(서버 일시 오류)는 더 길게 쉬었다 다시 시도합니다.
+            throttle = (e.code == 429 or e.code >= 500)
         except Exception as e:  # noqa: BLE001 - 네트워크 오류는 모두 같은 방식으로 재시도
             last_err = str(e)
         if attempt < HTTP_RETRIES:
-            time.sleep(0.6 * (attempt + 1))
+            base = 1.2 if throttle else 0.6
+            time.sleep(base * (attempt + 1) + random.uniform(0, 0.4))
     raise RuntimeError(last_err or "request failed")
 
 
@@ -207,8 +249,10 @@ def fetch_naver_universe(market: str, limit: int, verbose: bool = False) -> list
     if limit <= 0:
         return out
     page = 1
-    size = min(50, max(limit, 10))
-    while len(out) < limit and page <= 5:
+    size = 100
+    max_pages = 30  # 한 페이지에 ETF·ETN 이 섞여 있어도 190종목까지는 충분히 받도록
+    seen = set()
+    while len(out) < limit and page <= max_pages:
         url = NAVER_MARKET_VALUE.format(market=market, page=page, size=size)
         data = json.loads(http_request(url, verbose=verbose))
         stocks = data.get("stocks") or []
@@ -218,10 +262,11 @@ def fetch_naver_universe(market: str, limit: int, verbose: bool = False) -> list
             code = str(s.get("itemCode") or "").strip()
             name = str(s.get("stockName") or "").strip()
             end_type = str(s.get("stockEndType") or "").lower()
-            if not code or not name:
+            if not code or not name or code in seen:
                 continue
-            if end_type and end_type != "stock":  # ETF·ETN 등은 제외
+            if end_type and end_type != "stock":  # ETF·ETN 등은 제외 (보통주·우선주만)
                 continue
+            seen.add(code)
             out.append({"code": code, "name": name, "market": market})
             if len(out) >= limit:
                 break
@@ -229,6 +274,11 @@ def fetch_naver_universe(market: str, limit: int, verbose: bool = False) -> list
             break
         page += 1
     return out
+
+
+def looks_like_etf(name: str) -> bool:
+    n = (name or "").strip()
+    return any(n.startswith(p) for p in ETF_NAME_PREFIXES)
 
 
 def load_watchlist_kr(config_path: Path, verbose: bool = False) -> list:
@@ -240,8 +290,12 @@ def load_watchlist_kr(config_path: Path, verbose: bool = False) -> list:
                 continue
             code = str(q.get("symbol") or "").strip()
             name = str(q.get("name") or code).strip()
-            if code:
-                out.append({"code": code, "name": name, "market": "KR"})
+            if not code:
+                continue
+            if looks_like_etf(name):  # 국내 ETF(예: TIGER 미국S&P500)는 스캔 대상에서 제외
+                log(f"관심 목록 ETF 제외: {code} {name}", verbose)
+                continue
+            out.append({"code": code, "name": name, "market": "KR"})
     except Exception as e:  # noqa: BLE001
         log(f"watchlist.config.json 읽기 실패(무시): {e}", verbose)
     return out
@@ -268,18 +322,22 @@ def build_universe(config_path: Path, kospi_limit: int, kosdaq_limit: int, verbo
     except Exception as e:  # noqa: BLE001
         errors.append(f"KOSDAQ 목록 실패: {e}")
         log(f"KOSDAQ 유니버스 실패: {e}", verbose)
+    add(EXTRA_STOCKS, "curated-extras")
     add(load_watchlist_kr(config_path, verbose), "watchlist")
 
     universe = []
     for it in seen.values():
-        if it.get("market") == "KR" and it.get("source", "").startswith("naver-marketcap"):
-            mk = "KOSPI" if "kospi" in it["source"] else "KOSDAQ"
+        src = it.get("source", "")
+        if src.startswith("naver-marketcap"):
+            mk = "KOSPI" if "kospi" in src else "KOSDAQ"
+        elif src == "curated-extras":
+            mk = it.get("market") if it.get("market") in ("KOSPI", "KOSDAQ") else "KOSPI"
         else:
             mk = "KOSPI" if it.get("market") == "KOSPI" else ("KOSDAQ" if it.get("market") == "KOSDAQ" else "KOSPI")
         it["market"] = mk
-        # 시가총액 목록에서 온 종목은 시장 정보가 source 에 들어 있고, 관심 목록은 시장 정보가 없으므로
+        # 시가총액 목록·추천 목록에서 온 종목은 시장 정보가 있고, 관심 목록은 시장 정보가 없으므로
         # 일봉을 받을 때 KS/KQ 둘 다 시도해 확인한다.
-        it["marketKnown"] = it.get("source", "").startswith("naver-marketcap")
+        it["marketKnown"] = src.startswith("naver-marketcap") or src == "curated-extras"
         universe.append(it)
     return universe, errors
 
@@ -370,12 +428,17 @@ def fetch_yahoo_daily(code: str, market: str, verbose: bool = False) -> list:
 
 
 def fetch_history(code: str, market: str, start: str, end: str, verbose: bool = False) -> tuple:
-    """(bars, source) — 네이버 일봉 우선, 실패하면 Yahoo."""
+    """(bars, source) — 네이버 일봉 우선, 실패하면 Yahoo.
+
+    데이터는 받았지만 최소 봉 수(min_bars)에 못 미치면 SkipStock(분석 제외)을 올립니다.
+    """
     errs = []
+    partial_bars = None
     try:
         bars = fetch_naver_daily(code, start, end, verbose)
         if len(bars) >= THRESHOLDS["min_bars"]:
             return bars, "naver"
+        partial_bars = bars
         errs.append(f"naver rows={len(bars)}")
     except Exception as e:  # noqa: BLE001
         errs.append(f"naver: {e}")
@@ -383,10 +446,22 @@ def fetch_history(code: str, market: str, start: str, end: str, verbose: bool = 
         bars = fetch_yahoo_daily(code, market, verbose)
         if len(bars) >= THRESHOLDS["min_bars"]:
             return bars, "yahoo"
+        if partial_bars is None or len(bars) > len(partial_bars):
+            partial_bars = bars
         errs.append(f"yahoo rows={len(bars)}")
     except Exception as e:  # noqa: BLE001
         errs.append(f"yahoo: {e}")
+    if partial_bars:
+        raise SkipStock(f"일봉 {len(partial_bars)}개(최소 {THRESHOLDS['min_bars']}개 필요) — 상장 초기 등으로 분석 제외")
     raise RuntimeError("; ".join(errs))
+
+
+def no_recent_trading(bars: list) -> bool:
+    """최근 봉의 고가·저가·거래량이 0이면 거래정지 등으로 보고 분석에서 제외합니다."""
+    if not bars:
+        return True
+    last = bars[-1]
+    return (last.get("high") or 0) <= 0 or (last.get("low") or 0) <= 0 or (last.get("volume") or 0) <= 0
 
 
 # --------------------------------------------------------------------------- #
@@ -475,6 +550,9 @@ def detect_patterns(bars: list) -> list:
     """
     n = len(bars)
     if n < 60:
+        return []
+    # 거래정지 등으로 고가·저가가 0인 봉이 최근 구간에 끼면 나눗셈 오류가 나므로 패턴 판정을 건너뜁니다.
+    if any((b.get("high") or 0) <= 0 or (b.get("low") or 0) <= 0 for b in bars[-130:]):
         return []
     closes = [b["close"] for b in bars]
     highs = [b["high"] for b in bars]
@@ -1151,12 +1229,14 @@ def write_json_atomic(path: Path, data: dict) -> None:
 # 메인
 # --------------------------------------------------------------------------- #
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="주식 보드 후보 스캐너 → data/scanner.json")
+    ap = argparse.ArgumentParser(description="주식 보드 후보 스캐너 → data/scanner.json (국내 주식 전용)")
     ap.add_argument("--out", default=str(DEFAULT_OUT))
     ap.add_argument("--config", default=str(DEFAULT_CONFIG))
-    ap.add_argument("--kospi", type=int, default=45, help="코스피 시가총액 상위 N종목")
-    ap.add_argument("--kosdaq", type=int, default=25, help="코스닥 시가총액 상위 N종목")
-    ap.add_argument("--sleep", type=float, default=0.12, help="종목 간 요청 간격(초)")
+    ap.add_argument("--kospi", type=int, default=190, help="코스피 시가총액 상위 N종목 (기본 190)")
+    ap.add_argument("--kosdaq", type=int, default=100, help="코스닥 시가총액 상위 N종목 (기본 100)")
+    ap.add_argument("--sleep", type=float, default=0.12, help="종목 간 요청 간격(초) — 워커마다 적용")
+    ap.add_argument("--workers", type=int, default=4, help="동시에 일봉을 받을 워커 수 (기본 4)")
+    ap.add_argument("--timeout-seconds", type=float, default=480, help="전체 제한 시간(초). 넘으면 남은 종목은 건너뛰고 기록 (0=제한 없음)")
     ap.add_argument("--max-errors", type=int, default=0, help="이 개수보다 많이 실패하면 status=error")
     ap.add_argument("--years", type=int, default=3)
     ap.add_argument("--verbose", action="store_true")
@@ -1175,25 +1255,67 @@ def main(argv=None) -> int:
     if not universe:
         errors.append("유니버스를 만들지 못했습니다: " + "; ".join(universe_errors))
 
-    for i, item in enumerate(universe):
+    t_start = time.time()
+    deadline = args.timeout_seconds if args.timeout_seconds and args.timeout_seconds > 0 else None
+
+    def scan_one(i: int, item: dict):
         code = item["code"]
         try:
             bars, source = fetch_history(code, item["market"], start, end, args.verbose)
+            if no_recent_trading(bars):
+                raise SkipStock("최근 거래 없음(거래정지·시세 없음) — 분석 제외")
             # 관심 목록에서 온 종목(시장 미상)은 일봉을 받은 뒤 실제 시장을 다시 확인해 둔다
             s = analyze(item, bars, source, updated_at)
-            stocks.append(s)
             log(f"[{i+1}/{len(universe)}] {code} {item['name']} OK score={s['score']}", args.verbose)
+            return ("ok", s)
+        except SkipStock as e:
+            skip = {"code": code, "name": item["name"], "reason": str(e)[:200]}
+            log(f"[{i+1}/{len(universe)}] {code} {item['name']} SKIP {e}", args.verbose)
+            return ("skip", skip)
         except Exception as e:  # noqa: BLE001
-            errors.append({"code": code, "name": item["name"], "error": str(e)[:200]})
+            err = {"code": code, "name": item["name"], "error": str(e)[:200]}
             log(f"[{i+1}/{len(universe)}] {code} {item['name']} FAIL {e}", args.verbose)
-        if args.sleep > 0 and i < len(universe) - 1:
-            time.sleep(args.sleep)
+            return ("err", err)
+
+    def worker(i: int, item: dict):
+        if deadline and (time.time() - t_start) > deadline:
+            return ("err", {"code": item["code"], "name": item["name"], "error": "시간 초과로 건너뜀"})
+        if args.sleep > 0:
+            # 워커 사이의 요청 시각이 겹치지 않도록 조금씩 흔들어 쉽니다.
+            time.sleep(random.uniform(args.sleep * 0.5, args.sleep * 1.5))
+        return scan_one(i, item)
+
+    workers = max(1, min(int(args.workers or 1), len(universe) or 1))
+    skipped = []
+
+    def collect(kind, val):
+        if kind == "ok":
+            stocks.append(val)
+        elif kind == "skip":
+            skipped.append(val)
+        else:
+            errors.append(val)
+
+    if workers <= 1:
+        for i, item in enumerate(universe):
+            collect(*worker(i, item))
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futures = [ex.submit(worker, i, item) for i, item in enumerate(universe)]
+            for fut in as_completed(futures):
+                collect(*fut.result())
+
+    elapsed = round(time.time() - t_start, 1)
+    order = {it["code"]: idx for idx, it in enumerate(universe)}
+    errors.sort(key=lambda e: order.get(e.get("code"), 10**9))
+    skipped.sort(key=lambda e: order.get(e.get("code"), 10**9))
 
     stocks.sort(key=sort_key)
     top_candidates, excluded_failed_break = build_top_candidates(stocks)
     premarket_volume_top10 = build_premarket_volume_top10(now, args.verbose)
     success = len(stocks)
     failed = len(errors)
+    skipped_n = len(skipped)
     if success == 0:
         status = "error"
     elif failed > 0:
@@ -1212,8 +1334,12 @@ def main(argv=None) -> int:
             "requested": len(universe),
             "success": success,
             "failed": failed,
+            "skippedCount": skipped_n,
+            "elapsedSeconds": elapsed,
+            "workers": workers,
             "universeErrors": universe_errors,
             "errors": errors,
+            "skipped": skipped,
         },
         "criteria": CRITERIA_TEXT,
         "patternCatalog": PATTERN_CATALOG,
@@ -1242,7 +1368,7 @@ def main(argv=None) -> int:
         return 1
 
     write_json_atomic(out_path, out)
-    print(f"scanner.json 생성: {out_path} — {status} · 성공 {success} / 실패 {failed} / 요청 {len(universe)}")
+    print(f"scanner.json 생성: {out_path} — {status} · 성공 {success} / 실패 {failed} / 제외 {skipped_n} / 요청 {len(universe)} · {elapsed}초 (워커 {workers}개)")
     if top_candidates:
         print("자동 선별 상위 10종목: " + ", ".join(f"{c['rank']}.{c['name']}({c['score']}점)" for c in top_candidates[:10]))
     pv = premarket_volume_top10 or {}
@@ -1253,6 +1379,9 @@ def main(argv=None) -> int:
     if errors:
         for e in errors[:5]:
             print(f"  실패: {e['code']} {e['name']} — {e['error']}")
+    if skipped:
+        for e in skipped[:5]:
+            print(f"  제외: {e['code']} {e['name']} — {e['reason']}")
     if status == "error":
         return 1
     if args.max_errors > 0 and failed > args.max_errors:
