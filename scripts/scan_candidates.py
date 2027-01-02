@@ -23,6 +23,13 @@ GitHub Actions(또는 내 PC)에서 하루 1~2번 실행되어
 이 파일은 참고용 기술적 조건 점수만 계산합니다. 매수·매도 추천이 아니며
 공시·실적·뉴스 확인은 별도입니다. 앱(HTML/JS)에는 API 키가 필요 없습니다.
 
+v3 추가(같은 일봉 데이터로 계산 — 추가 API 호출은 외인·기관 수급 1회뿐):
+  · 보조지표 4종: RSI(14) · 볼린저밴드(20,2) · MACD(12,26,9) · 다이버전스(근사 감지)
+  · 가격 구조 3종: 일목균형표(9,26,52) 구름대 · 피보나치 되돌림(120봉) · 지지/저항(근사)
+  · 주도주 5조건: ①장대양봉 후 거래량 감소 눌림 ②5·20일선 수렴 ③거래대금 500억↑
+    ④20일 고가 종가 돌파 ⑤외인·기관 동반 순매수(네이버페이 증권 투자자별 매매동향,
+    조회 실패 시 가짜 값 없이 '미수집(출처 확인 필요)'으로 표시)
+
 사용 예:
     python scripts/scan_candidates.py
     python scripts/scan_candidates.py --out /tmp/scanner.json --verbose
@@ -57,6 +64,10 @@ NAVER_DAILY = (
     "https://api.finance.naver.com/siseJson.naver"
     "?symbol={code}&requestType=1&startTime={start}&endTime={end}&timeframe=day"
 )
+# v3 — 외인·기관 동반 순매수 확인용. 네이버페이 증권 '투자자별 매매동향'(최근 10거래일, 공개·무료).
+#   실패(차단·지연·형식 오류)하면 가짜 값을 만들지 않고 status='uncollected' 로 표시합니다.
+NAVER_INVESTOR_TREND = "https://m.stock.naver.com/api/stock/{code}/trend"
+INVESTOR_SOURCE_LABEL = "네이버페이 증권 투자자별 매매동향(최근 10거래일)"
 
 # 대표 중견 IT·반도체·기판 종목 — 시가총액 상위 목록 밖으로 밀려도 항상 스캔 대상에 넣습니다.
 #  · 코드와 종목명은 2027-01-02 네이버페이 증권 실시간 조회(polling.finance.naver.com)로 확인한
@@ -165,6 +176,27 @@ CRITERIA_TEXT = {
               "또는 당일 거래량 / 20일 평균 ≥ 2.0배 또는 최근 10일 하락일 평균 거래량 < 상승일 평균 × 0.8(매도 물량 감소).",
     "breakout": "돌파/거래대금: 60일 고점 대비 -5% 이내(또는 20일 신고가)이고 "
                 "최근 5일 평균 거래대금(종가×거래량 근사) ≥ 30억원.",
+    "indicators": "보조지표 4종(참고용, 표준 공식): RSI(14)=최근 14일 상승분·하락분 평균 비율(Wilder), 30 이하 과매도·70 이상 과매수. "
+                  "볼린저밴드(20일 이동평균 ± 2표준편차)=밴드 폭이 최근 120봉 하위 10% 수준이고 5봉 전보다 넓어지지 않았으면 스퀴즈, 5봉 전보다 5% 이상 좁으면 수축·10% 이상 넓으면 확장. "
+                  "MACD(12,26,9)=MACD선·시그널선·히스토그램과 최근 10봉 내 골든/데드크로스. "
+                  "다이버전스=최근 80봉 스윙 고·저점(앞뒤 3봉)에서 가격 극값과 RSI·MACD 방향이 엇갈리는지 보는 규칙 기반 근사 감지(참고용).",
+    "priceStructure": "가격 구조 3종(참고용): 일목균형표(9,26,52)=전환선·기준선과 26봉 뒤로 이동한 선행스팬 1·2 구름대 대비 현재가 위치(구름 위/안/아래) 및 전환·기준선 교차. "
+                      "피보나치 되돌림=최근 120봉 최고·최저 사이를 상승/하락 추세에 맞춰 0.236·0.382·0.5·0.618·0.786 비율로 나눈 가격과 현재가가 가장 가까운 구간. "
+                      "지지/저항=최근 130봉 스윙 고·저점(앞뒤 5봉)과 최근 20일 고·저가 중 현재가에서 가장 가까운 아래/위 가격(근사).",
+    "leader": "주도주 5조건(참고용): ①하루 +10% 이상 장대양봉 뒤 3~18거래일 사이에 최근 3일 평균 거래량이 장대양봉일 거래량의 절반 이하로 줄고 종가가 장대양봉 종가 -5% 이상·20일선 위·장대양봉 저가 위를 유지하며 고가 아래로 눌린 종목. "
+              "②5일선과 20일선 간격 ±1.5% 이내 수렴. ③최근 거래일 또는 최근 5일 평균 거래대금(종가×거래량) 500억원 이상. "
+              "④종가가 직전 20일 최고가를 넘어섬. ⑤최근 거래일 외국인·기관이 둘 다 순매수(네이버페이 증권 투자자별 매매동향, 조회 실패 시 미수집으로 표시).",
+}
+
+# 주도주 5조건 기준값 (앱의 조건 설명과 같은 값이어야 합니다)
+LEADER_RULES = {
+    "big_bull_pct": 10.0,
+    "big_bull_min_bars_ago": 3,
+    "big_bull_max_bars_ago": 18,
+    "big_bull_vol_ratio_max": 0.5,
+    "big_bull_hold_pct": -5.0,
+    "ma_converge_pct": 1.5,
+    "min_value_eok": 500.0,
 }
 
 
@@ -757,7 +789,524 @@ def detect_patterns(bars: list) -> list:
     return found
 
 
-def analyze(item: dict, bars: list, source: str, updated_at: str) -> dict:
+# --------------------------------------------------------------------------- #
+# v3 — 보조지표 4종 · 가격 구조 3종 · 주도주 5조건
+#   참조: 「기술적 차트 분석 이론 또는 방법」 — 표준 공식을 그대로 계산한 참고용 값입니다.
+#   · 보조지표: RSI(14) · 볼린저밴드(20, 2) · MACD(12, 26, 9) · 다이버전스(근사 감지)
+#   · 가격 구조: 일목균형표(9, 26, 52) · 피보나치 되돌림(최근 120봉) · 지지/저항(근사)
+#   · 주도주 5조건: ①장대양봉 후 거래량 감소 눌림 ②5·20일선 수렴 ③거래대금 500억 ④20일 고가 종가 돌파 ⑤외인·기관 동반 순매수
+#   매수·매도 추천이 아닙니다.
+# --------------------------------------------------------------------------- #
+def _ema_series(values: list, n: int) -> list:
+    out = [None] * len(values)
+    if n <= 0 or len(values) < n:
+        return out
+    k = 2.0 / (n + 1)
+    out[n - 1] = sum(values[:n]) / n
+    for i in range(n, len(values)):
+        out[i] = values[i] * k + out[i - 1] * (1 - k)
+    return out
+
+
+def _rsi_series(closes: list, n: int = 14) -> list:
+    out = [None] * len(closes)
+    if len(closes) < n + 1:
+        return out
+    gain = 0.0
+    loss = 0.0
+    for i in range(1, n + 1):
+        d = closes[i] - closes[i - 1]
+        if d > 0:
+            gain += d
+        else:
+            loss -= d
+    ag, al = gain / n, loss / n
+
+    def _val(g, l):
+        if g == 0 and l == 0:
+            return 50.0
+        if l == 0:
+            return 100.0
+        if g == 0:
+            return 0.0
+        return 100.0 - 100.0 / (1.0 + g / l)
+
+    out[n] = _val(ag, al)
+    for i in range(n + 1, len(closes)):
+        d = closes[i] - closes[i - 1]
+        ag = (ag * (n - 1) + (d if d > 0 else 0.0)) / n
+        al = (al * (n - 1) + (-d if d < 0 else 0.0)) / n
+        out[i] = _val(ag, al)
+    return out
+
+
+def _bollinger_series(closes: list, n: int = 20, k: float = 2.0) -> list:
+    """각 봉 시점의 중간선·상단·하단·밴드 폭(%) — 계산 불가 구간은 None."""
+    out = [None] * len(closes)
+    if len(closes) < n:
+        return out
+    for i in range(n - 1, len(closes)):
+        window = closes[i - n + 1:i + 1]
+        mid = sum(window) / n
+        var = sum((x - mid) ** 2 for x in window) / n
+        sd = math.sqrt(var)
+        upper, lower = mid + k * sd, mid - k * sd
+        bw = ((upper - lower) / mid * 100.0) if mid > 0 else 0.0
+        out[i] = {"mid": mid, "upper": upper, "lower": lower, "bw": bw}
+    return out
+
+
+def _macd_series(closes: list, fast: int = 12, slow: int = 26, sig_n: int = 9) -> dict:
+    e_fast = _ema_series(closes, fast)
+    e_slow = _ema_series(closes, slow)
+    line = [None] * len(closes)
+    for i in range(len(closes)):
+        if e_fast[i] is not None and e_slow[i] is not None:
+            line[i] = e_fast[i] - e_slow[i]
+    start = next((i for i, v in enumerate(line) if v is not None), None)
+    signal = [None] * len(closes)
+    if start is not None and len(closes) - start >= sig_n:
+        sub = line[start:]
+        k = 2.0 / (sig_n + 1)
+        signal[start + sig_n - 1] = sum(sub[:sig_n]) / sig_n
+        for j in range(sig_n, len(sub)):
+            signal[start + j] = sub[j] * k + signal[start + j - 1] * (1 - k)
+    hist = [None] * len(closes)
+    for i in range(len(closes)):
+        if line[i] is not None and signal[i] is not None:
+            hist[i] = line[i] - signal[i]
+    return {"line": line, "signal": signal, "hist": hist}
+
+
+def _swing_pivots(vals: list, kind: str, start: int, left: int = 3, right: int = 3) -> list:
+    out = []
+    for i in range(max(left, start), len(vals) - right):
+        window = vals[i - left:i + right + 1]
+        if kind == "high":
+            if vals[i] >= max(window) and vals[i] > vals[i - 1]:
+                out.append(i)
+        else:
+            if vals[i] <= min(window) and vals[i] < vals[i - 1]:
+                out.append(i)
+    return out
+
+
+def _ichimoku_mid(highs: list, lows: list, idx: int, span: int):
+    if idx < 0 or idx - span + 1 < 0:
+        return None
+    return (max(highs[idx - span + 1:idx + 1]) + min(lows[idx - span + 1:idx + 1])) / 2.0
+
+
+def compute_indicators(bars: list) -> dict:
+    """보조지표 4종 + 가격 구조 3종을 일봉만으로 계산합니다. (추가 API 호출 0회)"""
+    closes = [b["close"] for b in bars]
+    highs = [b["high"] for b in bars]
+    lows = [b["low"] for b in bars]
+    n = len(bars)
+    close = closes[-1]
+
+    # ---- RSI(14) ----
+    rsi_s = _rsi_series(closes, 14)
+    rsi_now = rsi_s[-1]
+    rsi_prev = rsi_s[-2] if n >= 2 else None
+    if rsi_now is None:
+        rsi_zone, rsi_label = None, "자료 부족"
+    elif rsi_now <= 30:
+        rsi_zone, rsi_label = "oversold", "과매도"
+    elif rsi_now >= 70:
+        rsi_zone, rsi_label = "overbought", "과매수"
+    else:
+        rsi_zone, rsi_label = "neutral", "중립"
+    rsi = {
+        "value": r(rsi_now, 1), "prev": r(rsi_prev, 1),
+        "zone": rsi_zone, "label": rsi_label,
+    }
+
+    # ---- 볼린저밴드(20, 2) ----
+    bb_s = _bollinger_series(closes, 20, 2.0)
+    bb_now = bb_s[-1]
+    bb = None
+    if bb_now:
+        upper, mid, lower = bb_now["upper"], bb_now["mid"], bb_now["lower"]
+        width = upper - lower
+        pct_b = ((close - lower) / width * 100.0) if width > 0 else None
+        bw_now = bb_now["bw"]
+        bw_prev5 = bb_s[-6]["bw"] if n >= 6 and bb_s[-6] else None
+        bws = [x["bw"] for x in bb_s[-120:] if x]
+        squeeze = False
+        if len(bws) >= 60:
+            srt = sorted(bws)
+            p10 = srt[max(0, int(len(srt) * 0.1) - 1)]
+            # 스퀴즈 = 최근 120봉 하위 10% 수준으로 매우 좁고, 지금 넓어지는 중이 아닐 때
+            squeeze = bw_now <= p10 and (bw_prev5 is None or bw_now <= bw_prev5 * 1.02)
+        if squeeze:
+            state = "squeeze"
+        elif bw_prev5 and bw_now < bw_prev5 * 0.95:
+            state = "contract"
+        elif bw_prev5 and bw_now > bw_prev5 * 1.10:
+            state = "expand"
+        else:
+            state = "normal"
+        state_label = {
+            "squeeze": "스퀴즈(밴드 최저권)", "contract": "수축", "expand": "확장", "normal": "보통",
+        }[state]
+        hi_now, lo_now = highs[-1], lows[-1]
+        if close > upper:
+            touch, touch_label = "upper_break", "상단 돌파"
+        elif hi_now >= upper:
+            touch, touch_label = "upper_touch", "상단 터치"
+        elif close < lower:
+            touch, touch_label = "lower_break", "하단 이탈"
+        elif lo_now <= lower:
+            touch, touch_label = "lower_touch", "하단 터치"
+        else:
+            touch, touch_label = None, "밴드 안"
+        bb = {
+            "upper": r(upper, 2), "mid": r(mid, 2), "lower": r(lower, 2),
+            "pctB": r(pct_b, 1), "bandwidthPct": r(bw_now, 2),
+            "bandwidthPrev5Pct": r(bw_prev5, 2) if bw_prev5 else None,
+            "state": state, "stateLabel": state_label,
+            "touch": touch, "touchLabel": touch_label,
+        }
+
+    # ---- MACD(12, 26, 9) ----
+    macd_s = _macd_series(closes, 12, 26, 9)
+    m_line, m_sig, m_hist = macd_s["line"], macd_s["signal"], macd_s["hist"]
+    macd = None
+    if m_line[-1] is not None and m_sig[-1] is not None:
+        cross, cross_ago = None, None
+        for i in range(n - 1, max(0, n - 12), -1):
+            if i - 1 < 0 or m_line[i - 1] is None or m_sig[i - 1] is None:
+                break
+            d_now = m_line[i] - m_sig[i]
+            d_prev = m_line[i - 1] - m_sig[i - 1]
+            if d_prev <= 0 < d_now:
+                cross, cross_ago = "golden", n - 1 - i
+                break
+            if d_prev >= 0 > d_now:
+                cross, cross_ago = "dead", n - 1 - i
+                break
+        hist_prev = m_hist[-2] if n >= 2 else None
+        macd = {
+            "line": r(m_line[-1], 2), "signal": r(m_sig[-1], 2), "hist": r(m_hist[-1], 2),
+            "histPrev": r(hist_prev, 2),
+            "above": bool(m_line[-1] > m_sig[-1]),
+            "positive": bool(m_line[-1] > 0),
+            "cross": cross, "crossBarsAgo": cross_ago,
+            "crossLabel": "골든크로스" if cross == "golden" else "데드크로스" if cross == "dead" else "최근 10봉 내 교차 없음",
+        }
+
+    # ---- 다이버전스 (근사 감지) ----
+    div = {
+        "type": None, "label": "뚜렷한 다이버전스 없음", "note": "근사 감지 · 참고용",
+    }
+    win_start = max(3, n - 80)
+    hi_piv = _swing_pivots(highs, "high", win_start, 3, 3)
+    lo_piv = _swing_pivots(lows, "low", win_start, 3, 3)
+    cands = []
+    if len(hi_piv) >= 2:
+        i1, i2 = hi_piv[-2], hi_piv[-1]
+        if highs[i2] > highs[i1] * 1.003:
+            r1, r2 = rsi_s[i1], rsi_s[i2]
+            m1, m2 = m_line[i1], m_line[i2]
+            if r1 is not None and r2 is not None and r2 <= r1 - 1.0:
+                cands.append(("bearish", i2, "RSI", i1, i2, highs[i1], highs[i2], r1, r2))
+            elif m1 is not None and m2 is not None and m2 < m1:
+                cands.append(("bearish", i2, "MACD", i1, i2, highs[i1], highs[i2], m1, m2))
+    if len(lo_piv) >= 2:
+        i1, i2 = lo_piv[-2], lo_piv[-1]
+        if lows[i2] < lows[i1] * 0.997:
+            r1, r2 = rsi_s[i1], rsi_s[i2]
+            m1, m2 = m_line[i1], m_line[i2]
+            if r1 is not None and r2 is not None and r2 >= r1 + 1.0:
+                cands.append(("bullish", i2, "RSI", i1, i2, lows[i1], lows[i2], r1, r2))
+            elif m1 is not None and m2 is not None and m2 > m1:
+                cands.append(("bullish", i2, "MACD", i1, i2, lows[i1], lows[i2], m1, m2))
+    if cands:
+        cands.sort(key=lambda c: c[1])
+        c = cands[-1]
+        div = {
+            "type": c[0],
+            "label": "상승 다이버전스" if c[0] == "bullish" else "하락 다이버전스",
+            "indicator": c[2],
+            "price1": r(c[5], 2), "price2": r(c[6], 2),
+            "osc1": r(c[7], 2), "osc2": r(c[8], 2),
+            "barsAgo": n - 1 - c[4],
+            "note": "근사 감지 · 참고용",
+        }
+
+    # ---- 일목균형표(9, 26, 52) ----
+    ichimoku = None
+    tenkan = _ichimoku_mid(highs, lows, n - 1, 9)
+    kijun = _ichimoku_mid(highs, lows, n - 1, 26)
+    if tenkan is not None and kijun is not None:
+        j = n - 1 - 26
+        span_a = span_b = None
+        if j >= 0:
+            t_j = _ichimoku_mid(highs, lows, j, 9)
+            k_j = _ichimoku_mid(highs, lows, j, 26)
+            if t_j is not None and k_j is not None:
+                span_a = (t_j + k_j) / 2.0
+            span_b = _ichimoku_mid(highs, lows, j, 52)
+        cloud_top = cloud_bottom = None
+        position, pos_label = None, "구름 자료 부족"
+        if span_a is not None and span_b is not None:
+            cloud_top, cloud_bottom = max(span_a, span_b), min(span_a, span_b)
+            if close > cloud_top:
+                position, pos_label = "above", "구름 위"
+            elif close < cloud_bottom:
+                position, pos_label = "below", "구름 아래"
+            else:
+                position, pos_label = "in", "구름 안"
+        tk_cross, tk_ago = None, None
+        for i in range(n - 1, max(25, n - 12), -1):
+            t_now = _ichimoku_mid(highs, lows, i, 9)
+            k_now = _ichimoku_mid(highs, lows, i, 26)
+            t_prev = _ichimoku_mid(highs, lows, i - 1, 9)
+            k_prev = _ichimoku_mid(highs, lows, i - 1, 26)
+            if None in (t_now, k_now, t_prev, k_prev):
+                break
+            if t_prev <= k_prev and t_now > k_now:
+                tk_cross, tk_ago = "golden", n - 1 - i
+                break
+            if t_prev >= k_prev and t_now < k_now:
+                tk_cross, tk_ago = "dead", n - 1 - i
+                break
+        ichimoku = {
+            "tenkan": r(tenkan, 2), "kijun": r(kijun, 2),
+            "spanA": r(span_a, 2), "spanB": r(span_b, 2),
+            "cloudTop": r(cloud_top, 2), "cloudBottom": r(cloud_bottom, 2),
+            "position": position, "label": pos_label,
+            "tkState": "양배열" if tenkan > kijun else "역배열",
+            "tkCross": tk_cross, "tkCrossBarsAgo": tk_ago,
+            "tkCrossLabel": "전환·기준선 골든크로스" if tk_cross == "golden" else "전환·기준선 데드크로스" if tk_cross == "dead" else "최근 10봉 내 교차 없음",
+        }
+
+    # ---- 피보나치 되돌림 (최근 120봉 고저) ----
+    fibonacci = None
+    w = min(120, n)
+    seg = bars[-w:]
+    seg_highs = highs[-w:]
+    seg_lows = lows[-w:]
+    hi_rel = max(range(w), key=lambda k: seg_highs[k])
+    lo_rel = min(range(w), key=lambda k: seg_lows[k])
+    fh, fl = seg_highs[hi_rel], seg_lows[lo_rel]
+    if fh > fl and close > 0:
+        trend = "up" if lo_rel < hi_rel else "down"
+        level_defs = [("0.236", 0.236), ("0.382", 0.382), ("0.5", 0.5), ("0.618", 0.618), ("0.786", 0.786)]
+        levels = {}
+        nearest = None
+        for key, ratio in level_defs:
+            p = (fh - (fh - fl) * ratio) if trend == "up" else (fl + (fh - fl) * ratio)
+            levels[key] = r(p, 2)
+            dist = abs(close - p) / close * 100.0
+            if nearest is None or dist < nearest["dist"]:
+                nearest = {"level": key, "price": r(p, 2), "dist": dist}
+        fibonacci = {
+            "trend": trend,
+            "trendLabel": "상승 추세 되돌림" if trend == "up" else "하락 추세 반등",
+            "high": r(fh, 2), "low": r(fl, 2),
+            "highDate": seg[hi_rel]["date"], "lowDate": seg[lo_rel]["date"], "bars": w,
+            "levels": levels,
+            "nearestLevel": nearest["level"], "nearestPrice": nearest["price"],
+            "nearestDistPct": r(nearest["dist"], 2),
+            "rangePosPct": r((close - fl) / (fh - fl) * 100.0, 1),
+        }
+
+    # ---- 지지/저항 가격대 (근사) ----
+    support_resistance = None
+    piv_lo = _pivot_indices(lows, "low", 5, 5)
+    piv_hi = _pivot_indices(highs, "high", 5, 5)
+    sup_c = [lows[i] for i in piv_lo if i >= n - 130 and lows[i] < close * 0.998]
+    res_c = [highs[i] for i in piv_hi if i >= n - 130 and highs[i] > close * 1.002]
+    r20, l20 = max(highs[-20:]), min(lows[-20:])
+    if l20 < close * 0.998:
+        sup_c.append(l20)
+    if r20 > close * 1.002:
+        res_c.append(r20)
+    support = max(sup_c) if sup_c else min(lows[-60:])
+    resistance = min(res_c) if res_c else max(highs[-60:])
+    support_resistance = {
+        "support": r(support, 2), "resistance": r(resistance, 2),
+        "supportDistPct": r((close / support - 1.0) * 100.0, 2) if support > 0 else None,
+        "resistanceDistPct": r((resistance / close - 1.0) * 100.0, 2) if close > 0 else None,
+        "method": "최근 130봉 스윙 고·저점(앞뒤 5봉)과 최근 20일 고·저가 중 현재가에서 가장 가까운 가격 — 근사 참고용",
+    }
+
+    return {
+        "indicators": {"rsi": rsi, "bb": bb, "macd": macd, "divergence": div},
+        "priceStructure": {"ichimoku": ichimoku, "fibonacci": fibonacci, "supportResistance": support_resistance},
+    }
+
+
+def _qty(value):
+    """' +3,343 ' 같은 순매수 수량 문자열 → 숫자."""
+    s = str(value if value is not None else "").strip().replace(",", "").replace("+", "")
+    if s in ("", "-", "N/A", "null", "None"):
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def fetch_investor_trend(code: str, verbose: bool = False) -> dict:
+    """외인·기관 동반 순매수(⑤) — 네이버페이 증권 투자자별 매매동향을 가볍게 1회 조회.
+
+    실패(차단·지연·형식 오류)하면 가짜 값을 만들지 않고 status='uncollected' 로 돌려줍니다.
+    """
+    url = NAVER_INVESTOR_TREND.format(code=urllib.parse.quote(str(code)))
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "application/json, text/plain, */*",
+                "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+                "Referer": "https://m.stock.naver.com/",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            raw = resp.read()
+        data = json.loads(raw.decode("utf-8", errors="replace"))
+        if not isinstance(data, list) or not data:
+            raise ValueError("빈 응답")
+        rows = [it for it in data if isinstance(it, dict) and it.get("bizdate")]
+        if not rows:
+            raise ValueError("거래일 자료 없음")
+        rows.sort(key=lambda x: str(x.get("bizdate")), reverse=True)
+        latest = rows[0]
+        fq = _qty(latest.get("foreignerPureBuyQuant"))
+        oq = _qty(latest.get("organPureBuyQuant"))
+        iq = _qty(latest.get("individualPureBuyQuant"))
+        if fq is None or oq is None:
+            raise ValueError("순매수 수량 파싱 실패")
+        ratio = to_float(str(latest.get("foreignerHoldRatio") or "").replace("%", ""))
+        f5 = sum((_qty(x.get("foreignerPureBuyQuant")) or 0.0) for x in rows[:5])
+        o5 = sum((_qty(x.get("organPureBuyQuant")) or 0.0) for x in rows[:5])
+        ok = bool(fq > 0 and oq > 0)
+        return {
+            "status": "ok", "ok": ok,
+            "label": "외인·기관 동반 순매수" if ok else "외인·기관 동반 순매수 아님",
+            "date": str(latest.get("bizdate")),
+            "foreignQty": int(round(fq)), "organQty": int(round(oq)),
+            "individualQty": int(round(iq)) if iq is not None else None,
+            "foreignHoldRatioPct": r(ratio, 2),
+            "foreign5dSum": int(round(f5)), "organ5dSum": int(round(o5)),
+            "ok5d": bool(f5 > 0 and o5 > 0),
+            "source": INVESTOR_SOURCE_LABEL,
+        }
+    except Exception as e:  # noqa: BLE001 - 실패는 '미수집'으로 정직하게 표시
+        log(f"  투자자별 매매동향 미수집 {code}: {e}", verbose)
+        return {
+            "status": "uncollected", "ok": None, "label": "미수집(출처 확인 필요)",
+            "reason": str(e)[:120], "source": INVESTOR_SOURCE_LABEL,
+        }
+
+
+def compute_leader(bars: list, investor: dict | None = None) -> dict:
+    """주도주 5조건 (①~④ 일봉 계산 + ⑤ 외인·기관 수급 조회 결과)."""
+    LR = LEADER_RULES
+    closes = [b["close"] for b in bars]
+    highs = [b["high"] for b in bars]
+    lows = [b["low"] for b in bars]
+    vols = [b["volume"] for b in bars]
+    n = len(bars)
+    close = closes[-1]
+
+    # ① 장대양봉(+10%↑) 후 거래량 감소 눌림 (3~18거래일 전)
+    c1 = {
+        "ok": False, "label": "해당 없음", "barsAgo": None, "bigDayPct": None,
+        "bigDayDate": None, "volRatioPct": None, "holdPct": None,
+    }  # (값이 있을 때만 채워짐 — 없으면 null)
+    ma20_now = sma(closes, 20)
+    lo_start = max(1, n - 1 - LR["big_bull_max_bars_ago"])
+    hi_end = n - LR["big_bull_min_bars_ago"]  # exclusive → 마지막 i = n-1-3 (3거래일 전)
+    for i in range(lo_start, hi_end):
+        if i < 1 or closes[i - 1] <= 0 or vols[i] <= 0:
+            continue
+        big_pct = (closes[i] / closes[i - 1] - 1.0) * 100.0
+        if big_pct < LR["big_bull_pct"]:
+            continue
+        after_vol = vols[i + 1:n]
+        if len(after_vol) < 3:
+            continue
+        recent3 = sum(after_vol[-3:]) / 3.0
+        vol_ratio = recent3 / vols[i]
+        if vol_ratio > LR["big_bull_vol_ratio_max"]:
+            continue
+        hold_pct = (close / closes[i] - 1.0) * 100.0
+        if hold_pct < LR["big_bull_hold_pct"]:
+            continue
+        after_lows = lows[i + 1:n]
+        if min(after_lows) < lows[i] * 0.99:
+            continue  # 장대양봉 저가 붕괴 → 추세 이탈
+        if min(after_lows) >= highs[i]:
+            continue  # 고점 위에서만 머물면 '눌림'이 아님
+        if ma20_now and close < ma20_now:
+            continue  # 20일선 아래면 추세 유지로 보지 않음
+        c1 = {
+            "ok": True, "label": "장대양봉 후 거래량 줄인 눌림",
+            "barsAgo": n - 1 - i, "bigDayPct": r(big_pct, 2),
+            "bigDayDate": bars[i]["date"],
+            "volRatioPct": r(vol_ratio * 100.0, 1), "holdPct": r(hold_pct, 2),
+        }
+
+    # ② 5·20일선 수렴 (±1.5% 이내)
+    ma5 = sma(closes, 5)
+    gap_pct = (abs(ma5 - ma20_now) / ma20_now * 100.0) if (ma5 and ma20_now) else None
+    c2 = {
+        "ok": bool(gap_pct is not None and gap_pct <= LR["ma_converge_pct"]),
+        "label": (f"5·20일선 간격 {gap_pct:.2f}% (기준 ±{LR['ma_converge_pct']}% 이내)" if gap_pct is not None else "자료 부족"),
+        "gapPct": r(gap_pct, 2), "ma5": r(ma5, 2), "ma20": r(ma20_now, 2),
+    }
+
+    # ③ 거래대금 500억 이상 (최근 거래일 또는 최근 5일 평균)
+    today_value_eok = (close * vols[-1]) / 1e8 if n else 0.0
+    avg5_value_eok = (sum(closes[j] * vols[j] for j in range(max(0, n - 5), n)) / 5.0) / 1e8
+    basis = "today" if today_value_eok >= LR["min_value_eok"] else ("avg5" if avg5_value_eok >= LR["min_value_eok"] else None)
+    c3 = {
+        "ok": basis is not None,
+        "label": (f"거래대금 {today_value_eok:,.0f}억 (기준 {LR['min_value_eok']:,.0f}억↑)" if today_value_eok >= LR["min_value_eok"]
+                  else f"5일 평균 거래대금 {avg5_value_eok:,.0f}억 (기준 {LR['min_value_eok']:,.0f}억↑)" if avg5_value_eok >= LR["min_value_eok"]
+                  else "거래대금 기준 미달"),
+        "valueEok": r(today_value_eok, 1), "avg5ValueEok": r(avg5_value_eok, 1),
+        "basis": basis,
+    }
+
+    # ④ 20일 고가 종가 돌파 (직전 20일 고가 — 오늘 제외)
+    prev20 = max(highs[-21:-1]) if n >= 21 else max(highs[:-1])
+    above_pct = ((close / prev20) - 1.0) * 100.0 if prev20 > 0 else None
+    c4 = {
+        "ok": bool(close > prev20),
+        "label": "20일 고가 종가 돌파" if close > prev20 else "20일 고가 아래",
+        "close": r(close, 2), "prevHigh20": r(prev20, 2), "abovePct": r(above_pct, 2),
+    }
+
+    # ⑤ 외인·기관 동반 순매수 (조회 결과 그대로, 실패 시 미수집)
+    inv = investor or {
+        "status": "uncollected", "ok": None, "label": "미수집(출처 확인 필요)",
+        "reason": "조회하지 않음", "source": INVESTOR_SOURCE_LABEL,
+    }
+    c5 = dict(inv)
+
+    conds = [c1, c2, c3, c4, c5]
+    checked = [c for c in conds if c.get("ok") is not None]
+    score = sum(1 for c in checked if c.get("ok"))
+    return {
+        "score": score,
+        "checkedCount": len(checked),
+        "allOk": bool(len(checked) == 5 and score == 5),
+        "bigBullishPullback": c1,
+        "maConverge": c2,
+        "value500": c3,
+        "high20Break": c4,
+        "foreignInst": c5,
+    }
+
+
+def analyze(item: dict, bars: list, source: str, updated_at: str, investor: dict | None = None) -> dict:
+
     T = THRESHOLDS
     closes = [b["close"] for b in bars]
     highs = [b["high"] for b in bars]
@@ -969,6 +1518,10 @@ def analyze(item: dict, bars: list, source: str, updated_at: str) -> dict:
         "recentHighVsResistancePct": r(recent_high_vs_res_pct, 2),
     }
 
+    # ---- v3: 보조지표 4종 · 가격 구조 3종 · 주도주 5조건 (이미 받아온 일봉만 사용, 추가 호출 0회) ----
+    ind_struct = compute_indicators(bars)
+    leader = compute_leader(bars, investor)
+
     return {
         "code": item["code"],
         "name": item["name"],
@@ -984,6 +1537,10 @@ def analyze(item: dict, bars: list, source: str, updated_at: str) -> dict:
         "breakoutState": breakout_state,
         "breakoutDetail": breakout_detail,
         "patterns": patterns,
+        "indicators": ind_struct["indicators"],
+        "priceStructure": ind_struct["priceStructure"],
+        "leader": leader,
+        "leaderScore": leader["score"],
         "volume": int(round(vols[-1])),
         "avg5ValueEok": r(avg5_value_eok, 1),
         "range20Pct": r(range20, 2),
@@ -1264,8 +1821,10 @@ def main(argv=None) -> int:
             bars, source = fetch_history(code, item["market"], start, end, args.verbose)
             if no_recent_trading(bars):
                 raise SkipStock("최근 거래 없음(거래정지·시세 없음) — 분석 제외")
+            # v3 — 외인·기관 동반 순매수(⑤): 가벼운 공개 조회 1회, 실패하면 '미수집'으로 표시
+            investor = fetch_investor_trend(code, args.verbose)
             # 관심 목록에서 온 종목(시장 미상)은 일봉을 받은 뒤 실제 시장을 다시 확인해 둔다
-            s = analyze(item, bars, source, updated_at)
+            s = analyze(item, bars, source, updated_at, investor)
             log(f"[{i+1}/{len(universe)}] {code} {item['name']} OK score={s['score']}", args.verbose)
             return ("ok", s)
         except SkipStock as e:
@@ -1323,6 +1882,8 @@ def main(argv=None) -> int:
     else:
         status = "ok"
 
+    inv_ok = [s for s in stocks if ((s.get("leader") or {}).get("foreignInst") or {}).get("status") == "ok"]
+    inv_both = [s for s in inv_ok if ((s.get("leader") or {}).get("foreignInst") or {}).get("ok") is True]
     out = {
         "schema": 1,
         "status": status,
@@ -1342,6 +1903,15 @@ def main(argv=None) -> int:
             "skipped": skipped,
         },
         "criteria": CRITERIA_TEXT,
+        "leaderRules": LEADER_RULES,
+        "investorTrend": {
+            "source": INVESTOR_SOURCE_LABEL,
+            "urlPattern": NAVER_INVESTOR_TREND,
+            "collected": len(inv_ok),
+            "uncollected": len(stocks) - len(inv_ok),
+            "bothNetBuy": len(inv_both),
+            "note": "공개 자료 조회가 실패한 종목은 가짜 값을 만들지 않고 '미수집(출처 확인 필요)'으로 표시합니다.",
+        },
         "patternCatalog": PATTERN_CATALOG,
         "patternNote": "규칙 기반 근사 감지(참고용) — 실제 패턴 인식·매매 신호가 아니며, 이미지 속 성공률 수치는 출처 미검증 외부 요약 자료입니다.",
         "thresholds": THRESHOLDS,
